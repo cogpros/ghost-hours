@@ -2,10 +2,10 @@
   "dataset": "The Ghost Hours Open Dataset 2026",
   "schema_version": "1.0",
   "participant_id": "ANON-001",
-  "export_date": "2026-11-29",
-  "session_count": 1076,
+  "export_date": "2026-12-06",
+  "session_count": 1077,
   "retrospection_count": 20,
-  "x_suppressed_tags": 796,
+  "x_suppressed_tags": 797,
   "x_suppressed_projects": 34,
   "entries": [
     {
@@ -14785,6 +14785,20 @@
       "fwc": 6,
       "fwc_source": "agent-blind",
       "subtype": "augmentation",
+      "fwc_eom": 6,
+      "participant_id": "ANON-001"
+    },
+    {
+      "schema_version": "1.0",
+      "date": "2026-11-30",
+      "type": "speed",
+      "entry_class": "human",
+      "human_mins": 122,
+      "gh_mins": 900,
+      "backlog_months": 0.0,
+      "backlog_weight": 0,
+      "fwc": 6,
+      "fwc_source": "agent-blind",
       "fwc_eom": 6,
       "participant_id": "ANON-001"
     }
