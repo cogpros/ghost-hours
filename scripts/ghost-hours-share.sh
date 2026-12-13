@@ -62,12 +62,32 @@ RETRO_KEEP = {"date", "type", "fwr", "fwr_source", "schema_version"}
 
 participant_id = config.get("participant_id", "unknown")
 
-# Index latest retrospection per session
+# Count speed/unlock rows per session_id so retrospections only attach to a
+# unique session row (never duplicated onto both halves of a shared-id pair).
+session_id_counts = {}
+for e in sessions:
+    if e.get("type") in ("speed", "unlock") and e.get("session_id"):
+        sid = e["session_id"]
+        session_id_counts[sid] = session_id_counts.get(sid, 0) + 1
+
+# Index latest retrospection per session, skipping shared session_ids
 retro_by_session = {}
+warned_ambiguous_retros = set()
 for r in retros:
     sid = r.get("session_id")
-    if sid:
-        retro_by_session[sid] = r
+    if not sid:
+        continue
+    count = session_id_counts.get(sid, 0)
+    if count > 1:
+        if sid not in warned_ambiguous_retros:
+            print(
+                f"WARNING: Skipping retrospection fold for shared session_id '{sid}' "
+                f"({count} matching speed/unlock rows).",
+                file=sys.stderr,
+            )
+            warned_ambiguous_retros.add(sid)
+        continue
+    retro_by_session[sid] = r
 
 x_suppressed_tags = 0
 x_suppressed_projects = 0
@@ -83,7 +103,7 @@ for e in sessions:
     if stripped.get("fwc_source") == "eom-blind":
         stripped["fwc_source"] = "agent-blind"
     stripped["participant_id"] = participant_id
-    r = retro_by_session.get(e.get("session_id"))
+    r = retro_by_session.get(e.get("session_id")) if e.get("type") in ("speed", "unlock") else None
     if r is not None:
         stripped["fwr"] = r["fwr"]
         if r.get("fwr_source"):

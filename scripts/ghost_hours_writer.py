@@ -391,36 +391,41 @@ def read_log(log_path=None):
 
 def apply_amendments(entries):
     """Apply amendment entries to their target sessions. Returns resolved list."""
-    sessions = {}
+    targets_by_sid = {}
     amendments = []
-    others = []
+    result = []
 
     for e in entries:
         if e.get("type") == "amendment":
             amendments.append(e)
-        elif e.get("session_id") and e.get("type") in ("speed", "unlock"):
+        elif e.get("type") in ("speed", "unlock"):
             # Only speed/unlock sessions are amendment targets. Retrospections
-            # AND methodology-notes can carry the same session_id as a session
-            # (e.g. migration artifacts) and must NOT clobber it here.
-            sessions[e["session_id"]] = dict(e)
-            others.append(e)
+            # and methodology-notes can carry the same session_id as a session
+            # (e.g. migration artifacts) and must not clobber or block it.
+            row = dict(e)
+            sid = row.get("session_id")
+            if sid:
+                targets_by_sid.setdefault(sid, []).append(row)
+            result.append(row)
         else:
-            others.append(e)
+            result.append(e)
 
     for a in amendments:
         sid = a.get("session_id")
-        if sid in sessions:
-            for field, value in a.get("changes", {}).items():
-                sessions[sid][field] = value
+        targets = targets_by_sid.get(sid)
+        if not targets:
+            continue
+        if len(targets) != 1:
+            print(
+                f"WARNING: Skipping amendment for shared session_id '{sid}' "
+                f"({len(targets)} matching speed/unlock rows).",
+                file=sys.stderr,
+            )
+            continue
+        target = targets[0]
+        for field, value in a.get("changes", {}).items():
+            target[field] = value
 
-    # Return entries with amendments applied
-    result = []
-    for e in others:
-        sid = e.get("session_id")
-        if sid and sid in sessions and e.get("type") in ("speed", "unlock"):
-            result.append(sessions[sid])
-        else:
-            result.append(e)
     return result
 
 
