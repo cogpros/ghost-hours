@@ -91,12 +91,12 @@ print(f"    Speed:    {len(speed)}")
 print(f"    Unlock:   {len(unlock)}")
 print(f"  Hugr:       {fmt(total_hh)}")
 print(f"  Ghost:      {fmt(total_gh)}")
-print(f"  CR:         {cr:.1f}x")
+print(f"  Leverage:   {cr:.1f}x")
 print()
 
 if speed:
     print(f"  SPEED")
-    print(f"  HH: {fmt(speed_hh)} | GH: {fmt(speed_gh)} | CR: {speed_cr:.1f}x")
+    print(f"  HH: {fmt(speed_hh)} | GH: {fmt(speed_gh)} | Leverage: {speed_cr:.1f}x")
     print()
 
 if unlock:

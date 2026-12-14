@@ -108,7 +108,7 @@ daily use.
 | Scheduled or machine-generated sessions | {automated} |
 | Estimated time without AI / recorded working time, interactive sessions only | {cr:.1f}x |
 
-The ratio (called **Conjure Rate** in the tool) divides the sum of `gh_mins` by
+The ratio (called the **leverage ratio** in the tool) divides the sum of `gh_mins` by
 the sum of `human_mins` for sessions with `entry_class: human`. Scheduled and
 machine-generated entries are excluded. It summarizes perceived effort, not
 measured productivity or verified time savings. Backlog durations are also

@@ -207,7 +207,7 @@ if type_ == "unlock":
     sub = f" ({subtype})" if subtype else ""
     print(f"  Type       : UNLOCK{sub}")
 else:
-    print(f"  Type       : SPEED -- {ratio:.1f}x Conjure Rate")
+    print(f"  Type       : SPEED -- {ratio:.1f}x leverage ratio")
 print(f"  Hugr       : {hh_hrs:.1f}h")
 print(f"  Ghost      : {gh_hrs:.1f}h")
 if backlog:

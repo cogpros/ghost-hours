@@ -25,7 +25,7 @@ daily use.
 | Scheduled or machine-generated sessions | 74 |
 | Estimated time without AI / recorded working time, interactive sessions only | 16.0x |
 
-The ratio (called **Conjure Rate** in the tool) divides the sum of `gh_mins` by
+The ratio (called the **leverage ratio** in the tool) divides the sum of `gh_mins` by
 the sum of `human_mins` for sessions with `entry_class: human`. Scheduled and
 machine-generated entries are excluded. It summarizes perceived effort, not
 measured productivity or verified time savings. Backlog durations are also
@@ -168,7 +168,8 @@ The agent also computes its own FW-C estimate, silently. You never see it during
 |--------|------|-----------------|
 | HH | Working time (called Hugr Hours in the tool) | Recorded time spent working with AI |
 | GH | Ghost Hours | Estimated time a human working alone would need for the same output |
-| CR | Conjure Rate | GH / HH: estimated effort without AI divided by recorded working time |
+| GH / HH | Leverage ratio | Estimated effort without AI divided by recorded working time, for one session type or all sessions |
+| CR | Conjure Rate | GH / HH for unlock sessions only |
 | BM | Backlog Months | How long the task sat undone |
 | BW | Backlog Weight | sqrt(BM / 12) — sub-linear psychological cost of inaction |
 | FW-C | Felt Weight of Completion | 1-10. How heavy did finishing this feel? |
@@ -258,7 +259,7 @@ What remains: date, type, subtype, entry class, minutes, confidence, backlog, FW
 
 Read these before using Ghost Hours data in research.
 
-**GH estimates are self-reported.** There is no ground truth. Conjure Rate is perceived leverage, not objective measurement. The agent provides a range, the user picks a spot. Anchoring bias may inflate estimates. Ratios above 25x are auto-tagged for review, not rejected.
+**GH estimates are self-reported.** There is no ground truth. The leverage ratio is perceived leverage, not objective measurement. The agent provides a range, the user picks a spot. Anchoring bias may inflate estimates. Ratios above 25x are auto-tagged for review, not rejected.
 
 **FW-C is not a validated psychometric instrument.** It is a self-report scale with anchor points derived from one user. Cross-user comparisons of absolute FW-C values are not supported. Analyze trends within participants, not means across participants.
 

@@ -13,7 +13,7 @@ Ghost Hours is an open-source Claude Code skill that measures what AI actually d
 
 Not time saved. Time conjured from the AI's work. What changed.
 
-It classifies every AI-assisted session into a taxonomy that separates speed (faster at what you could already do) from unlock (doing what you couldn't do before), then further separates unlocks into restoration, bypass, and augmentation. It pairs objective metrics (hours conjured, conjure rate) with a subjective experiential measure (Felt Weight of Completion) to produce structured, comparable data from the act of simply using AI and reflecting on it for 60 seconds at the end.
+It classifies every AI-assisted session into a taxonomy that separates speed (faster at what you could already do) from unlock (doing what you couldn't do before), then further separates unlocks into restoration, bypass, and augmentation. It pairs objective metrics (hours conjured, leverage ratio) with a subjective experiential measure (Felt Weight of Completion) to produce structured, comparable data from the act of simply using AI and reflecting on it for 60 seconds at the end.
 
 It is two things at once:
 
@@ -69,7 +69,8 @@ For disability and rehabilitation research, the restoration/bypass distinction i
 |--------|------|-----------|
 | HH | Hugr Hours | Time the hugr (human+AI pair) spent working. Minutes in data, displayed as hours. |
 | GH | Ghost Hours | Estimated time a human working alone would need to produce the same output |
-| CR | Conjure Rate | GH / HH -- leverage ratio |
+| GH / HH | Leverage ratio | GH / HH for one session type or across all sessions. The cumulative figure is never called CR. |
+| CR | Conjure Rate | GH / HH for unlock sessions only |
 | BM | Backlog Months | How long the task sat undone before AI made it possible |
 | BW | Backlog Weight | sqrt(BM / 12) -- sub-linear psychological cost of inaction |
 | FW-C | Felt Weight of Completion | Self-reported 1-10. How heavy did finishing this feel? |
@@ -307,7 +308,7 @@ Displays aggregate stats.
 - Total sessions, split by type
 - Total GH conjured (hours and work-days)
 - Total HH invested
-- Overall CR (conjure rate)
+- Overall leverage ratio
 - Unlock breakdown by subtype (restoration / bypass / augmentation)
 - Backlog cleared (months and weighted score)
 - FW-C distribution (average, count of 5+, count of 8+)
@@ -554,7 +555,7 @@ This section is required reading for anyone using Ghost Hours data in research. 
 
 ### GH estimates are self-reported and unvalidated
 
-Ghost Hours (the metric) is the user's estimate of how long a task would take without AI. There is no ground truth. No inter-rater reliability. The calibration prompt ("Think about what this would take if you had to Google every step...") provides a starting frame, but estimates vary by user, task type, and experience level. Conjure Rate should be understood as **perceived leverage**, not an objective measurement. Anecdotal evidence from early use suggests estimation accuracy improves with practice rather than drifting, but this has not been formally tested.
+Ghost Hours (the metric) is the user's estimate of how long a task would take without AI. There is no ground truth. No inter-rater reliability. The calibration prompt ("Think about what this would take if you had to Google every step...") provides a starting frame, but estimates vary by user, task type, and experience level. The leverage ratio should be understood as **perceived leverage**, not an objective measurement. Anecdotal evidence from early use suggests estimation accuracy improves with practice rather than drifting, but this has not been formally tested.
 
 ### FW-C is not a validated psychometric instrument
 
@@ -672,6 +673,8 @@ Sessions with verbatim notes: 69
 3 distinct agents logging to the same file.
 59 sessions logged by automated cron agents.
 ```
+
+**Naming note.** This report is kept as published for the 31-day window. It uses Conjure Rate (CR) for GH / HH across all sessions and across speed sessions. Ghost Hours now keeps Conjure Rate for unlock sessions only and calls those figures the leverage ratio: 11.7x overall and 4.9x for speed. The 11.7x below is the overall leverage ratio.
 
 ### What the numbers mean
 
