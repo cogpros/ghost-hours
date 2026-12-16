@@ -2,10 +2,10 @@
 # advance.sh -- Ghost Hours state machine. The agent calls this, never emulates it.
 # Usage: advance.sh [--reset | --start | --answer "response"]
 # Reads/writes: ~/.claude/state/ghost-hours/current.json
-# Returns: exactly one output for the agent to relay verbatim. Nothing more.
+# Returns: one STEP/OUTPUT pair per call (never prints fwc_eom or x-private* fields).
 set -euo pipefail
 
-STATE_FILE="$HOME/.claude/state/ghost-hours/current.json"
+STATE_FILE="${GHOST_HOURS_STATE_FILE:-$HOME/.claude/state/ghost-hours/current.json}"
 CONFIG_FILE="$HOME/.ghost-hours/config.json"
 
 # --- Helpers ---
@@ -18,6 +18,29 @@ d=json.load(open(f))
 d['$1']=$2
 json.dump(d,open(f,'w'),indent=2)
 "
+}
+
+dump_public_state() {
+  python3 - "$STATE_FILE" << 'PYEOF'
+import json
+import sys
+
+def strip_private(obj):
+    if isinstance(obj, dict):
+        return {
+            k: strip_private(v)
+            for k, v in obj.items()
+            if k != "fwc_eom" and not k.startswith("x-private")
+        }
+    if isinstance(obj, list):
+        return [strip_private(v) for v in obj]
+    return obj
+
+with open(sys.argv[1], "r", encoding="utf-8") as f:
+    data = json.load(f)
+
+print(json.dumps(strip_private(data), indent=2))
+PYEOF
 }
 
 # --- Reset ---
@@ -253,8 +276,8 @@ case "$STEP" in
     write_state "step" '"log"'
     echo "STEP:log"
     echo "OUTPUT:READY_TO_LOG"
-    # Dump the full state for the logging command
-    cat "$STATE_FILE"
+    # Dump only non-private state; log-ghost-hours.sh --from-state reads fwc_eom directly.
+    dump_public_state
     ;;
 
   log)

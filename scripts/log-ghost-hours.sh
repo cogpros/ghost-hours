@@ -20,7 +20,7 @@ fi
 
 TYPE="" HUMAN="" GH="" DESC="" SOURCE="claude-cli"
 SUBTYPE="" GH_CONF="" TAGS="" BACKLOG="" FWC="" FWC_EOM="" FWC_SOURCE="" NOTE="" PROJECT=""
-AMEND="" AMEND_FIELDS=""
+AMEND="" FROM_STATE="" STATE_FILE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -39,6 +39,16 @@ while [[ $# -gt 0 ]]; do
     --note)     NOTE="$2";     shift 2 ;;
     --project)  PROJECT="$2";  shift 2 ;;
     --amend)    AMEND="$2";    shift 2 ;;
+    --from-state)
+      FROM_STATE="1"
+      if [[ $# -ge 2 && "${2:-}" != --* ]]; then
+        STATE_FILE="$2"
+        shift 2
+      else
+        STATE_FILE="${GHOST_HOURS_STATE_FILE:-$HOME/.claude/state/ghost-hours/current.json}"
+        shift 1
+      fi
+      ;;
     *) echo "Unknown arg: $1"; exit 1 ;;
   esac
 done
@@ -127,16 +137,18 @@ AMENDEOF
 fi
 
 # --- Normal log mode ---
-if [[ -z "$TYPE" || -z "$HUMAN" || -z "$GH" || -z "$DESC" ]]; then
+if [[ -z "$FROM_STATE" ]] && [[ -z "$TYPE" || -z "$HUMAN" || -z "$GH" || -z "$DESC" ]]; then
   echo "Usage: log-ghost-hours.sh --type <unlock|speed> --hugr <mins> --gh <mins> --desc \"description\""
+  echo "       log-ghost-hours.sh --from-state [state.json] [--source claude-cli] [--project name] [--tags \"tag1,tag2\"]"
   echo ""
-  echo "Required:"
+  echo "Required (unless provided via --from-state):"
   echo "  --type      unlock | speed"
   echo "  --hugr      minutes the hugr (human+AI) spent"
   echo "  --gh        estimated minutes this would take solo"
   echo "  --desc      what was accomplished (max 280 chars)"
   echo ""
   echo "Optional:"
+  echo "  --from-state [path] read session fields (including silent fwc_eom) from advance.sh state JSON"
   echo "  --subtype   restoration | bypass | augmentation (unlock only)"
   echo "  --confidence low | medium | high"
   echo "  --tags      comma-separated tags"
@@ -155,9 +167,10 @@ if [[ -z "$TYPE" || -z "$HUMAN" || -z "$GH" || -z "$DESC" ]]; then
   exit 1
 fi
 
-python3 - "$TYPE" "$HUMAN" "$GH" "$DESC" "$SOURCE" "$SUBTYPE" "$GH_CONF" "$TAGS" "$BACKLOG" "$FWC" "$NOTE" "$PROJECT" "$FWC_EOM" "$FWC_SOURCE" "$WRITER" << 'PYEOF'
+python3 - "$TYPE" "$HUMAN" "$GH" "$DESC" "$SOURCE" "$SUBTYPE" "$GH_CONF" "$TAGS" "$BACKLOG" "$FWC" "$NOTE" "$PROJECT" "$FWC_EOM" "$FWC_SOURCE" "$WRITER" "$FROM_STATE" "$STATE_FILE" << 'PYEOF'
 import sys
 import os
+import json
 import importlib.util
 
 args = sys.argv[1:]
@@ -165,14 +178,60 @@ type_, human, gh, desc, source = args[0], args[1], args[2], args[3], args[4]
 subtype, gh_conf, tags_str, backlog = args[5], args[6], args[7], args[8]
 fwc, note, project = args[9], args[10], args[11]
 fwc_eom, fwc_source, writer_path = args[12], args[13], args[14]
+from_state, state_file = args[15], args[16]
+
+state_tags = []
+if from_state:
+    try:
+        with open(state_file, "r", encoding="utf-8") as f:
+            state = json.load(f)
+    except Exception as e:
+        print(f"Error: Failed to read state file '{state_file}': {e}", file=sys.stderr)
+        sys.exit(1)
+
+    if not type_ and state.get("type"):
+        type_ = str(state["type"])
+    if not human and state.get("human_mins") is not None:
+        human = str(state["human_mins"])
+    if not gh and state.get("gh_mins") is not None:
+        gh = str(state["gh_mins"])
+    if not desc and state.get("desc"):
+        desc = str(state["desc"])
+    if not subtype and state.get("subtype"):
+        subtype = str(state["subtype"])
+    if not gh_conf and state.get("gh_confidence"):
+        gh_conf = str(state["gh_confidence"])
+    if not backlog and state.get("backlog") is not None:
+        backlog = str(state["backlog"])
+    if not fwc and state.get("fwc") is not None:
+        fwc = str(state["fwc"])
+    if not fwc_eom and state.get("fwc_eom") is not None:
+        fwc_eom = str(state["fwc_eom"])
+    if not note and state.get("note"):
+        note = str(state["note"])
+    if not project and state.get("project"):
+        project = str(state["project"])
+
+    raw_state_tags = state.get("tags")
+    if isinstance(raw_state_tags, list):
+        state_tags = [str(t).strip() for t in raw_state_tags if str(t).strip()]
+    elif isinstance(raw_state_tags, str) and raw_state_tags.strip():
+        state_tags = [t.strip() for t in raw_state_tags.split(",") if t.strip()]
+
+missing = [name for name, val in [("type", type_), ("hugr", human), ("gh", gh), ("desc", desc)] if not val]
+if missing:
+    print(f"Error: Missing required field(s): {', '.join(missing)}", file=sys.stderr)
+    sys.exit(1)
 
 # Import the writer module
 spec = importlib.util.spec_from_file_location("ghost_hours_writer", writer_path)
 w = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(w)
 
-# Parse tags
-tags = [t.strip() for t in tags_str.split(",") if t.strip()] if tags_str else None
+# Parse and merge tags (state tags first, then CLI tags, preserving order)
+cli_tags = [t.strip() for t in tags_str.split(",") if t.strip()] if tags_str else []
+merged_tags = list(dict.fromkeys(state_tags + cli_tags))
+tags = merged_tags or None
 
 # Build entry
 entry = w.build_session_entry(

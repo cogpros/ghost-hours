@@ -71,7 +71,7 @@ ONE question per message. Wait for the answer before asking the next. Never batc
 
 ### State Machine
 
-`scripts/advance.sh` is the flow's state machine. Call it; never emulate it. It returns exactly one output per call -- relay that output verbatim, collect the answer, and feed it back with `--answer`. Start each entry with `advance.sh --reset` then `advance.sh --start`.
+`scripts/advance.sh` is the flow's state machine. Call it; never emulate it. It returns exactly one output per call -- relay user-facing prompt outputs verbatim, collect the answer, and feed it back with `--answer`. Agent directives (`STEP:summary`, `AGENT_PROVIDES_*`, `READY_TO_LOG`) are internal to the agent and are never relayed to the user. Start each entry with `advance.sh --reset` then `advance.sh --start`.
 
 ### Flow
 
@@ -83,7 +83,7 @@ Ask: "Here's what I see. Does this grouping look right, or should anything be sp
 Then run Steps 0.5-9 for EACH group separately (reset the state machine between groups).
 
 **Step 0.5: SILENT agent FW-C**
-Compute your own FW-C score for this group. Do NOT output it. Do NOT mention it. Do NOT hint at it. Pass it to the state machine (`fwc_eom=N`) and log it via `--fwc-eom`. This is blind calibration data, revealed ONLY during /ghost-hours retro, AFTER the user gives their FW-R. Any earlier mention breaks the measurement instrument.
+Compute your own FW-C score for this group. Do NOT output it. Do NOT mention it. Do NOT hint at it. Pass it to the state machine (`fwc_eom=N`); it stays in the local state file (never printed by `advance.sh`) and is read by `log-ghost-hours.sh --from-state` (or passed via `--fwc-eom` when logging directly). This is blind calibration data, revealed ONLY during /ghost-hours retro, AFTER the user gives their FW-R. Any earlier mention breaks the measurement instrument.
 
 **Step 1: FW-C**
 Ask: "How heavy was this? (1-10)"
@@ -140,7 +140,16 @@ If FW-C >= 5, ask: "Want to say anything about why?"
 Record verbatim. Do not summarize or edit. If the user declines, move on.
 
 **Step 7: Log It**
-Run the logging script:
+Run the logging script from the state machine's state file (this reads the silent `fwc_eom` directly without printing it):
+```bash
+bash [skill_dir]/scripts/log-ghost-hours.sh \
+  --from-state \
+  --source claude-cli \
+  [--tags "tag1,tag2"] [--project name]
+```
+Then advance the state machine with `advance.sh --answer "logged"`.
+
+For direct logging without `advance.sh`, pass explicit flags instead:
 ```bash
 bash [skill_dir]/scripts/log-ghost-hours.sh \
   --type [type] --hugr [mins] --gh [mins] --desc "[desc]" \
@@ -245,7 +254,7 @@ The script handles the preview and confirmation. Retrospection scores are folded
 
 Real footguns. Read before editing the flow.
 
-- **The silent agent FW-C is instrument-breaking if voiced early.** Step 0.5 computes the agent's own FW-C estimate for blind calibration. Mentioning it to the user before retro Step 5, even once, contaminates the calibration data set permanently. The user's FW-C must be elicited cold. No comparison, no nudge, no "I would have said X." Log it only via `--fwc-eom`.
+- **The silent agent FW-C is instrument-breaking if voiced early.** Step 0.5 computes the agent's own FW-C estimate for blind calibration. Mentioning it to the user before retro Step 5, even once, contaminates the calibration data set permanently. The user's FW-C must be elicited cold. No comparison, no nudge, no "I would have said X." Log it only via `--from-state` (from `advance.sh` state) or `--fwc-eom`.
 - **Pacing rule violations corrupt calibration.** Batched questions ("rate it 1-10 and tell me if AI was needed") trigger anchoring. The one-question-per-message rule is a measurement constraint, not a UX preference. Do not collapse steps even if the user seems impatient.
 - **The 25x ratio cap is soft.** Entries above 25x are not rejected, only auto-tagged `gh_confidence: "review"`. Do not refuse a high-ratio entry. The tag is the signal; review happens later.
 - **Partial entries are not recovered.** If the conversation ends mid-flow, no entry is written. There is no resume. The agent must complete all steps in the same session before the logging script runs.
