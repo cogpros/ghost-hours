@@ -175,7 +175,7 @@ elif step == "type":
         state["step"] = "gh_estimate"
         save_state()
         emit("gh_estimate", "AGENT_PROVIDES_GH_RANGE")
-    elif re.search(r"\b(?:no|unlock)\b", lower):
+    elif re.search(r"\b(?:no|nope|nah|unlock)\b", lower):
         state["type"] = "unlock"
         event_label = active_event_label()
         if event_label:
@@ -199,7 +199,7 @@ elif step == "subtype_restore":
         state["step"] = "gh_estimate"
         save_state()
         emit("gh_estimate", "AGENT_PROVIDES_GH_RANGE")
-    elif re.search(r"\bno\b", lower):
+    elif re.search(r"\b(?:no|nope|nah)\b", lower):
         event_label = active_event_label()
         state["step"] = "subtype_bypass"
         save_state()

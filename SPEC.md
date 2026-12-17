@@ -300,7 +300,7 @@ ghost-hours/
 
 ## Historical Snapshot: First 31-Day Report (`ANON-001`)
 
-The fenced block below is preserved verbatim as originally published from the first 31-day window of `ANON-001` (`GHH-5`). The current cumulative snapshot lives at the top of [`README.md`](README.md).
+The fenced block below is preserved verbatim as originally published from the first 31-day window of `ANON-001`. The current cumulative snapshot lives at the top of [`README.md`](README.md).
 
 ```
 === THE GHOST HOURS OPEN DATASET 2026 -- SAMPLE REPORT ===
@@ -362,9 +362,9 @@ Sessions with verbatim notes: 69
 59 sessions logged by automated cron agents.
 ```
 
-**Historical and naming note.** This fenced report is kept verbatim as published (`GHH-5`). Two clarifications apply:
+**Historical and naming note.** This fenced report is kept verbatim as originally published. Two clarifications apply:
 1. **Date-range erratum:** Line 2 prints `Period: 2026-02-24 to 2026-03-14` (19 calendar days), which conflicts with `Span: 31 days | Days active: 31 | Sessions: 170`. The shipped export (`dataset/ghost-hours-export-2026-12-06.json`) verifies that those 170 sessions span `2026-02-12` through `2026-03-14` (31 active days).
-2. **Rate label (`GHH-5`):** The report uses `Conjure Rate (CR)` for overall and speed `GH / HH`. Ghost Hours now reserves `Conjure Rate` for unlock sessions only and calls those figures the **leverage ratio** (`11.7x` overall and `4.9x` for speed).
+2. **Rate label:** The report uses `Conjure Rate (CR)` for overall and speed `GH / HH`. Ghost Hours now reserves `Conjure Rate` for unlock sessions only and calls those figures the **leverage ratio** (`11.7x` overall and `4.9x` for speed).
 
 ### Reading the Snapshot Under Tier-1 Boundaries
 

@@ -9,7 +9,7 @@ Usage:
   refresh-dataset.py            # refresh dataset/ + README in the repo root
   refresh-dataset.py --dry-run  # validate and print rendered blocks, write nothing
 
-Dependencies: Python 3.7+ (standard library only).
+Dependencies: Python 3.9+ (standard library only).
 Copyright 2026 Dustin Pollock. Licensed under Apache 2.0.
 """
 

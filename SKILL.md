@@ -33,7 +33,7 @@ metadata:
     bins:
       - python3
       - bash
-  compatibility: "Python 3.7+ (stdlib only), bash. Tested on macOS and Linux; Windows msvcrt locking path is best-effort."
+  compatibility: "Python 3.9+ (stdlib only), bash. Tested on macOS and Linux; Windows msvcrt locking path is best-effort."
 triggers:
   - "ghost hours"
   - "run ghost hours"
@@ -270,7 +270,7 @@ Scorecard verification: see `references/output-scorecard.md`.
 
 ## Dependencies and Files
 
-- **Runtime:** `python3` 3.7+ (standard library only), `bash` 3.2+. No network calls or third-party packages.
+- **Runtime:** `python3` 3.9+ (standard library only), `bash` 3.2+. No network calls or third-party packages.
 - **Scripts (`[skill_dir]/scripts/`):**
   - `ghost_hours_writer.py`: public JSONL write engine, schema validator, config storage, and amendment resolver.
   - `log-ghost-hours.sh`: CLI wrapper for logging (`--from-state` or direct flags) and validated `--amend`.

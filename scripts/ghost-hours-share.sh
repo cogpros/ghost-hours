@@ -89,14 +89,14 @@ RETRO_KEEP = {"date", "type", "fwr", "fwr_source", "schema_version"}
 participant_id = config.get("participant_id", "unknown")
 
 # Fold retrospection scores only when exactly one speed/unlock row owns that session_id.
-session_id_counts: dict[str, int] = {}
+session_id_counts = {}
 for item in sessions:
     if item.get("type") in ("speed", "unlock") and item.get("session_id"):
         sid = item["session_id"]
         session_id_counts[sid] = session_id_counts.get(sid, 0) + 1
 
-retro_by_session: dict[str, dict] = {}
-warned_ambiguous: set[str] = set()
+retro_by_session = {}
+warned_ambiguous = set()
 for retro in retros:
     sid = retro.get("session_id")
     if not sid:
@@ -116,7 +116,7 @@ for retro in retros:
 x_suppressed_tags = 0
 x_suppressed_projects = 0
 export_entries = []
-matched_retro_sids: set[str] = set()
+matched_retro_sids = set()
 
 for item in sessions:
     if item.get("tags"):

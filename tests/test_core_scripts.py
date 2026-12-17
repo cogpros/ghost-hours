@@ -272,6 +272,32 @@ class AdvanceStateMachineTests(unittest.TestCase):
         self.assertNotEqual(long_desc.returncode, 0)
         self.assertIn("280", long_desc.stdout + long_desc.stderr)
 
+    def test_nope_and_nah_accepted_in_type_and_subtype_restore(self) -> None:
+        cfg_dir = self.root / "home" / ".ghost-hours"
+        cfg_dir.mkdir(parents=True)
+        (cfg_dir / "config.json").write_text(
+            json.dumps({"event_label": "the incident", "recovery_tag": "incident-recovery"}),
+            encoding="utf-8",
+        )
+        for neg in ("nope", "nah"):
+            with self.subTest(neg=neg):
+                self.assertEqual(self.advance("--reset").returncode, 0)
+                for args in (("--start",), ("--answer", "fwc_eom=4"), ("--answer", "3")):
+                    self.assertEqual(self.advance(*args).returncode, 0)
+                r_type = self.advance("--answer", neg)
+                self.assertEqual(r_type.returncode, 0, r_type.stderr)
+                self.assertIn("STEP:subtype_restore", r_type.stdout)
+                r_restore = self.advance("--answer", neg)
+                self.assertEqual(r_restore.returncode, 0, r_restore.stderr)
+                self.assertIn("STEP:subtype_bypass", r_restore.stdout)
+
+        # Substring false positives containing "no" (such as "another") are still rejected.
+        self.assertEqual(self.advance("--reset").returncode, 0)
+        for args in (("--start",), ("--answer", "fwc_eom=4"), ("--answer", "3")):
+            self.assertEqual(self.advance(*args).returncode, 0)
+        bad = self.advance("--answer", "another day")
+        self.assertNotEqual(bad.returncode, 0)
+
 
 class LogAndStatsScriptTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -563,8 +589,8 @@ class ShareAndRefreshScriptTests(unittest.TestCase):
         self.write_synth_log()
         cfg_path = self.home / ".ghost-hours" / "config.json"
 
-        # Against real repo dataset/ (1200+ rows), small log must fail shrinking check
-        # and leave <log-dir>/share/ absent.
+        # Against the shipped dataset in dataset/ (1,077 entries), a 2-session log
+        # must fail the shrinking check and leave <log-dir>/share/ absent.
         shrink_fail = subprocess.run(
             [sys.executable, str(REFRESH_PY), "--dry-run"],
             env=self.env,

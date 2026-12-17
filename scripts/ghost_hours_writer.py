@@ -5,7 +5,7 @@ Handles structured entry creation, validation against the Ghost Hours v1.0 publi
 contract, file locking (fcntl on POSIX, msvcrt on Windows), locked append, and
 append-only amendment resolution.
 
-Dependencies: Python 3.7+ (standard library only).
+Dependencies: Python 3.9+ (standard library only).
 Copyright 2026 Dustin Pollock. Licensed under Apache 2.0.
 """
 
