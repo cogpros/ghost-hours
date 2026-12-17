@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+[HISTORICAL / ARCHIVED -- DO NOT RUN ON LIVE v1.0 LOGS]
+One-shot pre-1.0 migration script kept strictly as historical reference.
+All active logs are already on schema 1.0.
+
 migrate-legacy-log.py -- Migrate a pre-1.0 log.jsonl to the Ghost Hours v1.0 schema.
 
 Adds session_id, schema_version, and entry_class to existing entries.

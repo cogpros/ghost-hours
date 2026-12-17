@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0"
 ---
 
-Nested copy, not a live skill; duplicates the live `closing-time-cli-facts` skill.
+Nested copy, not a live skill; **HISTORICAL / ARCHIVED**: superseded by `../closing-time/SKILL.md`, which now handles Claude Code, Grok Build, Antigravity (`agy`) CLI, and Codex in one unified skill.
 
 # Closing Time CLI Facts
 

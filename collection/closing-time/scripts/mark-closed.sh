@@ -1,13 +1,10 @@
 #!/usr/bin/env bash
-# mark-closed.sh -- Called by closing-time Phase 5 (Seal) to write proof of closure.
+# mark-closed.sh -- Write atomic per-session and latest closure markers for closing-time.
 #
-# Per-session marker ($STATE_ROOT/closing-time/<sid>.json) is authoritative.
-# A single-slot file ($STATE_ROOT/closing-time-completed.json) is also written
-# for consumers that only care about "the most recent close".
-#
-# State root defaults to ~/.closing-time/state; override with CLOSING_TIME_STATE.
-#
+# Per-session marker: ${CLOSING_TIME_STATE:-$HOME/.closing-time/state}/closing-time/<session_id>.json
 # Usage: mark-closed.sh <session_id>
+#
+# Copyright 2026 Dustin Pollock. Licensed under Apache 2.0.
 set -euo pipefail
 umask 077
 
@@ -15,45 +12,43 @@ STATE_DIR="${CLOSING_TIME_STATE:-$HOME/.closing-time/state}"
 PER_SESSION_DIR="$STATE_DIR/closing-time"
 SESSION_ID="${1:-}"
 
-# Fall back to a current-session-id.txt cache if one exists. WARNING: a shared
-# cache like this is clobbered by concurrent sessions — always pass the session
-# id explicitly when you can.
 if [[ -z "$SESSION_ID" && -f "$STATE_DIR/current-session-id.txt" ]]; then
-    SESSION_ID=$(cat "$STATE_DIR/current-session-id.txt")
+  SESSION_ID="$(cat "$STATE_DIR/current-session-id.txt")"
 fi
 
 if [[ -z "$SESSION_ID" ]]; then
-    echo "ERROR: no session_id provided and $STATE_DIR/current-session-id.txt missing" >&2
-    echo "Pass session_id as first argument." >&2
-    exit 1
+  echo "ERROR: no session_id provided and $STATE_DIR/current-session-id.txt missing" >&2
+  echo "Pass session_id as first argument." >&2
+  exit 1
 fi
 
 mkdir -p "$PER_SESSION_DIR"
 
-TS=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+TS="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
 PER_SESSION_FILE="$PER_SESSION_DIR/${SESSION_ID}.json"
 LEGACY_FILE="$STATE_DIR/closing-time-completed.json"
 
-# Atomic write helper: tmp + mv.
-write_json() {
-    local target="$1"
-    local body="$2"
-    local tmp
-    tmp=$(mktemp "$(dirname "$target")/closing-time-XXXX.json")
-    printf '%s' "$body" > "$tmp"
-    chmod 600 "$tmp"
-    mv -f "$tmp" "$target"
-}
+python3 - "$SESSION_ID" "$TS" "$PER_SESSION_FILE" "$LEGACY_FILE" <<'PYEOF'
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
 
-BODY=$(cat <<EOF
-{
-  "session_id": "$SESSION_ID",
-  "closed_at": "$TS"
-}
-EOF
-)
+sid, ts, per_session, legacy = sys.argv[1:5]
+payload = json.dumps({"session_id": sid, "closed_at": ts}, indent=2) + "\n"
 
-write_json "$PER_SESSION_FILE" "$BODY"
-write_json "$LEGACY_FILE"      "$BODY"
+for raw_target in (per_session, legacy):
+    target = Path(raw_target)
+    fd, tmp_name = tempfile.mkstemp(dir=target.parent, prefix="closing-time-", suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(payload)
+        os.chmod(tmp_name, 0o600)
+        os.replace(tmp_name, target)
+    finally:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+PYEOF
 
 echo "closed: $SESSION_ID at $TS"

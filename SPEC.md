@@ -1,27 +1,34 @@
-# Ghost Hours -- Open Source Skill Specification
+# Ghost Hours: Open Source Skill Specification
 
 **Version:** 1.0.0
 **Author:** Dustin Pollock
-**Date:** 2026-07-01
-**Status:** Stable. Schema 1.0; migration contract honored from here forward.
+**Status:** Stable v1.0 public contract (reviewed and refreshed 2026-12-16).
 
 ---
 
 ## What This Is
 
-Ghost Hours is an open-source Claude Code skill that measures what AI actually does for people.
+Ghost Hours is an open-source skill and CLI toolkit for recording AI-assisted work sessions in a structured, append-only JSONL log.
 
-Not time saved. Time conjured from the AI's work. What changed.
+It separates sessions into **speed** (faster completion of work you could already do) and **unlock** (work you report could not happen without AI, subdivided into `restoration`, `bypass`, and `augmentation`), pairing self-reported time and leverage estimates with **Felt Weight of Completion (FW-C)** and hindsight **Felt Weight at Retrospection (FW-R)**.
 
-It classifies every AI-assisted session into a taxonomy that separates speed (faster at what you could already do) from unlock (doing what you couldn't do before), then further separates unlocks into restoration, bypass, and augmentation. It pairs objective metrics (hours conjured, leverage ratio) with a subjective experiential measure (Felt Weight of Completion) to produce structured, comparable data from the act of simply using AI and reflecting on it for 60 seconds at the end.
+### Claim Boundaries: Two-Tier Framing
 
-It is two things at once:
+To keep empirical claims honest alongside ambitious research questions, this specification separates what the repository establishes from what remains under test:
 
-1. **A personal productivity instrument.** The user sees their own leverage ratios, capability expansion over time, backlog cleared, and a record of what mattered most.
+#### Tier 1: Autoethnographic Substrate (Established Here)
+- A contemporaneous, append-only `n=1` autoethnographic log (`ANON-001`) documenting lived AI-assisted work across time, preserving original rows and drift.
+- Structured self-reported estimates (`gh_mins`, `backlog_months`), recorded paired durations (`human_mins`), operator classifications (`speed`/`unlock`), and blind three-way felt-weight deltas (`ΔFW-calibration = FW-C - FW-R` and `ΔFW-alignment = FW-C - fwc_eom`).
+- **What Tier 1 supports:** existence claims ("this workflow, classification pattern, and blind calibration log occurred in one documented case") and concrete hypothesis generation.
 
-2. **A distributed research framework.** Every installation generates data in the same schema, using the same taxonomy, on the same scales. Comparable across users without centralized collection. Opt-in sharing routes de-identified data to a research dataset. Cite: Pollock 2026.
+#### Tier 2: Falsifiable Hypotheses Under Test (Unproven)
+Each ambitious research thesis stays explicit here with what would disconfirm it:
 
-The taxonomy is the contribution. The tool is the delivery mechanism.
+| Hypothesis | Claim under test | Disconfirmation condition |
+|---|---|---|
+| **H-Recovery** | Repeated `unlock/restoration` entries transitioning later to `speed` track functional recovery over time. | Independent clinical or functional assessments remain flat or decline while self-reported unlocks shift to `speed`. |
+| **H-Process (Freestyle)** | An engineered cognitive-prosthetic process outperforms bare-chat improvisation on the same model (pre-registered in [`experiments/freestyle-reproduction-design.md`](experiments/freestyle-reproduction-design.md)). | Blind-graded outcomes on the pre-registered task battery show the bare-chat arm matches or beats the prosthetic arm (`H0`, published with equal prominence). |
+| **H-Calibration** | Blind agent estimates (`fwc_eom`) and completion ratings (`FW-C`) converge toward hindsight ratings (`FW-R`) over longitudinal use. | Accumulated `FW-R` rows show `|FW-C - FW-R|` or `|fwc_eom - FW-R|` failing to narrow or diverging systematically. |
 
 ---
 
@@ -38,8 +45,6 @@ The taxonomy is the contribution. The tool is the delivery mechanism.
 
 ## The Taxonomy
 
-This is the core intellectual property. Everything else is interface.
-
 ### Session Types
 
 | Type | Definition |
@@ -53,33 +58,31 @@ This is the core intellectual property. Everything else is interface.
 |---------|-----------|-----|
 | **Restoration** | Had the capability, lost it to injury/disability/life event, AI gave it back. | tbi-recovery (or user-defined) |
 | **Bypass** | Could have learned it before the disabling event, but the event blocked the learning path. AI routes around the gap. | tbi-recovery (or user-defined) |
-| **Augmentation** | Never possible for any human working alone, injury or not. AI grants a capability that didn't exist. | -- |
+| **Augmentation** | Could neither do nor learn this before the event (or no life event is configured). AI grants a new capability. | (none) |
 
-### Why This Matters
+### Why This Distinction Matters
 
-No existing framework makes these distinctions. Productivity tools measure speed. Ghost Hours measures capability delta -- the distance between what you are with AI and what you are without it, and whether that distance represents recovery, workaround, or genuine new ground.
-
-For disability and rehabilitation research, the restoration/bypass distinction is the signal. A restoration that later appears as a speed session is measurable functional recovery. That's clinical evidence generated as a byproduct of daily work.
+Standard productivity logs focus on speed. Ghost Hours records the operator's distinction between faster execution (`speed`) and capability expansion (`unlock`: `restoration`, `bypass`, `augmentation`). For disability and rehabilitation contexts, logging `restoration` vs `bypass` provides a structured self-report signal for Tier-2 longitudinal hypothesis testing alongside independent clinical measures.
 
 ---
 
 ## Core Metrics
 
-| Symbol | Name | Definition |
-|--------|------|-----------|
-| HH | Hugr Hours | Time the hugr (human+AI pair) spent working. Minutes in data, displayed as hours. |
-| GH | Ghost Hours | Estimated time a human working alone would need to produce the same output |
-| GH / HH | Leverage ratio | GH / HH for one session type or across all sessions. The cumulative figure is never called CR. |
-| CR | Conjure Rate | GH / HH for unlock sessions only |
-| BM | Backlog Months | How long the task sat undone before AI made it possible |
-| BW | Backlog Weight | sqrt(BM / 12) -- sub-linear psychological cost of inaction |
-| FW-C | Felt Weight of Completion | Self-reported 1-10. How heavy did finishing this feel? |
-| FW-R | Felt Weight at Retrospection | Same scale, logged later. How heavy does it feel now? |
-| delta-FW | Felt Weight Delta | FW-C minus FW-R. Measures insight accuracy. |
+| Symbol | Name | Measurement type | Definition |
+|--------|------|------------------|------------|
+| HH | Hugr Hours | Recorded duration (`human_mins`) | Paired human+AI time spent working (stored in minutes, displayed in hours). |
+| GH | Ghost Hours | Self-reported estimate (`gh_mins`) | Estimated time a human working alone would need for the same output. |
+| GH / HH | Leverage ratio | Derived ratio | `GH / HH` across all sessions or across speed sessions. Cumulative ratio is never called CR. |
+| CR | Conjure Rate | Derived ratio | `GH / HH` for `unlock` sessions only. |
+| BM | Backlog Months | Self-reported estimate | Perceived months the task waited undone. |
+| BW | Backlog Weight | Derived (`sqrt(BM / 12)`) | Sub-linear dampening of long backlog estimates (rounded to 4 decimals). |
+| FW-C | Felt Weight of Completion | Self-reported 1-10 | Felt weight recorded at session completion. |
+| FW-R | Felt Weight at Retrospection | Self-reported 1-10 | Same scale scored later with hindsight. |
+| `fwc_eom` | Blind Agent FW-C | Blind agent estimate 1-10 | Computed silently before operator FW-C; revealed only in retro Step 5. |
+| `ΔFW-calibration` | Calibration delta | Derived (`FW-C - FW-R`) | Positive = felt heavier at completion than in hindsight. |
+| `ΔFW-alignment` | Alignment delta | Derived (`FW-C - fwc_eom`) | Positive = operator rated heavier than the agent's blind guess. |
 
 ### FW-C Anchor Points
-
-Users should calibrate against these descriptions:
 
 | Score | Anchor |
 |-------|--------|
@@ -90,21 +93,19 @@ Users should calibrate against these descriptions:
 | 8 | Capability milestone. First time doing something real. |
 | 10 | New altitude. The trajectory changed. |
 
-These anchors are examples, not rules. Users develop their own calibration over time.
-
-**Known pattern:** Early adopter data shows ceiling clustering at FW-C=10 (38% of rated sessions in the first month). This is expected during initial capability expansion -- when everything is new, many completions genuinely feel like new altitude. The distribution should spread as users calibrate against the anchor points over time. Researchers analyzing FW-C distributions should account for onboarding period effects and consider that FW-C may behave logarithmically at the upper end -- the subjective distance between 9 and 10 is not the same as between 4 and 5. Linear analysis of the 1-10 scale may mask real variation at the top.
+These anchors are examples for within-user calibration. Early `ANON-001` data showed ceiling clustering at `FW-C = 10` (36 of 94 rated sessions, 38%, in the initial 31-day window), suggesting possible upper-end compression during initial onboarding.
 
 ---
 
-## Data Schema
+## Data Schema and Contract Boundary
 
-### Log Format: JSONL
+### Public Contract vs Local Extensions
 
-One line per entry. One file. Human-readable. Grep-friendly.
+- **`schema/session.schema.json`** (`additionalProperties: false`) is the strict v1.0 contract for entries written by the public tools in this repository (`scripts/ghost_hours_writer.py`, `scripts/log-ghost-hours.sh`, `collection/closing-time/scripts/cli-close.py`).
+- Local installations may maintain private extension fields or sidecar record types in a private log outside this schema; `scripts/ghost-hours-share.sh` reads through an explicit allow-list (`KEEP_FIELDS` / `RETRO_KEEP`) and drops all unknown keys and unknown row types so emitted exports always conform to `schema/export.schema.json`.
+- **Log location priority:** `GHOST_HOURS_LOG` environment variable > `log_path` in `~/.ghost-hours/config.json` > `~/.ghost-hours/log.jsonl`.
 
-**Default location:** `~/.ghost-hours/log.jsonl`. Override with `log_path` in `~/.ghost-hours/config.json` or the `GHOST_HOURS_LOG` environment variable (env var wins).
-
-### Session Entry
+### Session Entry Example
 
 ```json
 {
@@ -131,106 +132,56 @@ One line per entry. One file. Human-readable. Grep-friendly.
 }
 ```
 
-### Required Fields
+### Required Session Fields
 
 | Field | Type | Description |
-|-------|------|------------|
-| session_id | UUID v4 | Unique identifier for this session. Generated at log time. Required for retrospection linking. |
-| ts | ISO 8601 | UTC timestamp |
-| date | YYYY-MM-DD | Local date |
-| type | "speed", "unlock", or "methodology-note" | Session classification |
-| entry_class | "human", "scheduler", or "artifact" | Who produced the entry: a live human+agent session, an automated scheduler agent, or a machine-generated artifact. Derived from `source` via a map that installs can extend. |
-| human_mins | integer | Minutes the hugr (human+AI pair) spent working |
-| gh_mins | integer | Estimated minutes this would take solo |
-| desc | string | What was accomplished |
-| source | string | Which agent/tool logged this |
-| schema_version | string | "1.0" -- stable. Migration script covers pre-1.0 logs. |
+|-------|------|-------------|
+| `session_id` | UUID v4 string | Unique session identifier used to link retrospections and amendments. |
+| `ts` | ISO 8601 UTC | Write timestamp in UTC. |
+| `date` | `YYYY-MM-DD` | Local calendar day (canonical day key; never derive from UTC `ts`). |
+| `type` | `"speed"`, `"unlock"`, `"methodology-note"` | Session record type. |
+| `entry_class` | `"human"`, `"scheduler"`, `"artifact"` | Derived from `source` via `ENTRY_CLASS_MAP` (`agy-cli`, `claude-cli`, `codex-cli`, `grok-cli`, `buzz-stack`, `cli`, `manual` -> `human`; `cron`, `scheduler` -> `scheduler`; unknown -> `artifact`). |
+| `human_mins` | integer >= 0 | Recorded paired working minutes. |
+| `gh_mins` | integer >= 0 | Estimated solo minutes. |
+| `desc` | string (`<= 280` chars) | Concise agent/operator summary. |
+| `source` | string | Tool or runtime identifier. |
+| `schema_version` | string | `"1.0"`. |
 
-### Optional Fields
+### Optional Session Fields
 
 | Field | Type | Description |
-|-------|------|------------|
-| subtype | "restoration", "bypass", "augmentation" | Unlock classification. REQUIRED when type is "unlock" (the v1.0 writer gate rejects unlocks without one); MUST be absent otherwise. JSON Schema encodes this as a conditional. |
-| gh_confidence | "low", "medium", "high" | How confident is the GH estimate? |
-| tags | string[] | User-defined tags. The `condition:` prefix is reserved (see Condition Tagging). |
-| backlog_months | float | How long this waited |
-| backlog_weight | float | Calculated: sqrt(BM/12) |
-| fwc | integer 1-10 | Felt Weight of Completion |
-| fwc_source | "operator", "agent-blind" | Who supplied the fwc score: the user, or the agent estimating blind on the user's behalf |
-| fwc_eom | integer 1-10 | The agent's blind FW-C estimate, computed silently at logging time and revealed only during retro. Field name retained for dataset compatibility with pre-1.0 logs; read it as `fwc_agent`. |
-| note | string | Verbatim reflection |
-| project | string | Project name |
+|-------|------|-------------|
+| `subtype` | `"restoration"`, `"bypass"`, `"augmentation"` | Required when `type == "unlock"`; forbidden otherwise. |
+| `gh_confidence` | `"low"`, `"medium"`, `"high"`, `"review"` | Confidence rating; automatically set to `"review"` when `gh_mins / max(human_mins, 1) > 25`. |
+| `tags` | `string[]` | Free-form tags (`condition:` prefix reserved for forward-only regime tags). All tags are stripped on export. |
+| `backlog_months` | number >= 0 | Perceived backlog in months. |
+| `backlog_weight` | number >= 0 | Derived `round(sqrt(backlog_months / 12), 4)`. |
+| `fwc` | integer 1-10 | Felt Weight of Completion. |
+| `fwc_source` | `"operator"`, `"agent-blind"`, `"eom-blind"` | Provenance of `fwc`. Exports normalize `"eom-blind"` to `"agent-blind"`. |
+| `fwc_eom` | integer 1-10 | Silent blind agent FW-C estimate (field name retained for compatibility). |
+| `note` | string (`<= 1000` chars) | Operator's verbatim reflection. |
+| `project` | string | Optional local project label (stripped on export). |
+| `seat` | string | Optional local agent seat label (stripped on export). |
 
 ### Condition Tagging
 
-Ghost Hours logs one pair's output over time. Some questions need more than that: does the same human produce more with a different *process* binding them to the machine? (Kasparov, 2010, on freestyle chess: "Weak human + machine + better process was superior to ... a strong human + machine + inferior process.") Testing that requires labeling which process regime produced each entry.
+Ghost Hours logs one pair's output over time. Some questions test whether the same human produces different outcomes under a different process binding them to the machine (Kasparov, 2010, on freestyle chess: "Weak human + machine + better process was superior to ... a strong human + machine + inferior process.").
 
-The convention: a tag with the reserved prefix `condition:` names the process regime active during the session -- for example `condition:full-stack` vs `condition:bare-chat`. At most one `condition:` tag per entry, recorded at log time; it may coexist with any other tags. No schema change is required; analysis filters on the prefix. Implementations MAY cache the active regime (for example in config) so writers need not scan the log per session; the log's methodology-note remains the source of truth.
+- Convention: at most one `condition:<name>` tag per entry (for example `condition:full-stack` vs `condition:bare-chat`), recorded at log time.
+- **Forward-only rule:** never backfill `condition:` tags onto historical rows. When adopting condition tagging over an existing log, append one dated `methodology-note` declaring the prior regime and stating that per-entry tagging begins going forward. Keep declared-regime rows analytically distinct from contemporaneously tagged rows.
 
-**The integrity rule: conditions are forward-only. Never backfill.** A `condition:` tag asserts "this regime was recorded as active when the session was logged." Stamping old rows with a tag written later converts a retroactive inference into what looks like a contemporaneous observation. That is fabrication, even when the inference is true.
+### Retrospection and Amendment Records
 
-When adopting condition tagging over an existing log, declare the regime instead of rewriting history: log one `methodology-note` entry, dated the day of adoption, stating what regime the prior entries were collected under and that per-entry tagging begins now. This is the protocol-amendment pattern from longitudinal research: amendments are dated and appended; observations are never edited.
+- **Retrospection (`type: "retrospection"`):** required fields `ts`, `type`, `session_id`, `fwr` (1-10), `fwr_source` (`field-report`, `manual`, `migrated`), `source`, `schema_version`; optional `date`, `fwr_note` (`<= 1000` chars). Keyed by `session_id`.
+- **Amendment (`type: "amendment"`):** required fields `ts`, `type`, `session_id`, `changes` (non-empty object), `source`, `schema_version`. Original rows stay immutable. `log-ghost-hours.sh --amend` validates merged changes against `validate_amendment_changes` before appending, and `apply_amendments` applies an amendment only when exactly one `speed`/`unlock` row owns that `session_id` (preserving legacy shared-id pairs intact with a stderr warning).
 
-A declaration and a tag are different evidence classes and MUST NOT be pooled silently. A per-entry `condition:` tag is a recorded observation (the regime was logged as active at write time). A declared regime covering pre-adoption rows is an inference, however well-founded. Condition comparisons SHOULD use recorded rows; analyses that include declared-regime rows MUST report the two classes separately or state that they were pooled and why.
+### Concurrency, Limits, Recovery, and Permissions
 
-```json
-{
-  "type": "methodology-note",
-  "date": "2026-07-10",
-  "desc": "Protocol amendment: condition tagging adopted. All prior entries were collected under condition:full-stack by construction; none are retroactively tagged. Per-entry condition: tagging begins with this entry.",
-  "human_mins": 0,
-  "gh_mins": 0
-}
-```
-
-### Retrospection Entry
-
-```json
-{
-  "ts": "2026-03-22T10:00:00Z",
-  "type": "retrospection",
-  "session_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "fwr": 7,
-  "fwr_source": "manual",
-  "fwr_note": "Verbatim reflection at retrospection time",
-  "source": "claude-cli",
-  "schema_version": "1.0"
-}
-```
-
-Retrospection entries reference `session_id`, not date. This eliminates ambiguity on multi-session days. `fwr_source` records how the score was collected (`field-report`, `manual`, or `migrated`). In the local log the session_id link is safe; exports fold FW-R into the session row and drop the session_id entirely (see Share).
-
-### Schema Version
-
-All entries carry `schema_version`. Schema changes follow these rules: (a) new optional fields are additive and require no migration, (b) field type changes or required field additions trigger a migration script that (i) creates a timestamped backup (`log.jsonl.bak.YYYYMMDD-HHMMSS`), (ii) validates the migrated output has the same entry count as the original, (iii) only replaces the original after validation passes, (c) analysis code must handle mixed-version files by filtering on `schema_version`. Derived fields (backlog_weight) are recomputed during any migration that touches their source fields.
-
-### Concurrency
-
-Multiple agents can write to the same log file. Write safety relies on two mechanisms:
-
-1. **POSIX append atomics (defense-in-depth).** Each entry should stay under 3500 bytes to remain within the PIPE_BUF threshold (4096 bytes). This provides best-effort atomicity on POSIX systems but is not the primary safety mechanism.
-2. **Python-based file locking (primary).** All write operations use Python for both JSON construction and file locking. `fcntl.flock()` on macOS/Linux, `msvcrt.locking()` on Windows. Locking and writing happen in the same Python call. No shell-based locking (flock CLI) is used -- it is not available on macOS or Windows.
-
-All writers MUST use the shell scripts (which delegate to Python) or a Python tool for constructing and appending entries. String concatenation or echo-based JSON construction is prohibited.
-
-### Field Length Limits
-
-To maintain write atomicity and data quality:
-- `desc` MUST be under 280 characters.
-- `note` MUST be under 1000 characters.
-- Writers MUST validate before appending. Entries exceeding limits are rejected with an error, not silently truncated.
-
-### Error Handling
-
-All write operations MUST verify the append succeeded (check exit code / exception). On failure, the entry MUST be printed to stdout so the user can manually recover it. The skill MUST NOT silently discard a completed log entry. A user who just answered 7 questions deserves to see their data even if the write fails.
-
-### Log Integrity
-
-v1.0 does not include checksums or integrity verification on the log file. The report and share commands validate each line as parseable JSON and skip malformed entries with a warning rather than failing silently. A per-entry hash chain is considered for a future version but excluded for simplicity.
-
-### File Permissions
-
-The `~/.ghost-hours/` directory MUST be created with `700` permissions. All files within MUST be created with `600` permissions. The setup script enforces this. The logging script checks permissions on each write and warns if they have been changed. The `event_label` and recovery tags constitute self-disclosed health information and must not be readable by other users on shared machines.
+- **Locking:** `scripts/ghost_hours_writer.py` constructs JSON in Python and appends under an exclusive file lock (`fcntl.flock` on POSIX; best-effort `msvcrt.locking` on Windows). Locking applies across writers using the same lock protocol; entries exceeding `MAX_ENTRY_BYTES` (3500 bytes) emit a stderr warning.
+- **Length limits (inclusive):** `desc <= 280` characters and `note` / `fwr_note <= 1000` characters. Both `ghost_hours_writer.py` and `advance.sh` reject over-limit inputs with an error rather than silently truncating.
+- **Write failure recovery:** if appending fails, `ghost_hours_writer.py` prints the serialized JSON entry to **stderr** so the user can recover it manually, then raises `WriteError`.
+- **Log reading:** `read_log()` skips malformed JSONL lines with a line-numbered stderr warning.
+- **Permissions:** `ensure_directory()` creates directories at mode `0700` (fixing drifted permissions with a warning), and files (`log.jsonl`, `config.json`, exports) are written at mode `0600`. Full-disk encryption remains the operator's responsibility.
 
 ---
 
@@ -238,366 +189,105 @@ The `~/.ghost-hours/` directory MUST be created with `700` permissions. All file
 
 ### `/ghost-hours log`
 
-The guided logging flow. Runs the decision tree.
+Guided logging flow driven by `scripts/advance.sh` (one question per message):
 
-**Flow:**
-
-```
-1. Session summary (agent provides 3-5 bullets of what was accomplished)
-2. "How heavy was this?" --> FW-C (1-10)
-3. "Could this have happened without AI?" --> yes = speed, no = continue
-4. "Is this something you could do before [the event]?" --> yes = restoration, no = continue
-   (skipped if event_label not set -- all unlocks default to augmentation)
-5. "Could you have learned to do this before [the event]?" --> yes = bypass, no = augmentation
-   (skipped if event_label not set)
-6. "How long was this waiting?" --> backlog_months (0 if new)
-7. If FW-C >= 5: "Want to say anything about why?" --> note (verbatim)
-8. Log entry written. Summary displayed.
-```
-
-**Rules:**
-- One question per message. Wait for answer before next question.
-- Do not reword the questions. The tree is the structure.
-- Q4/Q5 only activate after event_label is set (after 5 sessions). Until then, all unlocks are augmentation.
-- The agent provides the GH estimate as a **range** with reasoning (e.g., "I'd estimate 4-8 hours -- where does that feel right?"). The user picks a spot or adjusts. Ranges force active estimation instead of rubber-stamping a number.
-- **GH sanity check:** If the resulting ratio exceeds 25x (gh_mins / human_mins > 25), the agent prompts: "That's a [N]x ratio. Does that feel right?" User can confirm or adjust. Entries above 25x are auto-tagged `gh_confidence: "review"` regardless of user confirmation.
-- **Calibration prompt (first 5 sessions):** Before the GH estimate, the agent says: "Think about what this would take if you had to Google every step, write every line, debug every error, with no AI help. Not the best-case scenario -- the realistic one." Drops after 5 sessions. Session count tracked in config.
-
-**Error handling:**
-- "Skip" or "cancel" at any point aborts. No partial entry is written.
-- Invalid input (non-numeric for FW-C, out of range) gets one retry with the question repeated.
-- "Go back" replays the previous question.
-- If the conversation ends mid-flow, no entry is written. Nothing logs until the full flow completes.
-
-**Agent estimation logic:**
-The agent considers: task complexity, tools/knowledge required, likely solo approach (research, trial-and-error, debugging), and states its reasoning in 1-2 sentences before giving the range. The user confirms or adjusts. This is the most consequential step in the flow -- the quality of GH data depends on it.
-
-### `/ghost-hours amend`
-
-Correct a past entry without hand-editing the log file.
-
-```
-1. Shows recent sessions (last 10) with session_id, date, desc, type
-2. User picks one by session_id or number
-3. Shows the full entry
-4. User specifies which fields to change and new values
-5. Appends an amendment entry:
-   {
-     "type": "amendment",
-     "session_id": "[original session_id]",
-     "ts": "[now]",
-     "changes": { "field": "new_value", ... },
-     "source": "claude-cli",
-     "schema_version": "1.0"
-   }
-6. Original entry is never mutated. Audit trail preserved.
-   Report/share commands apply amendments on read.
+```text
+0. Agent triages multi-thread sessions into separate groups; computes silent fwc_eom (never printed).
+1. "How heavy was this? (1-10)" -> fwc
+2. If fwc >= 5: "Want to say anything about why?" -> note (verbatim, directly after FW-C)
+3. "Could this have happened without AI?" -> yes = speed, no = unlock
+4. If unlock and event_label is set in config:
+     "Is this something you could do before [event_label]?" -> yes = restoration
+     else "Could you have learned to do this before [event_label]?" -> yes = bypass, no = augmentation
+   (if event_label is unset, unlock defaults to augmentation)
+5. Agent presents GH range with reasoning (plus calibration prompt for first 5 sessions).
+   User selects GH; ratio > 25x triggers "That's a [N]x ratio. Does that feel right?"
+   "How confident is that estimate? (low / medium / high)" -> gh_confidence (writer forces "review" above 25x)
+6. "How long was this waiting? (months, or 0 if new)" -> backlog_months (decimals accepted)
+7. Agent passes concise desc (<= 280 chars) to advance.sh, logs via log-ghost-hours.sh --from-state,
+   and closes state with advance.sh --answer "logged".
 ```
 
-### `/ghost-hours report`
-
-Displays aggregate stats.
-
-**Modes:**
-- `report` -- all time
-- `report --week` -- last 7 days
-- `report --month` -- last 30 days
-- `report --since YYYY-MM-DD` -- custom range
-
-**Output includes:**
-- Total sessions, split by type
-- Total GH conjured (hours and work-days)
-- Total HH invested
-- Overall leverage ratio
-- Unlock breakdown by subtype (restoration / bypass / augmentation)
-- Backlog cleared (months and weighted score)
-- FW-C distribution (average, count of 5+, count of 8+)
-- Top 3 highest-FW-C sessions with descriptions
-
-### `/ghost-hours why`
-
-Surfaces the human layer.
-
-Returns the last 5 entries where FW-C >= 5, showing:
-- Date
-- Description
-- FW-C score
-- Verbatim note (if present)
-- Type and subtype
-
-This is the command you run when someone asks "why does this matter?"
+- `advance.sh` strips `fwc_eom` and any `x-private*` keys from stdout; `log-ghost-hours.sh --from-state` reads them directly from the mode-`0600` state file.
+- Skip/cancel resets `advance.sh` and writes nothing; invalid input exits non-zero without writing a partial entry.
 
 ### `/ghost-hours retro`
 
-Log a retrospection score against a past session.
+Double-blind retrospective scoring (one question per message):
 
+```text
+1. Show last 10 sessions with date, session_id prefix, and desc ONLY (hide both fwc and fwc_eom).
+2. User picks a session.
+3. Show anchor chart and ask: "Knowing what followed, how heavy was this really? (1-10)" -> fwr
+4. Ask: "Why?" -> fwr_note (verbatim)
+5. Reveal FW-C, FW-R, and blind agent fwc_eom together with ΔFW-calibration and ΔFW-alignment.
+6. Append retrospection record via build_retrospection_entry + log_entry.
 ```
-1. Shows recent sessions (last 10)
-2. User picks one
-3. "Looking back, how heavy does that completion feel now?" --> FW-R (1-10)
-4. Entry written. Delta displayed if FW-C exists.
-```
+
+### `/ghost-hours amend`
+
+Appends a validated `amendment` record via `scripts/log-ghost-hours.sh --amend <prefix> <flags>`. Refuses ambiguous prefixes, shared-id targets, or invalid field values before writing.
+
+### `/ghost-hours report` and `/ghost-hours why`
+
+- `scripts/ghost-hours-stats.sh [--week | --month | --since YYYY-MM-DD]` filters by local `date`, applies amendments, and prints overall Leverage, Speed Leverage, Unlock CR and subtypes, backlog totals, FW-C distribution, top 3 sessions, note count, and source counts.
+- `/ghost-hours why` displays the last 5 resolved sessions with `fwc >= 5` and their verbatim notes.
 
 ### `/ghost-hours share`
 
-Opt-in research data export.
+Local allow-listed de-identified export via `scripts/ghost-hours-share.sh`:
 
-**Flow:**
-1. Explains what will be shared (Tier 1: de-identified numbers only)
-2. User confirms
-3. Generates export file at `<log-dir>/share/YYYY-MM-DD-export.json` with:
-   - Random participant ID (generated once, stored in config)
-   - All session entries stripped of: desc, note, fwr_note, project, all tag values, ts, session_id. No tag value, including `condition:diagnosed-tbi`, is emitted in export JSON.
-   - Retains: date, type, entry_class, subtype, human_mins, gh_mins, gh_confidence, backlog_months, backlog_weight, fwc, fwc_source, fwc_eom, fwr, fwr_source, schema_version
-   - Retrospection scores are folded into their session rows by session_id BEFORE the id is dropped. Retrospection entries never export with a session_id -- the id is a re-identification vector. Orphan retrospections (whose session is not in the log) export as standalone rows with date and score only.
-   - Top-level counters `x_suppressed_tags` and `x_suppressed_projects` record how many entries had those fields stripped, so analysts know the shape of what was withheld.
-4. Displays the export file contents for review before any transmission
-5. No network transmission occurs in v1.0. When the endpoint ships (v1.1), the share command will POST this file to ghosthours.ca/api/share with a 30-second timeout, single retry, and local confirmation of success/failure. Maximum payload: 1MB (~3,500 de-identified entries).
+1. Loads `~/.ghost-hours/config.json` (creating and saving a persistent random UUID `participant_id` if config does not exist, unless `--no-save-config` is passed).
+2. Strips `desc`, `note`, `fwr_note`, `project`, all tag values (including `condition:example`), `seat`, `ts`, `session_id`, and any local extension keys.
+3. Retains only `participant_id`, `date`, `type`, `entry_class`, `subtype`, `human_mins`, `gh_mins`, `gh_confidence`, `backlog_months`, `backlog_weight`, `fwc`, `fwc_source` (`eom-blind` mapped to `agent-blind`), `fwc_eom`, `fwr`, `fwr_source`, and `schema_version`, plus top-level `x_suppressed_tags` and `x_suppressed_projects`.
+4. Folds retrospection rows into unique matching sessions before dropping `session_id`; unmatched/ambiguous retros export as standalone `retrospection` rows without `session_id`.
+5. Displays counts, field lists, and a sample de-identified entry; interactive mode accepts `p` to print the full JSON payload before saving locally to `<log-dir>/share/YYYY-MM-DD-export.json` (or `--output PATH`). Zero network transmission occurs.
 
-**Privacy guarantees:**
-- No descriptions. No notes. No project names. No tag values. No file paths. No timestamps (date only). No session IDs.
-- Participant ID is random, not derived from any personal info.
-- User reviews the exact payload before it leaves the machine.
-- Share is always manual. Never automatic. Never silent.
-- **Residual risk:** De-identified data retains session frequency, type distributions, and backlog values, which are quasi-identifiers. Full anonymization is not claimed. Users should be aware that de-identification reduces but does not eliminate re-identification risk.
+### `/ghost-hours setup` and Delayed Event-Label Check
 
-### `/ghost-hours setup`
-
-First-time configuration. Lightweight on-ramp. The heavy question comes later.
-
-```
-1. "Ghost Hours measures what AI does for you -- both speed and capability expansion."
-2. Sets log file location (default: ~/.ghost-hours/log.jsonl; GHOST_HOURS_LOG env var overrides)
-3. Generates participant ID (UUID, stored locally)
-4. "Want a reminder to share your de-identified data periodically?"
-   --> yes: "How often? (weekly / monthly / quarterly)" (stored as share_reminder)
-   --> no: share_reminder = null. Never asked again.
-5. Validates Python 3 availability and UUID generation capability.
-6. Done. "Log your first session with /ghost-hours log."
-```
-
-**After 5 sessions logged (triggered automatically):**
-
-```
-"You've logged 5 sessions. Ghost Hours can track something deeper --
-whether AI is restoring capability you lost to a life event."
-"Do you have a life event (injury, disability, career change) that
-affects what you can do?"
-   --> yes: "How would you describe it in a few words?" (stored as event_label)
-         recovery_tag generated: lowercase, spaces to hyphens, strip
-         non-alphanumeric except hyphens, append "-recovery", max 50 chars.
-         Done in Python, not shell.
-         "TBI" -> "tbi-recovery"
-         "post-traumatic stress" -> "post-traumatic-stress-recovery"
-   --> no: event_label = null. All unlocks remain augmentation.
-```
-
-Until the event_label question is answered, Q4/Q5 in the decision tree are skipped. All unlocks default to augmentation. This lets users experience the value before hitting the heavy question.
-
-Config stored in `~/.ghost-hours/config.json`:
-
-```json
-{
-  "log_path": "~/.ghost-hours/log.jsonl",
-  "participant_id": "a1b2c3d4-...",
-  "share_reminder": "monthly",
-  "sessions_logged": 0,
-  "event_label": null,
-  "recovery_tag": null,
-  "event_label_asked": false,
-  "schema_version": "1.0",
-  "setup_date": "2026-03-15"
-}
-```
-
-The `sessions_logged` counter is advisory. In multi-agent scenarios, the count may drift by 1-2 sessions. This is acceptable -- the event_label prompt is guidance, not a gate. The `event_label_asked` flag ensures the question is asked exactly once.
-
-### Config Security
-
-The `config.json` file may contain the user's `event_label`, which constitutes self-disclosed health information. File permissions (600) provide user-level protection. Disk-level protection (full-disk encryption) is the user's responsibility. Ghost Hours does not implement application-level encryption in v1.0 -- the tradeoff is simplicity and inspectability over encryption at rest.
+- Setup verifies Python 3 (`scripts/ghost_hours_writer.py`), asks share-reminder preference (`weekly` / `monthly` / `quarterly` / `no`), and saves `~/.ghost-hours/config.json` (`0600`) with `log_path`, `participant_id`, `share_reminder`, `sessions_logged: 0`, `event_label: null`, `recovery_tag: null`, `event_label_asked: false`, `schema_version: "1.0"`, and `setup_date`.
+- After `sessions_logged >= 5` and `event_label_asked` is `false`, the skill asks once whether a life event affects capability. If yes, `sanitize_recovery_tag(event_label)` computes `<slug>-recovery` (`<= 50` chars) and saves `event_label`, `recovery_tag`, and `event_label_asked: true` via `save_config`.
 
 ---
 
-## Skill File Structure
+## Repository Structure
 
-```
+```text
 ghost-hours/
-  SKILL.md              # Skill definition (the agent reads this)
-  README.md             # For humans. Teaches the taxonomy. Explains the research.
-  SPEC.md               # This document.
-  LICENSE               # Apache 2.0, Dustin Pollock
+  SKILL.md                     # Core /ghost-hours agent instructions
+  README.md                    # Public overview, generated snapshot, limitations, citation
+  SPEC.md                      # This specification
+  LICENSE                      # Apache-2.0, Copyright 2026 Dustin Pollock
   scripts/
-    ghost_hours_writer.py # Core write engine (JSON construction, locking, validation)
-    log-ghost-hours.sh  # CLI logging wrapper
-    advance.sh          # Guided-flow state machine
-    ghost-hours-stats.sh # Report generator
-    ghost-hours-share.sh # Export/share script
-    migrate-legacy-log.py # Pre-1.0 log migration
+    ghost_hours_writer.py      # Public JSONL write engine, validator, config, amendment resolver
+    log-ghost-hours.sh         # CLI logging (--from-state or flags) and validated --amend
+    advance.sh                 # Guided-flow state machine (redacts fwc_eom and x-private*)
+    ghost-hours-stats.sh       # Aggregate report (Leverage + Unlock CR)
+    ghost-hours-share.sh       # Allow-listed de-identified local exporter
+    refresh-dataset.py         # Staged export validator + README/dataset updater
+    migrate-legacy-log.py      # [HISTORICAL] Archived pre-1.0 migration script
   schema/
-    session.schema.json  # JSON Schema for validation
-    export.schema.json   # JSON Schema for share exports
+    session.schema.json        # Public v1.0 session/retro/amendment schema
+    export.schema.json         # Public v1.0 de-identified export schema
+  collection/
+    README.md                  # Active CLI closing-time guide + archived variant index
+    closing-time/              # Single active CLI close skill (Claude, Grok, agy, Codex)
+    closing-time-cli-facts/    # [HISTORICAL] Archived prior variant
+    closing-time-autofill/     # [HISTORICAL] Archived alias
+    closing-time-buzz-facts/   # [HISTORICAL] Retired Buzz close archive
+  dataset/
+    ghost-hours-export-*.json  # Shipped de-identified ANON-001 export
+  experiments/
+    freestyle-reproduction-design.md  # Pre-registered experiment (frozen at 6f11efe)
   references/
-    output-scorecard.md  # Post-run adherence scorecard
-```
-
-### SKILL.md Structure
-
-```markdown
----
-name: ghost-hours
-description: Measure what AI actually does for you. Productivity and capability tracking built as a research framework.
-version: 1.0.0
-author: Dustin Pollock
-commands:
-  - log
-  - report
-  - why
-  - retro
-  - amend
-  - share
-  - setup
----
-
-[Skill instructions for the agent -- the decision tree, the taxonomy,
-the logging rules, the pacing rules. Everything the agent needs to
-run the guided flow correctly.]
+    output-scorecard.md        # Post-run flow and schema adherence scorecard
+  tests/                       # Automated unit, privacy, amendment, and CLI close suites
+  .github/workflows/tests.yml  # CI test workflow
 ```
 
 ---
 
-## What Shipped in v0.9 (public beta)
-
-- [ ] SKILL.md with full decision tree, taxonomy, estimation logic, and error handling
-- [ ] README.md that teaches the framework, the taxonomy, and the limitations
-- [ ] Proof-of-concept sample report (ANON-001 data) in README
-- [ ] Limitations section in README
-- [ ] log command with guided flow, GH range estimation, 25x sanity check
-- [ ] report command with all-time, week, month, since filters
-- [ ] why command
-- [ ] retro command (references session_id)
-- [ ] amend command (append-only corrections, audit trail preserved)
-- [ ] share command (de-identified export to local file, endpoint stubbed)
-- [ ] setup command (lightweight on-ramp, event_label delayed to session 5)
-- [ ] Shell scripts for logging, reporting, sharing (agent-agnostic, any CLI)
-- [ ] Python-based file locking (fcntl on Mac/Linux, msvcrt on Windows)
-- [ ] session_id (UUID) on every session entry (uuidgen with Python uuid4 fallback)
-- [ ] gh_confidence field (optional, low/medium/high, auto-tagged "review" above 25x)
-- [ ] Field length validation (desc < 280, note < 1000)
-- [ ] Write failure recovery (print entry to stdout on failed append)
-- [ ] File permissions enforcement (700 directory, 600 files)
-- [ ] JSON-safe construction (Python json module, never string concatenation)
-- [ ] JSON Schema for session and export formats
-- [ ] Schema version 0.9 (signals schema may change before 1.0)
-- [ ] Apache 2.0 license with copyright held by Dustin Pollock
-- [ ] config.json with participant ID, sessions counter, event_label_asked flag
-- [ ] GH estimation calibration prompts (first 5 sessions, range format)
-- [ ] Tag sanitization (lowercase, hyphens, strip non-alphanumeric, append -recovery, max 50 chars, Python)
-- [ ] Multi-agent documentation (Cowork, other CLI agents, manual logging)
-- [ ] Configurable recovery tags (auto-generated from event_label after session 5)
-- [ ] Migration script for pre-existing legacy logs (add session_id, schema_version, timestamped backup with entry-count validation)
-- [ ] Conditional schema validation (subtype only valid when type=unlock)
-
-## What Ships in v1.0
-
-- Schema version promoted to 1.0 (schema stable, migration contract honored)
-- `entry_class` on every session entry (human / scheduler / artifact), derived from an extensible source map
-- Writer gate: unlock entries require a subtype (restoration / bypass / augmentation)
-- `fwc_source` provenance on every FW-C score (operator vs. agent-blind)
-- `fwc_eom` -- the agent's blind FW-C estimate, logged silently, revealed only at retro
-- Retro blind protocol: three-number reveal (FW-C, FW-R, agent FW-C) with both deltas
-- Session triage: multi-thread sessions split into multiple entries before logging
-- `advance.sh` state machine for the guided flow (the agent calls it, never emulates it)
-- Retrospection sidecar entries with `fwr_source` and verbatim `fwr_note`
-- Export privacy fix: retrospection scores folded into session rows; session_id never exported
-- Export suppression counters (`x_suppressed_tags`, `x_suppressed_projects`)
-- Configurable log location (`log_path` in config, `GHOST_HOURS_LOG` env var)
-
-## Deferred Beyond v1.0
-
-- Live share endpoint at ghosthours.ca/api/share (HTTPS required, participant_id auth, rate limiting)
-- Dashboard (local HTML)
-- `/ghost-hours delta` -- entries with both FW-C and FW-R, sorted by delta magnitude
-- Log rotation strategy for high-volume installations (>50K entries)
-- Periodic recalibration nudge (every 50 sessions or quarterly) -- pending data on drift
-- Per-entry hash chain for log integrity
-- Participant ID rotation (`/ghost-hours setup --reset-id`)
-
----
-
-## Design Decisions
-
-### Why JSONL, not SQLite?
-Grep-friendly. Human-readable. One file to back up. No dependencies. Research teams can process it with Python, jq, R, anything. SQLite is better for queries but worse for portability and inspection.
-
-### Why shell scripts, not a Python package?
-Minimal dependencies: bash and Python 3. No pip install. No virtual environment. The skill tells the agent what to run. The scripts do the work. Python handles all JSON construction (never string concatenation). If someone wants to build a wrapper in another language, the JSONL format is the API.
-
-### Why Apache 2.0?
-Permissive enough that anyone can use it. Attribution required (Dustin Pollock). Patent grant included. Compatible with academic and commercial use. AGPL would block adoption in corporate research settings.
-
-### Why not just a CLI tool?
-The guided flow is the product. The decision tree, the pacing (one question at a time), the agent providing the GH estimate -- these require a conversational interface. A CLI tool logs data. A skill runs a protocol.
-
-### Why FW-C before type classification?
-Asking "how heavy was this?" before "could this have happened without AI?" captures the emotional weight before the analytical frame kicks in. If you classify first, the type contaminates the felt weight. FW-C is the raw signal. Type is the structured signal. Capture raw first.
-
-### Why not require the note?
-The note is the richest data in the entire system. But making it mandatory turns a 60-second flow into a chore. Optional with a nudge (only prompted when FW-C >= 5) means the notes that exist are genuine, not obligatory. Quality over volume.
-
-### Why the event_label after 5 sessions, not in setup?
-Ghost Hours works for everyone. The restoration/bypass subtypes are most meaningful for people with a specific disabling event (TBI, stroke, chronic illness, etc.). But asking about disability on first run is heavy. Delaying to session 5 lets users experience the value before the deeper question. Until then, all unlocks are augmentation. The taxonomy stays adaptive without front-loading the heaviest question.
-
----
-
-## Limitations
-
-This section is required reading for anyone using Ghost Hours data in research. Honest framing of what this framework is and what it is not.
-
-### GH estimates are self-reported and unvalidated
-
-Ghost Hours (the metric) is the user's estimate of how long a task would take without AI. There is no ground truth. No inter-rater reliability. The calibration prompt ("Think about what this would take if you had to Google every step...") provides a starting frame, but estimates vary by user, task type, and experience level. The leverage ratio should be understood as **perceived leverage**, not an objective measurement. Anecdotal evidence from early use suggests estimation accuracy improves with practice rather than drifting, but this has not been formally tested.
-
-### FW-C is not a validated psychometric instrument
-
-Felt Weight of Completion is a self-report scale with anchor points derived from one user's experience. It has not undergone psychometric validation (test-retest reliability, construct validity, factor analysis). The anchors are suggestive, not standardized. Cross-user comparability is aspirational, not proven. Users are told the anchors are "examples, not rules" -- this makes the tool adaptive for personal use but weakens its power as a cross-user research measure.
-
-### No peer review
-
-Dustin Pollock self-published the Ghost Hours Framework paper in 2026. It has not been peer-reviewed. The taxonomy (speed/unlock, restoration/bypass/augmentation) is a proposed classification, not an established standard. External validation is welcomed and needed.
-
-### n=1
-
-The proof-of-concept data comes from one participant over 31 days. Patterns observed (FW-C ceiling clustering, estimation improvement over time, multi-agent logging stability) may not generalize. The dataset becomes meaningful at n>10 with longitudinal coverage.
-
-### Calibration drift
-
-The GH estimation calibration prompt drops after 5 sessions. If estimation accuracy changes over time (in either direction), there is no automatic recalibration mechanism in v0.9. Monitoring for drift is a research question the dataset can answer once sufficient longitudinal data exists.
-
-### Agent anchoring effect
-
-The agent provides the GH estimate as a range, and the user picks a spot. This is better than a single number (forces active estimation), but the agent's range still anchors the user's thinking. Confirmation bias may inflate GH numbers systematically. Researchers should be aware that agent-provided estimates are subject to this effect.
-
-### FW-C is a within-subject measure
-
-Cross-user comparisons of absolute FW-C values are not supported without calibration studies. The anchor points are suggestive, not standardized. Researchers should analyze FW-C trends within participants, not means across participants.
-
-### Backlog months are self-reported
-
-Backlog months represent perceived delay, not measured duration. A user who says "this waited 36 months" may be estimating from memory. The Backlog Weight function dampens outliers, but the raw number should be interpreted as subjective.
-
----
-
-## The Research Angle
-
-When someone installs Ghost Hours and starts logging, three things happen:
-
-1. They get a personal record of what AI does for them. That's the immediate value.
-2. They internalize the taxonomy. Speed vs. unlock becomes a lens they apply naturally. That changes how they think about AI -- from "it saves time" to "it changes what I can do."
-3. If they opt into sharing, their de-identified data joins a dataset that doesn't exist anywhere else: longitudinal, multi-user measurement of AI-assisted capability expansion with experiential data attached.
-
-The dataset grows through utility, not recruitment. People use the tool because it's useful. The research happens as a byproduct.
-
-**Citation line in README and SKILL.md:**
+## Citation
 
 > Ghost Hours is a measurement framework developed by Dustin Pollock.
 > If you use Ghost Hours data in published work, please cite:
@@ -608,11 +298,9 @@ The dataset grows through utility, not recruitment. People use the tool because 
 
 ---
 
-## Proof of Concept: Real Data from Participant ANON-001
+## Historical Snapshot: First 31-Day Report (`ANON-001`)
 
-This is not a demo. This is the de-identified output from the first person to use Ghost Hours daily for 31 days. No descriptions. No notes. No project names. Just the math and the felt weight.
-
-**This goes in the README.** When someone lands on `cogpros/ghost-hours`, this is what they see before they read a single line of documentation.
+The fenced block below is preserved verbatim as originally published from the first 31-day window of `ANON-001` (`GHH-5`). The current cumulative snapshot lives at the top of [`README.md`](README.md).
 
 ```
 === THE GHOST HOURS OPEN DATASET 2026 -- SAMPLE REPORT ===
@@ -674,46 +362,24 @@ Sessions with verbatim notes: 69
 59 sessions logged by automated cron agents.
 ```
 
-**Naming note.** This report is kept as published for the 31-day window. It uses Conjure Rate (CR) for GH / HH across all sessions and across speed sessions. Ghost Hours now keeps Conjure Rate for unlock sessions only and calls those figures the leverage ratio: 11.7x overall and 4.9x for speed. The 11.7x below is the overall leverage ratio.
+**Historical and naming note.** This fenced report is kept verbatim as published (`GHH-5`). Two clarifications apply:
+1. **Date-range erratum:** Line 2 prints `Period: 2026-02-24 to 2026-03-14` (19 calendar days), which conflicts with `Span: 31 days | Days active: 31 | Sessions: 170`. The shipped export (`dataset/ghost-hours-export-2026-12-06.json`) verifies that those 170 sessions span `2026-02-12` through `2026-03-14` (31 active days).
+2. **Rate label (`GHH-5`):** The report uses `Conjure Rate (CR)` for overall and speed `GH / HH`. Ghost Hours now reserves `Conjure Rate` for unlock sessions only and calls those figures the **leverage ratio** (`11.7x` overall and `4.9x` for speed).
 
-### What the numbers mean
+### Reading the Snapshot Under Tier-1 Boundaries
 
-**11.7x Conjure Rate.** For every hour this person invested, AI produced 11.7 hours of output. Not theoretical. Logged session by session over 31 days.
-
-**108 of 170 sessions were unlocks.** 63% of all work done in this period was not possible without AI. Not faster -- not possible. The distinction between speed and unlock is the core of the taxonomy.
-
-**109.3 years of backlog cleared.** Tasks that had been waiting months or years, finally completed. Backlog months are self-reported estimates representing perceived delay, not measured duration. The Backlog Weight function (BW = sqrt(BM/12)) captures the sub-linear psychological cost of that inaction. Cumulative weight: 50.08.
-
-**Average FW-C of 7.3.** On a scale where 5 is "solid work" and 10 is "the trajectory changed," the average session landed between "the compound is working" and "capability milestone." 36 sessions rated 10. This person was not maintaining. They were climbing.
-
-**69 verbatim notes.** Qualitative data captured at the moment of completion. Not visible in this report (privacy). Available to the participant. Available to research if they opt into Tier 2 sharing.
-
-**3 agents, 1 dataset.** Multi-agent logging proven in production. A CLI agent, an autonomous agent, and cron-based automated logging all writing to the same JSONL file with distinct source tags. The schema handles it. The data is clean. And the autonomous agent was barely online -- 2 of 170 sessions. This data is almost entirely one human working with one agent. The multi-agent layer is the floor, not the ceiling.
-
-### What this proves
-
-One person. One month. One framework. Structured, comparable data generated as a byproduct of daily work.
-
-This is what the README shows. Not what Ghost Hours could do. What it did.
-
----
-
-## Resolved Design Questions
-
-1. **Tag flexibility.** YES. Recovery tags are auto-generated from the user's `event_label` set during setup. "TBI" produces `tbi-recovery`. "Stroke" produces `stroke-recovery`. The `subtype` field (restoration/bypass/augmentation) stays standardized across all users -- that's what researchers query on. The tag is the human-readable layer.
-
-2. **Multi-agent support.** YES. Documented and supported from v1. The JSONL schema is the universal layer. Any agent or script that writes valid JSONL to the log file is a valid data source. The `source` field distinguishes entries. Claude Code gets the full guided skill experience. Other CLI agents run the shell scripts directly. Manual logging via terminal is also supported. Cowork compatibility is a v1 requirement -- multiple agents in a shared session each log with their own source tag to the same file.
-
-3. **GH estimation guidance.** YES. The skill includes a calibration prompt for the first 5 sessions: "Think about what this would take if you had to Google every step, write every line, debug every error, with no AI help. Not the best-case scenario -- the realistic one." After 5 sessions, the prompt drops. Users calibrate fast. Session count tracked in config.
-
-4. **Export frequency.** User's choice, asked once during setup. "Want a reminder to share your data periodically?" Yes stores a flag and interval. No means silence forever. Zero nagware. One question, permanent setting.
-
-5. **Dataset name.** The Ghost Hours Open Dataset 2026. Year-stamped. Implies future editions. Signals open access.
+- **11.7x overall leverage ratio (1,977.8h estimated GH / 169.5h recorded HH):** Summarizes one operator's self-reported counterfactual effort relative to paired working time across 170 logged sessions. It reflects perceived leverage, not independently verified solo productivity.
+- **108 unlocks vs 62 speed sessions (63.5% unlocks):** Reflects the operator's session-by-session classification of work they reported needing AI to attempt or finish.
+- **109.3 years perceived backlog cleared (cumulative BW 50.08):** Sums self-reported waiting durations across 39 sessions; `sqrt(BM / 12)` dampens multi-year outliers without converting perceived delay into elapsed time saved.
+- **Average FW-C 7.3 / 10 (94 rated sessions, 36 rated 10):** Lands between the 7 and 8 anchors on this operator's personal scale, showing strong initial ceiling clustering during onboarding.
+- **69 verbatim notes:** Stored locally for qualitative reflection and excluded from de-identified exports.
+- **3 logging sources in one JSONL file:** Demonstrates `claude-cli` (109), `cron-agent` (59), and `autonomous-agent` (2) writing to one log; v1.0 separates human vs automated rows explicitly through `entry_class`.
 
 ---
 
 ## Changelog
 
+- **2026-12-16:** Reviewed and refreshed pre-October docs and scripts: aligned flow order (`note` right after FW-C), updated double-blind `/ghost-hours retro` prompt and hid `fwc` until Step 5, established Two-Tier autoethnographic framing in `SPEC.md`, consolidated active CLI collection into `collection/closing-time/` supporting Claude Code, Grok Build, Antigravity (`agy`) CLI, and Codex with an optional `~/.ghost-hours/local-steps.md` hook, fixed script validation/dry-run/linkage defects, and added the 31-day report date-range erratum.
 - **2026-07-01:** v1.0.0. Schema promoted to 1.0: entry_class, fwc_source, fwc_eom, fwr_source, fwr_note, unlock-requires-subtype gate. Session triage and the retro three-number blind reveal added to the flow. Export folds FW-R into session rows and drops session_id (re-identification fix); suppression counters added. Log path configurable via config or GHOST_HOURS_LOG.
 - **2026-03-22:** HH renamed from Human Hours to Hugr Hours. The label "human hours" implied solo time, which is what GH measures. Hugr hours = paired time. Internal field `human_mins` unchanged for backwards compatibility.
 

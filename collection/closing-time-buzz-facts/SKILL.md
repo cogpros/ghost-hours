@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0"
 ---
 
-Nested copy, not a live skill; retired.
+Nested copy, not a live skill; **HISTORICAL / ARCHIVED (retired)**: kept as historical archive only; see `../closing-time/SKILL.md` for the active CLI close skill.
 
 # Closing Time Buzz Facts
 

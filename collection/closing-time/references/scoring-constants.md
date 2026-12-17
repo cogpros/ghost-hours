@@ -1,11 +1,9 @@
-# Closing-Time Scoring Constants — Single Source of Truth
+# Closing-Time Scoring Constants
 
-Shared by `closing-time`, `closing-time-cli-facts` and `closing-time-buzz-facts`, and the `closing-time-autofill` alias.
-Extracted to end copy-paste drift between the variants.
-**Rule: no closing-time SKILL.md re-types these values. They cite this file and Read it at
-the measurement phase.** Change the values here, nowhere else.
+Shared reference for the `closing-time` CLI session-close skill. Read this file during
+the measurement phase rather than paraphrasing its anchors or frames.
 
-## FW-C Anchor Chart (Felt Weight of Completion, 1–10)
+## FW-C Anchor Chart (Felt Weight of Completion, 1-10)
 
 - 1 = Checked a box. Wouldn't remember it happened.
 - 3 = Plumbing. Had to happen. No emotional weight.
@@ -16,18 +14,20 @@ the measurement phase.** Change the values here, nowhere else.
 
 ## Drift States (4)
 
-- **Stayed on intent** — work shipped matches the first message's ask
-- **Adjacent** — related but expanded scope
-- **Pivoted** — different work than the intent suggested
-- **Snowballed** — started small, ended large
+- **Stayed on intent:** work shipped matches the opening request
+- **Adjacent:** related work with expanded scope
+- **Pivoted:** different work than the opening request
+- **Snowballed:** started small and expanded substantially
 
-Exception: pivots the operator named out loud during the session are direction changes, not drift.
+Pivots the operator explicitly called out during the session count as direction changes rather than drift.
 
-## GH Type Ceilings (sanity check)
+## GH Type Ceilings (conversational sanity prompts)
 
-Replaces a universal 25x cap. If `gh_mins / hugr_mins` exceeds the ceiling,
-surface it ("That's [N]x for [type]. Ceiling is [Y]x. Does that feel right?") — the
-operator decides; never enforce.
+These per-type ceilings guide conversational sanity checks during `closing-time`. If
+`gh_mins / hugr_mins` exceeds the ceiling, ask: `"That's [N]x for [type]. Ceiling is [Y]x. Does that feel right?"`
+The operator decides; never reject an entry. Separately, the core Ghost Hours writer
+(`scripts/ghost_hours_writer.py`) still sets `gh_confidence: "review"` automatically on
+any logged entry whose ratio exceeds `25x`.
 
 | Type | Ceiling |
 |---|---|
@@ -36,13 +36,13 @@ operator decides; never enforce.
 | Bypass | 50x HH |
 | Augmentation | no universal cap (elapsed-with-team frame) |
 
-## GH Counterfactual Frames (Step 5 prompts, by type)
+## GH Counterfactual Frames (by type)
 
 - **Speed:** "If you did this alone, no AI, how long?" (single human person-hours)
-- **Restoration:** "If you tried alone now without restored capability, how long including frustration?" (person-hours with pain multiplier)
+- **Restoration:** "If you tried alone now without restored capability, how long including frustration?" (person-hours with friction)
 - **Bypass:** "Your time scoping + briefing + reviewing, plus the freelancer's time and wait between sync calls" (solo + hire-and-coordinate)
 - **Augmentation:** "Your time scoping + briefing, plus team-elapsed wall-clock including hiring, sync calls, revisions, business-hours response" (solo + team-elapsed)
 
 ## Version
 
-v1.0. Scoring values live only here; the SKILL.md files cite this file.
+v1.1. Cited by `collection/closing-time/SKILL.md`.

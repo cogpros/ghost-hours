@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Record a complete local Buzz capture, canonical measurement, and day seal."""
+"""[HISTORICAL / ARCHIVED] Retired Buzz close recorder kept for archive parity.
+
+Record a complete local Buzz capture, canonical measurement, and day seal.
+"""
 import argparse
 import contextlib
 from datetime import date, datetime, timezone

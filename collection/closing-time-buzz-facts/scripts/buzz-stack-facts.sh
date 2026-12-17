@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# [HISTORICAL / ARCHIVED] Retired Buzz daily-close collector kept for archive parity.
 # Read-only Buzz collection using an already authenticated buzz CLI.
 # Required: BUZZ_RELAY_URL and BUZZ_OPERATOR_NAME or BUZZ_OPERATOR_PUBKEY.
 # Local writes: state directory and public-key/display-name cache only.

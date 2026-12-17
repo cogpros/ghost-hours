@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# [HISTORICAL / OPTIONAL LEGACY HELPER] Not required by the core CLI closing-time flow.
 # resolve.sh — Resolve work items outside the task board.
 #
 # Adds terminal states (park, absorb, kill, done) for items that don't

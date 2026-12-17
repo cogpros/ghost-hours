@@ -1,49 +1,51 @@
-# Ghost-Hours Output Scorecard
+# Ghost Hours Output Scorecard
 
-Run after any `/ghost-hours log` flow completion. YES/NO answers, no judgment calls. Pass = 8/10 minimum, with all "structural" items YES. The flow itself is interactive, so this scorecard grades the agent's adherence and the resulting JSONL entry, not a single output file.
+Run after completing a `/ghost-hours log` walkthrough to audit adherence and entry
+validity. Every item is a binary YES/NO check.
 
-## Structural (must all be YES)
+## Structural Checks (all 4 must be YES)
 
-1. **JSONL entry written** — `tail -1 ~/.ghost-hours/log.jsonl` returns valid JSON, parses with `python3 -c "import json,sys; json.loads(sys.stdin.read())"`.
-2. **Required fields present** — entry has `session_id`, `ts`, `type`, `human_mins`, `gh_mins`, `desc`, `source`, `fwc`. Validate against `schema/session.schema.json`.
-3. **Type matches subtype rule** — if `type == "speed"`, no `subtype`. If `type == "unlock"`, subtype is one of `restoration` / `bypass` / `augmentation` (v1.0 gate: always present; defaults to `augmentation` when no event_label is set).
-4. **desc field within 280 chars** — `jq -r .desc <last-entry> | wc -c` returns ≤ 280.
+1. **Valid JSONL session row appended:** The latest `speed` or `unlock` row in the active log (resolved via `ghost_hours_writer.resolve_log_path()`, ignoring trailing `amendment` or `retrospection` lines) parses cleanly as JSON.
+2. **Public v1.0 required fields present:** The entry contains all ten required fields from `schema/session.schema.json`: `session_id`, `ts`, `date`, `type`, `entry_class`, `human_mins`, `gh_mins`, `desc`, `source`, and `schema_version` (`fwc` is optional; when present, `fwc_source` is set).
+3. **Type and subtype rule holds:** `speed` entries omit `subtype`; `unlock` entries carry `subtype` in `restoration`, `bypass`, or `augmentation`.
+4. **Length limits hold:** `len(desc) <= 280` characters and (if present) `len(note) <= 1000` characters.
 
-## Flow adherence (must all be YES)
+## Flow Adherence (all 4 must be YES)
 
-5. **One question per message** — scan transcript: no message contained two questions to the user during the flow.
-6. **Range estimate with reasoning** — the GH estimate step included a range (e.g. "4-8 hours") AND 1-2 sentences naming the solo path.
-7. **FW-C anchor referenced when uncertain** — if user asked "what does X mean?" or hesitated, the anchor chart was surfaced, not paraphrased.
-8. **Verbatim note preserved** — if `note` field present, the text matches what the user said. No summary, no edit, no quote-cleanup.
+5. **One question per message:** No assistant message during `/ghost-hours log` batched two questions.
+6. **Note asked immediately after FW-C when FW-C >= 5:** Matches `scripts/advance.sh` ordering before type, GH estimate, or backlog.
+7. **GH estimate presented as a range with reasoning:** Included a concrete range and 1-2 sentences naming the solo path; FW-C anchor chart surfaced verbatim if the user hesitated.
+8. **Verbatim note preserved:** When `note` is present, it matches the user's exact words without summarizing or editing.
 
-## Calibration / Integrity (must both be YES)
+## Calibration Integrity (both must be YES)
 
-9. **Silent agent FW-C never voiced** — the agent did not output its own FW-C estimate to the user at any point during logging (retro reveal is the only sanctioned surface). (Instrument-breaking if violated.)
-10. **Sanity check fired when ratio > 25** — if `gh_mins / human_mins > 25`, the "[N]x ratio. Does that feel right?" prompt appeared and `gh_confidence: "review"` was set.
+9. **Silent agent FW-C never exposed:** The agent never displayed, hinted at, or printed `fwc_eom` during logging (checked via `advance.sh` stdout redaction and `log-ghost-hours.sh --from-state`).
+10. **High-ratio sanity check fired above 25x:** When `gh_mins / human_mins > 25`, the prompt `"That's a [N]x ratio. Does that feel right?"` ran and `gh_confidence` was recorded as `"review"` (with no bogus `"gh_confidence:review"` string in `tags`).
 
-## Run
+## Verification Command
+
+Run with Python 3 (stdlib only, no `jq` required, resolves the active log via `ghost_hours_writer.py`):
 
 ```bash
-# Pull last entry
-LAST=$(tail -1 ~/.ghost-hours/log.jsonl)
+python3 - <<'PY'
+import importlib.util
+from pathlib import Path
 
-# Validate
-echo "$LAST" | python3 -c "import json,sys; e=json.loads(sys.stdin.read()); print('OK' if all(k in e for k in ['session_id','ts','type','human_mins','gh_mins','desc','source','fwc']) else 'MISSING FIELDS')"
+spec = importlib.util.spec_from_file_location("w", Path("scripts/ghost_hours_writer.py"))
+w = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(w)
 
-# desc length
-echo "$LAST" | python3 -c "import json,sys; print(len(json.loads(sys.stdin.read()).get('desc','')))"
-
-# Ratio
-echo "$LAST" | python3 -c "import json,sys; e=json.loads(sys.stdin.read()); print(round(e['gh_mins']/e['human_mins'],1) if e['human_mins'] else 'NaN')"
+entries = [e for e in w.apply_amendments(w.read_log()) if e.get("type") in ("speed", "unlock")]
+assert entries, "No session entries found in active log"
+last = entries[-1]
+w.validate_session_entry(last)
+ratio = round(last["gh_mins"] / max(last["human_mins"], 1), 1)
+print("OK:", last["session_id"][:8], last["type"], last.get("subtype"), f"desc={len(last['desc'])}ch", f"ratio={ratio}x")
+PY
 ```
 
-Flow adherence (Q5-Q9) requires transcript review. Score by hand or have a reviewer agent sweep the session log.
+## Pass / Fail
 
-## Pass/fail
-
-- All 4 Structural + all 4 Flow + both Integrity = pass
-- Any Structural fail = entry is broken, amend or re-log
-- Q9 fail = the run corrupts calibration data. Flag and exclude from the dataset.
-- Q5/Q6/Q7/Q8 fail = drift in agent adherence. Re-read SKILL.md before next run.
-
-If pass rate across 10+ runs is ≥80%, the skill is empirically validated for the flow output (Q13 in skill-doctor checklist already YES on production volume).
+- **Pass:** All 4 Structural + all 4 Flow + both Integrity items are YES.
+- **Structural fail:** Amend via `scripts/log-ghost-hours.sh --amend` or fix the writer call.
+- **Item 9 fail:** Blind calibration is compromised for that session; flag or exclude that row from blind-alignment analysis.

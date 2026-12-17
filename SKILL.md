@@ -6,8 +6,9 @@ description: |
   reports on accumulated sessions, (4) retrospecting an old entry with FW-R,
   (5) amending a prior entry, or (6) sharing de-identified data. Classifies
   sessions as speed (faster) or unlock (not possible without AI), with
-  subtypes for restoration, bypass, and augmentation. Pairs objective
-  metrics with Felt Weight of Completion. Research-compatible data format.
+  subtypes for restoration, bypass, and augmentation. Pairs self-reported
+  time and leverage estimates with Felt Weight of Completion in a structured
+  longitudinal format.
   Your session-close protocol can invoke this skill as its measurement
   step. Standalone invocation is correct for one-off task logging.
   NOT FOR: timing in-progress work, capacity planning, billable-hour
@@ -32,61 +33,69 @@ metadata:
     bins:
       - python3
       - bash
-  compatibility: "Python 3.6+, macOS/Linux/Windows. No pip install. No external packages."
+  compatibility: "Python 3.7+ (stdlib only), bash. Tested on macOS and Linux; Windows msvcrt locking path is best-effort."
 triggers:
   - "ghost hours"
   - "run ghost hours"
   - "Measure what AI actually does for you"
 ---
 
-# Ghost Hours -- Agent Instructions
+# Ghost Hours: Agent Instructions
 
 You are running the Ghost Hours measurement framework. Follow these instructions exactly.
 
 ## Setup Detection
 
-Before any command, check if `~/.ghost-hours/config.json` exists.
-- If NOT: run the setup flow before proceeding.
-- If YES: load the config and proceed.
+Before any command, check whether `~/.ghost-hours/config.json` exists.
+- If missing: run `/ghost-hours setup` before proceeding.
+- If present: load the config and proceed.
 
-The log file lives at `~/.ghost-hours/log.jsonl` by default. Users can relocate it via `log_path` in `config.json` or the `GHOST_HOURS_LOG` environment variable.
+The active log path resolves in priority order: `GHOST_HOURS_LOG` environment variable,
+`log_path` in `~/.ghost-hours/config.json`, then `~/.ghost-hours/log.jsonl`.
 
 ## /ghost-hours setup
 
-Lightweight on-ramp. Do NOT ask about life events here.
+Lightweight on-ramp. Do not ask about life events during setup.
 
-1. Say: "Ghost Hours measures what AI does for you -- both speed and capability expansion. Let me set things up."
-2. Create `~/.ghost-hours/` directory.
-3. Run: `python3 [skill_dir]/scripts/ghost_hours_writer.py` to verify Python 3 works.
-4. Ask: "Want a reminder to share your de-identified data periodically? (weekly / monthly / quarterly / no)"
-5. Save config via the writer module.
-6. Say: "Done. Log your first session with /ghost-hours log."
+1. Say: `"Ghost Hours measures what AI does for you: both speed and capability expansion. Let me set things up."`
+2. Verify Python 3 works: `python3 "[skill_dir]/scripts/ghost_hours_writer.py"`.
+3. Ask: `"Want a reminder to share your de-identified data periodically? (weekly / monthly / quarterly / no)"`
+4. Initialize and save `~/.ghost-hours/config.json` via `ghost_hours_writer.load_config()` and `ghost_hours_writer.save_config(cfg)` (creates `~/.ghost-hours/` at mode `0700` and `config.json` at mode `0600` with a persistent random `participant_id`).
+5. Say: `"Done. Log your first session with /ghost-hours log."`
 
 ## /ghost-hours log
 
-The guided logging flow. This is the core protocol.
+The guided logging flow.
 
 ### Pacing Rule
-ONE question per message. Wait for the answer before asking the next. Never batch questions.
+
+Ask **one question per message**. Wait for the user's answer before asking the next.
+Never batch two questions into one message.
 
 ### State Machine
 
-`scripts/advance.sh` is the flow's state machine. Call it; never emulate it. It returns exactly one output per call -- relay user-facing prompt outputs verbatim, collect the answer, and feed it back with `--answer`. Agent directives (`STEP:summary`, `AGENT_PROVIDES_*`, `READY_TO_LOG`) are internal to the agent and are never relayed to the user. Start each entry with `advance.sh --reset` then `advance.sh --start`.
+`scripts/advance.sh` is the guided flow's state machine. Call it rather than emulating
+transitions by hand. Each call returns one `STEP:` line and one `OUTPUT:` line:
+- Relay user-facing prompt lines verbatim to the user, collect the answer, and feed it back with `advance.sh --answer "<response>"`.
+- Internal directives (`STEP:summary`, `AGENT_PROVIDES_GH_RANGE`, `AGENT_PROVIDES_DESC`, `READY_TO_LOG`, and the public state JSON printed at `desc`) are for the agent and are never relayed verbatim to the user.
+- `advance.sh` keeps `fwc_eom` and any `x-private*` keys out of stdout. Pass `--from-state` to `log-ghost-hours.sh` so the log script reads `fwc_eom` directly from the state file without echoing it.
+
+Start each grouped entry with `bash "[skill_dir]/scripts/advance.sh" --reset` followed by `bash "[skill_dir]/scripts/advance.sh" --start`.
 
 ### Flow
 
-**Step 0: Session Triage**
-List what was accomplished in the session, grouped by natural boundaries (different type, different project, different cognitive load). Show the groups to the user for confirmation. A session where you fixed a bug (speed, 20 min) and built a new system (unlock, 3 hours) should NOT be one entry.
+**Step 0: Session Triage (agent pre-step)**
+List what was accomplished in the session, grouped by natural boundaries (different type, different project, different cognitive load). A bug fix (`speed`, 20 min) and building a new system (`unlock`, 3 hours) belong in separate entries.
 
-Ask: "Here's what I see. Does this grouping look right, or should anything be split or combined?"
+Ask: `"Here's what I see. Does this grouping look right, or should anything be split or combined?"`
 
-Then run Steps 0.5-9 for EACH group separately (reset the state machine between groups).
+Run Steps 0.5 through 8 separately for each confirmed group, resetting `advance.sh` between groups.
 
-**Step 0.5: SILENT agent FW-C**
-Compute your own FW-C score for this group. Do NOT output it. Do NOT mention it. Do NOT hint at it. Pass it to the state machine (`fwc_eom=N`); it stays in the local state file (never printed by `advance.sh`) and is read by `log-ghost-hours.sh --from-state` (or passed via `--fwc-eom` when logging directly). This is blind calibration data, revealed ONLY during /ghost-hours retro, AFTER the user gives their FW-R. Any earlier mention breaks the measurement instrument.
+**Step 0.5: Silent Agent FW-C**
+Compute your own FW-C score (1-10) for this group silently. Never display, mention, or hint at it. Feed it to the state machine with `advance.sh --answer "fwc_eom=N"`. It stays in the local state file and is written into the log via `log-ghost-hours.sh --from-state` (or `--fwc-eom` for direct logging). It surfaces only in `/ghost-hours retro` Step 5 after the user supplies FW-R.
 
 **Step 1: FW-C**
-Ask: "How heavy was this? (1-10)"
+Ask: `"How heavy was this? (1-10)"`
 
 Reference the anchor chart if the user seems unsure:
 - 1 = Checked a box. Wouldn't remember it happened.
@@ -96,278 +105,182 @@ Reference the anchor chart if the user seems unsure:
 - 8 = Capability milestone. First time doing something real.
 - 10 = New altitude. The trajectory changed.
 
-**Step 2: Type Classification**
-Ask: "Could this have happened without AI?"
-- YES -> type = "speed". Skip to Step 4.
-- NO -> type = "unlock". Continue to Step 3.
+**Step 2: Verbatim Note (conditional, directly after FW-C)**
+If FW-C >= 5, `advance.sh` moves immediately to `note` so the user explains why it felt heavy before GH estimates or backlog anchor the reflection.
+Ask: `"Want to say anything about why?"`
+Record the response verbatim. Never summarize or edit the user's words. If the user skips or FW-C < 5, continue directly to Step 3.
 
-**Step 3: Subtype Classification (only if event_label is set in config)**
-If `event_label` is null or `event_label_asked` is false, skip this step. All unlocks are "augmentation."
+**Step 3: Type Classification**
+Ask: `"Could this have happened without AI?"`
+- YES -> `type = "speed"`. Skip to Step 5.
+- NO -> `type = "unlock"`. Continue to Step 4.
 
-If event_label exists:
-Ask: "Is this something you could do before [event_label]?"
-- YES -> subtype = "restoration". Done with classification.
-- NO -> Ask: "Could you have learned to do this before [event_label]?"
-  - YES -> subtype = "bypass". Done.
-  - NO -> subtype = "augmentation". Done.
+**Step 4: Subtype Classification (only if `event_label` is set in config)**
+If `event_label` is null or empty in `~/.ghost-hours/config.json`, `advance.sh` skips this step and sets `subtype = "augmentation"`.
 
-Restoration and bypass entries get tagged with the config's `recovery_tag`.
+If `event_label` is set:
+Ask: `"Is this something you could do before [event_label]?"`
+- YES -> `subtype = "restoration"`. `advance.sh` adds `recovery_tag` from config into state `tags`.
+- NO -> Ask: `"Could you have learned to do this before [event_label]?"`
+  - YES -> `subtype = "bypass"`. `advance.sh` adds `recovery_tag` into state `tags`.
+  - NO -> `subtype = "augmentation"`.
 
-**Step 4: GH Estimate**
-Provide your estimate as a RANGE, not a single number.
+**Step 5: GH Estimate**
+Provide your solo-time estimate as a **range** with 1-2 sentences of reasoning covering task complexity, tools/knowledge required, and the likely solo path (research, trial-and-error, debugging).
 
-Consider: task complexity, tools/knowledge required, the likely solo approach (research, trial-and-error, debugging), and state your reasoning in 1-2 sentences.
-
-Say something like: "Without AI, this would mean [describe the solo path]. I'd estimate **4-8 hours** -- where does that feel right?"
-
-The user picks a spot or adjusts.
+Example prompt: `"Without AI, this would mean [solo path]. I'd estimate **4-8 hours**. Where does that feel right?"`
 
 **Calibration prompt (first 5 sessions only):**
-Check `sessions_logged` in config. If < 5, prepend:
-"Think about what this would take if you had to Google every step, write every line, debug every error, with no AI help. Not the best-case scenario -- the realistic one."
+If `sessions_logged < 5` in config, prepend:
+`"Think about what this would take if you had to Google every step, write every line, debug every error, with no AI help. Use the realistic scenario, not the best case."`
 
-**Sanity check:** If the resulting ratio (gh_mins / human_mins) exceeds 25, say:
-"That's a [N]x ratio. Does that feel right?"
-User can confirm or adjust. Entries above 25x are auto-tagged `gh_confidence: "review"`.
+Feed the user's pick and recorded Hugr minutes to `advance.sh --answer "gh=MINS,human=MINS"` (`human` must be a positive integer).
 
-Also ask: "How confident is that estimate? (low / medium / high)" -- store as `gh_confidence`.
+**Sanity check:** If `gh_mins / human_mins > 25`, `advance.sh` emits:
+`"That's a [N]x ratio. Does that feel right?"`
+The user can confirm or adjust. Entries above 25x are auto-tagged `gh_confidence: "review"` by `ghost_hours_writer.py`.
 
-**Step 5: Backlog**
-Ask: "How long was this waiting? (months, or 0 if new)"
+Then ask: `"How confident is that estimate? (low / medium / high)"`
 
-**Step 6: Note (conditional)**
-If FW-C >= 5, ask: "Want to say anything about why?"
-Record verbatim. Do not summarize or edit. If the user declines, move on.
+**Step 6: Backlog**
+Ask: `"How long was this waiting? (months, or 0 if new)"` (whole numbers or decimals such as `1.5` are accepted).
 
-**Step 7: Log It**
-Run the logging script from the state machine's state file (this reads the silent `fwc_eom` directly without printing it):
+**Step 7: Description and Log**
+Feed your concise summary (`<= 280` chars) to `advance.sh --answer "<desc>"`, then run `log-ghost-hours.sh --from-state` so `fwc_eom` and state tags pass directly from disk without printing `fwc_eom`:
+
 ```bash
-bash [skill_dir]/scripts/log-ghost-hours.sh \
+bash "[skill_dir]/scripts/log-ghost-hours.sh" \
   --from-state \
   --source claude-cli \
   [--tags "tag1,tag2"] [--project name]
 ```
-Then advance the state machine with `advance.sh --answer "logged"`.
 
-For direct logging without `advance.sh`, pass explicit flags instead:
+Then finish the state machine with `bash "[skill_dir]/scripts/advance.sh" --answer "logged"`.
+
+For direct non-interactive logging without `advance.sh`:
+
 ```bash
-bash [skill_dir]/scripts/log-ghost-hours.sh \
-  --type [type] --hugr [mins] --gh [mins] --desc "[desc]" \
-  --source claude-cli \
-  [--subtype subtype] [--confidence conf] [--tags "tag1,tag2"] \
-  [--backlog months] [--fwc score] [--fwc-eom score] \
-  [--note "text"] [--project name]
+bash "[skill_dir]/scripts/log-ghost-hours.sh" \
+  --type <unlock|speed|methodology-note> --hugr <mins> --gh <mins> --desc "<desc>" \
+  --source <claude-cli|grok-cli|agy-cli|codex-cli|manual> \
+  [--subtype <restoration|bypass|augmentation>] [--confidence <low|medium|high|review>] \
+  [--tags "tag1,tag2"] [--backlog <months>] [--fwc <1-10>] [--fwc-eom <1-10>] \
+  [--fwc-source <operator|agent-blind|eom-blind>] [--note "<verbatim text>"] [--project <name>]
 ```
 
-`--hugr` is the minutes the hugr (the human+AI pair) spent; `--human` is accepted as an alias. `--fwc-eom` carries your silent blind estimate from Step 0.5.
+`--hugr` (`--human` alias) is paired human+AI time. Display the returned summary (never `fwc_eom`).
 
-Display the summary. Move to the next group, or done.
-
-**Step 8: Optional program tagging**
-If the user tracks entries for an external program (an R&D tax-credit claim, a research study, an internal initiative), add the relevant tag via `--tags`. Ghost Hours does not prescribe these programs; tags are the extension point.
-
-**Step 9: Event Label Check (after 5 sessions)**
-After logging all groups, if `sessions_logged >= 5` AND `event_label_asked` is false:
-Say: "You've logged 5 sessions. Ghost Hours can track something deeper -- whether AI is restoring capability you lost to a life event."
-Ask: "Do you have a life event (injury, disability, career change) that affects what you can do?"
-- YES: "How would you describe it in a few words?" Store as event_label. Generate recovery_tag. Set event_label_asked = true.
-- NO: Set event_label_asked = true. Move on. Never ask again.
+**Step 8: Optional Program Tagging and Event-Label Check**
+- If the user tracks entries for an external program or forward-only `condition:` regime, attach tags via `--tags`.
+- After logging all groups, if `sessions_logged >= 5` and `event_label_asked` is `false`:
+  Say: `"You've logged 5 sessions. Ghost Hours can track something deeper: whether AI is restoring capability you lost to a life event."`
+  Ask: `"Do you have a life event (injury, disability, career change) that affects what you can do?"`
+  - YES: ask `"How would you describe it in a few words?"`, save `event_label`, compute `recovery_tag` via `ghost_hours_writer.sanitize_recovery_tag(event_label)`, set `event_label_asked = true`, and persist with `save_config`.
+  - NO: set `event_label_asked = true`, persist with `save_config`, and never ask again.
 
 ### Error Handling
-- "Skip" or "cancel" at any point: abort. No entry written. Say "Cancelled. No entry logged."
-- Invalid input (non-numeric FW-C, out of range): repeat the question once. If still invalid, abort.
-- "Go back": replay the previous question.
-- If the conversation ends mid-flow, no entry is written.
+
+- If the user says `"skip"` or `"cancel"`, run `advance.sh --reset`, write no entry, and say `"Cancelled. No entry logged."`
+- If `advance.sh` exits non-zero on invalid input, state stays intact; repeat the question once and abort if still invalid.
+- If the conversation ends before Step 7, no entry is written to the log.
 
 ## /ghost-hours report
 
-Run the stats script:
 ```bash
-bash [skill_dir]/scripts/ghost-hours-stats.sh [--week | --month | --since YYYY-MM-DD]
+bash "[skill_dir]/scripts/ghost-hours-stats.sh" [--week | --month | --since YYYY-MM-DD]
 ```
-Display the output.
+
+Display the aggregate output (including overall Leverage, Speed Leverage, and Unlock CR).
 
 ## /ghost-hours why
 
-Read the log file. Find the last 5 entries where `fwc >= 5`. Display:
-- Date
-- Description
-- FW-C score
-- Verbatim note (if present)
-- Type and subtype
-
-If no entries with FW-C >= 5 exist, say: "No high-weight sessions logged yet."
+Read the active log via `ghost_hours_writer.apply_amendments(ghost_hours_writer.read_log())`.
+Display the last 5 `speed`/`unlock` entries where `fwc >= 5` with: date, description, FW-C score, verbatim note (if present), and type/subtype. If none exist, say `"No high-weight sessions logged yet."`
 
 ## /ghost-hours retro
 
-The retrospective felt-weight collection. This is where the blind protocol lives.
-
-### Pacing Rule
-ONE question per message. Same as /ghost-hours log.
+Retrospective felt-weight collection. Follow the same one-question-per-message pacing rule.
 
 ### Flow
 
-1. Read the log. Show the last 10 session entries with: date, session_id (first 8 chars), desc, fwc.
-2. User picks one.
-3. Show the anchor chart (same as Step 1 of /ghost-hours log). Ask: "Looking back, how heavy does this feel now? (1-10)". This is **FW-R**.
-4. Ask: "Why?" Record verbatim as `fwr_note`.
-5. **NOW reveal the agent's blind FW-C** from the original session (stored at logging time as `fwc_eom`). Show all three numbers together:
-   - FW-C (user's score at completion): [X]
-   - FW-R (user's score looking back): [Y]
-   - Agent FW-C (agent's blind estimate): [Z]
-   - Delta (FW-C to FW-R): [X-Y]
-   - Delta (user FW-C to agent FW-C): [X-Z]
-6. Give thoughts on the deltas. What shifted? Why might it have shifted?
-7. Log the retrospection entry via the writer module (`build_retrospection_entry`, keyed by session_id).
+1. Read resolved session entries from the active log. Show the last 10 sessions with: **date, `session_id` (first 8 chars), and `desc` ONLY**. **Hide both `fwc` and `fwc_eom`** so neither prior score anchors FW-R.
+2. User picks a session.
+3. Show the FW-C anchor chart. Ask verbatim:
+   `"Knowing what followed, how heavy was this really? (1-10)"`
+   Record the score as **FW-R**.
+4. Ask: `"Why?"` Record the response verbatim as `fwr_note`.
+5. **Now reveal both hidden scores together** in the three-number blind comparison:
+   - FW-C (user at completion): `[X]`
+   - FW-R (user with hindsight): `[Y]`
+   - Agent FW-C (blind estimate, `fwc_eom`): `[Z]`
+   - Calibration delta (`FW-C - FW-R`): `[X - Y]`
+   - Alignment delta (`FW-C - Agent FW-C`): `[X - Z]`
+6. Discuss what shifted and why.
+7. Append the retrospection record via `ghost_hours_writer.build_retrospection_entry(...)` and `ghost_hours_writer.log_entry(...)` keyed by `session_id`.
 
-### CRITICAL: Blind Protocol
-The agent's FW-C is NEVER shown until Step 5 of retro. Not during /ghost-hours log. Not at session end. Not in summaries. Not in any other context. The ONLY place the agent's FW-C appears is here, after the user has given both their FW-C (at completion) and their FW-R (looking back). This prevents anchoring and preserves the integrity of the research data.
+### Blind Protocol
+
+Never reveal `fwc_eom` before `/ghost-hours retro` Step 5, and hide original `fwc` in retro Step 1 until Step 5. Early exposure contaminates both blind calibration deltas.
 
 ## /ghost-hours amend
 
-1. Read the log. Show the last 10 session entries with: date, session_id (first 8 chars), desc, type.
-2. User picks one.
-3. Show the full entry.
-4. Ask: "Which fields do you want to change?"
-5. For each field, get the new value.
-6. Log an amendment entry. Original is never mutated.
-7. Say: "Amendment logged. Original preserved. Reports will show the corrected values."
+1. Show the last 10 resolved session entries (`date`, `session_id` first 8 chars, `desc`, `type`).
+2. User picks one and names fields to update.
+3. Run `bash "[skill_dir]/scripts/log-ghost-hours.sh" --amend <session-id-prefix> <field flags>`.
+   The script validates the resulting row against `ghost_hours_writer.validate_amendment_changes` before appending an immutable `amendment` record; the original row stays untouched.
+4. Say: `"Amendment logged. Original preserved. Reports will show the corrected values."`
 
 ## /ghost-hours share
 
-Run the share script:
 ```bash
-bash [skill_dir]/scripts/ghost-hours-share.sh
+bash "[skill_dir]/scripts/ghost-hours-share.sh"
 ```
-The script handles the preview and confirmation. Retrospection scores are folded into their session rows at export time; session IDs never leave the machine.
+
+The script prints counts, included/excluded fields, and a sample de-identified entry, allows printing the full JSON payload (`p`) before saving, persists `participant_id` if config is uninitialized, folds retrospections into their session rows so no `session_id` leaves the machine, and writes a local JSON file with zero network calls.
 
 ## Important Rules
 
-- NEVER write entries by constructing JSON manually. Always use the shell scripts or the Python writer module.
-- NEVER skip the pacing rule. One question per message.
-- NEVER reword the decision tree questions. The tree is the structure.
-- NEVER log a partial entry. The full flow must complete before anything is written.
-- NEVER summarize or edit the user's verbatim note.
-- The `desc` field should be YOUR summary of the session (max 280 chars). The `note` field is the USER's words.
-
-## Known Limitations & Gotchas
-
-Real footguns. Read before editing the flow.
-
-- **The silent agent FW-C is instrument-breaking if voiced early.** Step 0.5 computes the agent's own FW-C estimate for blind calibration. Mentioning it to the user before retro Step 5, even once, contaminates the calibration data set permanently. The user's FW-C must be elicited cold. No comparison, no nudge, no "I would have said X." Log it only via `--from-state` (from `advance.sh` state) or `--fwc-eom`.
-- **Pacing rule violations corrupt calibration.** Batched questions ("rate it 1-10 and tell me if AI was needed") trigger anchoring. The one-question-per-message rule is a measurement constraint, not a UX preference. Do not collapse steps even if the user seems impatient.
-- **The 25x ratio cap is soft.** Entries above 25x are not rejected, only auto-tagged `gh_confidence: "review"`. Do not refuse a high-ratio entry. The tag is the signal; review happens later.
-- **Partial entries are not recovered.** If the conversation ends mid-flow, no entry is written. There is no resume. The agent must complete all steps in the same session before the logging script runs.
-- **Subtype gate is state-dependent.** Step 3 fires only if `event_label_asked: true` AND `event_label` is non-null in `~/.ghost-hours/config.json`. If `event_label_asked: false`, all unlocks default to `augmentation`. Step 9 sets the flag after 5 sessions and never re-asks. Do not preempt Step 9.
-- **The v1.0 writer gate requires a subtype on every unlock.** `build_session_entry` rejects unlock entries without a subtype. When the event_label gate is closed, pass `--subtype augmentation` explicitly.
-- **`desc` vs `note` mix-up corrupts the dataset.** `desc` = agent summary (max 280 chars). `note` = user's verbatim words, never edited or summarized. Crossing these breaks downstream analysis (FW-R retrospection, research exports).
-- **The NEVER list in "Important Rules" is load-bearing.** Each NEVER protects measurement integrity. Reframing them as "prefer" weakens the instrument. Do not soften without explicit review.
-- **Triage before logging.** Multi-thread sessions logged as one entry blur the type boundary and inflate GH. Step 0 exists to split them; do not skip it because a session "feels like one thing."
+- NEVER construct log JSON by hand; always use the scripts or `ghost_hours_writer.py`.
+- NEVER batch questions during `/ghost-hours log` or `/ghost-hours retro`.
+- NEVER reword the decision-tree or retro questions.
+- NEVER write a partial entry before the flow completes.
+- NEVER edit or summarize the user's verbatim `note` or `fwr_note`.
+- Keep `desc` (`<= 280` chars, agent summary) separate from `note` (`<= 1000` chars, user's exact words).
 
 ## Worked Example
 
-End-to-end run from a real session shape. Illustrative, not exhaustive.
+Context: 45 minutes paired work refactoring `parse_log.py` to `ast.NodeVisitor`, first time using ASTs.
 
-**Session context:** User spent 45 minutes pairing with an AI agent to refactor a Python script that previously took 6 hours by hand. First time using AST manipulation.
-
-**Agent flow:**
-
-```
-Step 0 (triage): one group -- single thread, single project.
-  - Refactored parse_log.py from regex spaghetti to ast.NodeVisitor
-  - Replaced 8 brittle regex matches with structured visitor pattern
-  - All 12 existing tests pass; added 3 new edge-case tests
-
-Step 0.5 (silent): agent computes its blind FW-C = 7. Not voiced.
-
-Step 1: "How heavy was this? (1-10)"
-  User: 8
-
-Step 2: "Could this have happened without AI?"
-  User: No, never used AST before.
-  -> type = "unlock"
-
-Step 3 (event_label = "TBI"):
-  "Is this something you could do before TBI?"
-  User: No.
-  "Could you have learned to do this before TBI?"
-  User: Yes, I had the runway then.
-  -> subtype = "bypass", tag = "tbi-recovery"
-
-Step 4: "Without AI, this would mean reading the ast docs, trial-and-error
-  on the visitor pattern, and debugging by print. I'd estimate
-  6-10 hours. Where does that feel right?"
-  User: 6 is fair.
-  -> gh_mins = 360
-  Confidence? -> "high"
-  Ratio: 360/45 = 8x. Under cap. No sanity prompt.
-
-Step 5: "How long was this waiting?"
-  User: 2 months
-
-Step 6 (FW-C >= 5): "Want to say anything about why?"
-  User: "First time I felt like I built something I couldn't have built before.
-         The compound is real."
-  -> note = verbatim above
-
-Step 7: log-ghost-hours.sh fires with all flags, including --fwc-eom 7.
+```text
+Step 0 (triage): 1 confirmed group.
+Step 0.5 (silent): agent computes fwc_eom = 7 -> advance.sh --answer "fwc_eom=7" (never displayed).
+Step 1: "How heavy was this? (1-10)" -> User: 8
+Step 2 (FW-C >= 5): "Want to say anything about why?"
+  -> User: "First time I felt like I built something I couldn't have built before. The compound is real."
+Step 3: "Could this have happened without AI?" -> User: No -> type = "unlock"
+Step 4 (event_label = "TBI"):
+  "Is this something you could do before TBI?" -> User: No
+  "Could you have learned to do this before TBI?" -> User: Yes -> subtype = "bypass", tag = "tbi-recovery"
+Step 5: Agent estimates 6-10 hours -> User: 6 hours (gh=360, human=45, 8.0x) -> Confidence: high
+Step 6: "How long was this waiting? (months, or 0 if new)" -> User: 2
+Step 7: advance.sh --answer "<desc>", then log-ghost-hours.sh --from-state --source claude-cli, then advance.sh --answer "logged".
 ```
 
-**Resulting JSONL line (formatted):**
+Scorecard verification: see `references/output-scorecard.md`.
 
-```json
-{
-  "session_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "schema_version": "1.0",
-  "ts": "2026-04-26T22:14:08Z",
-  "date": "2026-04-26",
-  "type": "unlock",
-  "subtype": "bypass",
-  "entry_class": "human",
-  "human_mins": 45,
-  "gh_mins": 360,
-  "desc": "Refactored parse_log.py from regex to ast.NodeVisitor. 12 tests pass plus 3 new edge cases. First AST work.",
-  "source": "claude-cli",
-  "fwc": 8,
-  "fwc_source": "operator",
-  "fwc_eom": 7,
-  "gh_confidence": "high",
-  "backlog_months": 2.0,
-  "backlog_weight": 0.4082,
-  "tags": ["tbi-recovery"],
-  "note": "First time I felt like I built something I couldn't have built before. The compound is real."
-}
-```
+## Dependencies and Files
 
-Scorecard pass: see `references/output-scorecard.md`.
-
-## Dependencies
-
-Everything this skill needs to run. Audit before any environment change.
-
-**Runtime:**
-- `python3` 3.6+ on PATH (no pip packages required)
-- `bash` 3.2+ on PATH
-- macOS / Linux / Windows (WSL or git-bash)
-
-**Skill-internal scripts (`[skill_dir]/scripts/`):**
-- `ghost_hours_writer.py` — Python writer module. Single source of truth for JSONL writes and config mutation.
-- `log-ghost-hours.sh` — entry-point for `/ghost-hours log` Step 7.
-- `ghost-hours-stats.sh` — backend for `/ghost-hours report`.
-- `ghost-hours-share.sh` — backend for `/ghost-hours share`. Handles preview + de-identification.
-- `advance.sh` — the logging flow's state machine.
-- `migrate-legacy-log.py` — one-shot migration for pre-1.0 logs.
-
-**Schema (`[skill_dir]/schema/`):**
-- `session.schema.json` — contract for one logged entry. Validate against this before treating any line as canonical.
-- `export.schema.json` — contract for shared/de-identified export bundles.
-
-**Operator state (`~/.ghost-hours/`):**
-- `config.json` — user config. Holds `event_label`, `event_label_asked`, `recovery_tag`, `sessions_logged`, `share_reminder`, `log_path`. Created at setup. Mutated only via the writer module.
-- `log.jsonl` — append-only log of all entries. Source of truth. Relocatable via `log_path` in config or the `GHOST_HOURS_LOG` environment variable.
-- `share/` — de-identified export bundles produced by `ghost-hours-share.sh` (created beside the active log).
-
-**References (`[skill_dir]/references/`):**
-- `output-scorecard.md` — post-run scorecard for flow output (10 items).
-
-**No network calls. No external services. No third-party Python packages.**
+- **Runtime:** `python3` 3.7+ (standard library only), `bash` 3.2+. No network calls or third-party packages.
+- **Scripts (`[skill_dir]/scripts/`):**
+  - `ghost_hours_writer.py`: public JSONL write engine, schema validator, config storage, and amendment resolver.
+  - `log-ghost-hours.sh`: CLI wrapper for logging (`--from-state` or direct flags) and validated `--amend`.
+  - `advance.sh`: guided-flow state machine (never echoes `fwc_eom` or `x-private*`).
+  - `ghost-hours-stats.sh`: aggregate stats report.
+  - `ghost-hours-share.sh`: allow-listed de-identified local export.
+  - `refresh-dataset.py`: stages and validates exports before updating `dataset/` and `README.md` snapshot blocks.
+  - `migrate-legacy-log.py`: archived pre-1.0 migration script (do not run on live v1.0 logs).
+- **Schemas (`[skill_dir]/schema/`):**
+  - `session.schema.json`: strict v1.0 contract for entries emitted by the public tools (`additionalProperties: false`). Local installs may keep separate private extensions outside this schema; `ghost-hours-share.sh` strips unknown fields and row types via its allow-list.
+  - `export.schema.json`: strict v1.0 contract for de-identified exports.
+- **Operator state (`~/.ghost-hours/`):** `config.json` (mode `600`, holding `log_path`, `participant_id`, `share_reminder`, `sessions_logged`, `event_label`, `recovery_tag`, `event_label_asked`, `schema_version`, `setup_date`), default `log.jsonl`, and `<log-dir>/share/` export directory.
+- **References (`[skill_dir]/references/`):** `output-scorecard.md`.
