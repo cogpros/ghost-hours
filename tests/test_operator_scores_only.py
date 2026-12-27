@@ -88,6 +88,15 @@ class OperatorScoresOnlyTests(unittest.TestCase):
         writer.log_entry({**row("2026-12-25", "agent-blind"), "date": ""}, self.log_path)
         self.assertTrue(self.log_path.exists())
 
+    def test_gate_reads_a_date_the_way_the_export_does(self) -> None:
+        """Source: the owner's 2026-12-27 ask that the gate use the shared date reader."""
+        for day in ("2026-9-4", " 2026-12-25 ", "2026-12-25T18:00:00Z"):
+            with self.subTest(earlier=day):
+                writer.refuse_agent_score({**row("2026-12-27", "agent-blind"), "date": day})
+        for day in ("2026-12-26T00:30:00", "2027-1-2"):
+            with self.subTest(later=day), self.assertRaises(writer.ValidationError):
+                writer.refuse_agent_score({**row("2026-12-25", "agent-blind"), "date": day})
+
     def test_amendment_cannot_turn_a_new_row_into_an_agent_score(self) -> None:
         new, old = "44444444-4444-4444-8444-444444444444", "55555555-5555-4555-8555-555555555555"
         self.log_path.write_text(

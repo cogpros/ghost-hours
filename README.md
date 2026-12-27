@@ -118,7 +118,7 @@ Measurements write to the active Ghost Hours log. Bindings and seals default to 
 
 One question per message, driven by `scripts/advance.sh`:
 
-1. Agent triages the session into natural groups and computes its silent blind FW-C (`fwc_eom`, never printed).
+1. Agent triages the session into natural groups and computes its silent blind FW-C (`fwc_eom`, handed over in a private file, never printed or typed into a command).
 2. `"How heavy was this? (1-10)"` (FW-C)
 3. `"Want to say anything about why?"` (if FW-C >= 5, recorded verbatim before GH or backlog can anchor it)
 4. `"Could this have happened without AI?"` (`speed` or `unlock`)

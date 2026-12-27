@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # advance.sh -- Ghost Hours guided-flow state machine.
-# Usage: advance.sh [--reset | --start | --answer "response"]
+# Usage: advance.sh [--reset | --start | --blind-score-file path | --answer "response"]
 # State: ${GHOST_HOURS_STATE_FILE:-$HOME/.claude/state/ghost-hours/current.json}
 # Returns one STEP/OUTPUT pair per call and never prints fwc_eom or x-private* fields.
 #
@@ -9,6 +9,7 @@ set -euo pipefail
 
 STATE_FILE="${GHOST_HOURS_STATE_FILE:-$HOME/.claude/state/ghost-hours/current.json}"
 CONFIG_FILE="$HOME/.ghost-hours/config.json"
+WRITER="$(cd "$(dirname "$0")" && pwd)/ghost_hours_writer.py"
 
 if [[ "${1:-}" == "--reset" ]]; then
   rm -f "$STATE_FILE"
@@ -44,18 +45,20 @@ if sys.platform != "win32":
     os.chmod(sys.argv[1], 0o600)
 PYEOF
   echo "STEP:summary"
-  echo 'OUTPUT:Give the user 3-5 bullets summarizing what was accomplished in this session. Then compute your FW-C silently (do NOT display it). Then call: advance.sh --answer "fwc_eom=YOUR_SCORE"'
+  echo 'OUTPUT:Give the user 3-5 bullets summarizing what was accomplished in this session. Then compute your FW-C silently (do NOT display it) and write only that number to a private file with your file-write tool, never a shell command. Then call: advance.sh --blind-score-file PATH, and remove the file.'
   exit 0
 fi
 
-if [[ "${1:-}" != "--answer" ]]; then
-  echo 'ERROR: Usage: advance.sh [--reset | --start | --answer "response"]' >&2
+MODE="${1:-}"
+if [[ "$MODE" != "--answer" && "$MODE" != "--blind-score-file" ]]; then
+  echo 'ERROR: Usage: advance.sh [--reset | --start | --blind-score-file path | --answer "response"]' >&2
   exit 1
 fi
 
 ANSWER="${2:-}"
 
-python3 - "$STATE_FILE" "$CONFIG_FILE" "$ANSWER" <<'PYEOF'
+python3 - "$STATE_FILE" "$CONFIG_FILE" "$MODE" "$ANSWER" "$WRITER" <<'PYEOF'
+import importlib.util
 import json
 import os
 import re
@@ -64,7 +67,9 @@ from pathlib import Path
 
 state_path = Path(sys.argv[1])
 config_path = Path(sys.argv[2])
-answer = sys.argv[3]
+mode = sys.argv[3]
+answer = sys.argv[4]
+writer_path = sys.argv[5]
 
 if not state_path.is_file():
     print(f"ERROR: State file not found: {state_path}. Run --start first.", file=sys.stderr)
@@ -127,16 +132,23 @@ def emit(step_name: str, output_text: str) -> None:
 
 step = state.get("step")
 
+if (mode == "--blind-score-file") != (step == "summary"):
+    # The refused value may be the silent score itself, so it is never repeated.
+    if step == "summary":
+        print("ERROR: This step takes only --blind-score-file PATH, with the silent score in that private file")
+    else:
+        print(f"ERROR: --blind-score-file belongs to the summary step; this is the {step} step")
+    sys.exit(1)
+
 if step == "summary":
-    m = re.search(r"fwc_eom=(\d+)", answer)
-    if not m:
-        print(f"ERROR: Expected fwc_eom=N, got: {answer}")
+    spec = importlib.util.spec_from_file_location("ghost_hours_writer", writer_path)
+    writer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(writer)
+    try:
+        state["fwc_eom"] = writer.read_blind_score(answer)
+    except writer.GhostHoursError as exc:
+        print(f"ERROR: {exc}")
         sys.exit(1)
-    score = int(m.group(1))
-    if not (1 <= score <= 10):
-        print(f"ERROR: Expected fwc_eom 1-10, got: {score}")
-        sys.exit(1)
-    state["fwc_eom"] = score
     state["step"] = "fwc"
     save_state()
     emit("fwc", "How heavy was this? (1-10)")

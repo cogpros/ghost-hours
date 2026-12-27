@@ -78,10 +78,10 @@ Ask one question at a time:
 2. If FW-C >= 5, request an optional verbatim note about why it mattered.
 3. Give a GH range and counterfactual explanation; let the operator choose.
 
-If the operator explicitly delegates the appraisal too, estimate the proxy
-FW-C and mark `fwc_source=agent-blind` with `operator-override-fill`. Keep the
-original blind score separate. Do not fabricate a quote; omit it when absent.
-Use `operator` provenance only for an operator-supplied score.
+Never supply FW-C yourself. The helper refuses `fwc_source=agent-blind` for any day
+from 2026-12-26 and leaves that day open, so record it once the operator gives a
+score. Do not fabricate a quote; omit it when absent. Use `operator` provenance
+only for an operator-supplied score.
 
 ## Record and seal
 

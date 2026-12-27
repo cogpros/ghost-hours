@@ -92,7 +92,7 @@ Ask: `"Here's what I see. Does this grouping look right, or should anything be s
 Run Steps 0.5 through 8 separately for each confirmed group, resetting `advance.sh` between groups.
 
 **Step 0.5: Silent Agent FW-C**
-Compute your own FW-C score (1-10) for this group silently. Never display, mention, or hint at it. Feed it to the state machine with `advance.sh --answer "fwc_eom=N"`. It stays in the local state file and is written into the log via `log-ghost-hours.sh --from-state` (or `--fwc-eom` for direct logging). It surfaces only in `/ghost-hours retro` Step 5 after the user supplies FW-R.
+Compute your own FW-C score (1-10) for this group silently. Never display, mention, or hint at it. Write only that number with your file-write tool to a private file (for example `~/.claude/state/ghost-hours/silent-score`), pass its path with `advance.sh --blind-score-file <path>`, then remove the file. Never put the score in a command, including `echo`, `printf`, or a heredoc: shell history and process lists would show it. It stays in the local state file and is written into the log via `log-ghost-hours.sh --from-state` (or `--blind-score-file` for direct logging). It surfaces only in `/ghost-hours retro` Step 5 after the user supplies FW-R.
 
 **Step 1: FW-C**
 Ask: `"How heavy was this? (1-10)"`
@@ -164,7 +164,7 @@ bash "[skill_dir]/scripts/log-ghost-hours.sh" \
   --type <unlock|speed|methodology-note> --hugr <mins> --gh <mins> --desc "<desc>" \
   --source <claude-cli|grok-cli|agy-cli|codex-cli|manual> \
   [--subtype <restoration|bypass|augmentation>] [--confidence <low|medium|high|review>] \
-  [--tags "tag1,tag2"] [--backlog <months>] [--fwc <1-10>] [--fwc-eom <1-10>] \
+  [--tags "tag1,tag2"] [--backlog <months>] [--fwc <1-10>] [--blind-score-file <path>] \
   [--fwc-source operator] [--note "<verbatim text>"] [--project <name>]
 ```
 
@@ -255,7 +255,7 @@ Context: 45 minutes paired work refactoring `parse_log.py` to `ast.NodeVisitor`,
 
 ```text
 Step 0 (triage): 1 confirmed group.
-Step 0.5 (silent): agent computes fwc_eom = 7 -> advance.sh --answer "fwc_eom=7" (never displayed).
+Step 0.5 (silent): agent computes 7, writes it to a private file -> advance.sh --blind-score-file <path>, then removes the file (never displayed).
 Step 1: "How heavy was this? (1-10)" -> User: 8
 Step 2 (FW-C >= 5): "Want to say anything about why?"
   -> User: "First time I felt like I built something I couldn't have built before. The compound is real."

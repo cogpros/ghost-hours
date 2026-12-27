@@ -127,6 +127,19 @@ class BuzzRecordTests(unittest.TestCase):
         self.assertEqual(next_capture['window_start'], expected)
         self.assertIn('seal-to-seal', next_capture['window_note'])
 
+    def test_refused_agent_score_leaves_the_day_open_for_the_operators(self):
+        """Source: a review found the helper froze the day before the writer refused its score."""
+        self.change(self.capture, date='2026-12-26')
+        self.change(self.appraisal, fwc_source='agent-blind')
+        self.assertNotEqual(self.run_record().returncode, 0)
+        self.assertFalse(self.log.exists())
+        self.change(self.appraisal, fwc_source='operator', fwc=5)
+        retried = self.run_record()
+        self.assertEqual(retried.returncode, 0, retried.stderr)
+        self.assertEqual([(r['date'], r['fwc'], r['fwc_source']) for r in self.rows(self.log)],
+                         [('2026-12-26', 5, 'operator')])
+        self.assertTrue(self.marker.with_name('buzz-stack-2026-12-26.json').exists())
+
     def test_operator_and_estimated_provenance(self):
         self.assertEqual(self.run_record().returncode, 0)
         row = self.rows(self.log)[0]

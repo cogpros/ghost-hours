@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0"
 ---
 
-Nested copy, not a live skill; **HISTORICAL / ARCHIVED**: superseded by `../closing-time/SKILL.md`, which now handles Claude Code, Grok Build, Antigravity (`agy`) CLI, and Codex in one unified skill. The `log` step below no longer exists (from 2026-12-26 a delegated close writes no Ghost Hours row), and `prepare` now reads the blind score via `--blind-score-file` instead of a command-line value.
+Nested copy, not a live skill; **HISTORICAL / ARCHIVED**: superseded by `../closing-time/SKILL.md`, which now handles Claude Code, Grok Build, Antigravity (`agy`) CLI, and Codex in one unified skill. The `log` step below no longer exists (from 2026-12-26 a delegated close writes no Ghost Hours row), and from 2026-12-27 `prepare` takes no blind score, so skip every step below that computes, passes, or reads one.
 
 # Closing Time CLI Facts
 
@@ -37,24 +37,21 @@ runtime context. Never substitute the newest transcript from another session.
 | Codex | `codex` | Rollout JSONL | `codex-cli` |
 | Grok Build | `grok` | `chat_history.jsonl` with sibling `events.jsonl` | `grok-cli` |
 
-Read `../closing-time/references/scoring-constants.md`. Compute a private blind
-FW-C before estimating the operator-proxy score, write it to a private file
-outside shell history, and bind it:
+Read `../closing-time/references/scoring-constants.md`, then bind the session:
 
 ```bash
 python3 "$SCRIPTS/cli-close.py" prepare --runtime codex \
   --seat assistant --session-id <native-id> \
-  --transcript <exact-transcript-path> --blind-score-file <score-file-path>
+  --transcript <exact-transcript-path>
 ```
 
-Check `prepare`'s exit status before removing `<score-file-path>` in a separate
-step (`rm -f <score-file-path>`), stopping if `prepare` failed.
+Stop if `prepare` fails.
 
 `--seat` is your configured agent label; runtime is the actual host, not its
 model vendor. The command prints the saved binding path. Retain it as `BINDING`
 and retain its session ID as `SWEEP_TAG` for the entire close. Read the binding's
-`fact_sheet` text for capture and verify intent against the session. Do not
-print its blind score. A retry keeps the original binding and score.
+`fact_sheet` text for capture and verify intent against the session. A retry
+keeps the original binding.
 
 Missing session identity, mismatched transcript, or invalid timing stops before
 measurement or seal. Explain the specific block. Do not improvise a format
