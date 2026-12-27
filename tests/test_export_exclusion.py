@@ -78,19 +78,28 @@ def retrospection(sid: str, fwr: int) -> dict:
     }
 
 
-def pilot_note(tags: list[str]) -> dict:
+def note(sid: str, day: str, tags: list[str]) -> dict:
     return {
-        **session("pilot-note", "2026-12-26", "infinitary", 0, 0),
+        **session(sid, day, "infinitary", 0, 0),
         "type": "methodology-note",
         "tags": tags,
     }
+
+
+def pilot_note(tags: list[str]) -> dict:
+    return note("pilot-note", "2026-12-26", tags)
 
 
 LOG_ROWS = [
     session("before-window", "2026-12-09", "infinitary", 10, 40),
     session("first-day", "2026-12-10", "infinitary", 100, 9000),
     session("other-tool", "2026-12-15", "claude-cli", 20, 80),
-    session("last-day", "2026-12-25", "infinitary", 100, 9000),
+    note("note-in-window", "2026-12-20", ["condition:example"]),
+    {
+        **session("last-day", "2026-12-25", "infinitary", 100, 9000),
+        "type": "unlock",
+        "subtype": "augmentation",
+    },
     session("after-window", "2026-12-26", "infinitary", 30, 120),
     retrospection("first-day", 9),
     retrospection("other-tool", 7),
@@ -125,6 +134,7 @@ class ExportExclusionTests(unittest.TestCase):
             [
                 ("speed", "before-window"),
                 ("speed", "other-tool"),
+                ("methodology-note", "note-in-window"),
                 ("speed", "after-window"),
                 ("retrospection", "other-tool"),
                 ("methodology-note", "pilot-note"),
@@ -179,6 +189,7 @@ class ExportExclusionTests(unittest.TestCase):
             [
                 ("speed", "2026-12-09", None),
                 ("speed", "2026-12-15", 7),
+                ("methodology-note", "2026-12-20", None),
                 ("speed", "2026-12-26", None),
                 ("methodology-note", "2026-12-26", None),
             ],
@@ -216,7 +227,7 @@ class ExportExclusionTests(unittest.TestCase):
                 contextlib.redirect_stderr(io.StringIO()):
             rows = eval(expression, {"ghost_hours_writer": writer})
         self.assertEqual(
-            [r["session_id"] for r in rows if r["type"] == "speed"],
+            [r["session_id"] for r in rows if r["type"] in ("speed", "unlock")],
             ["before-window", "other-tool", "after-window"],
         )
 
