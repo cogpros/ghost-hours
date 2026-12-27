@@ -177,7 +177,7 @@ A pilot can write rows that should not be read as ordinary measurements. A `meth
 - Tag the note with `exclude-export` and at least one `exclude-window:YYYY-MM-DD..YYYY-MM-DD` (both days included).
 - `speed` and `unlock` rows with `source: "infinitary"` and a `date` inside a window are left out of `ghost-hours-share.sh`, `refresh-dataset.py`, `ghost-hours-stats.sh`, and the `/ghost-hours retro` listing, along with any retrospection of those rows. Rows from every other source stay, and so does the note.
 - The export preview and the stats report print how many sessions they left out.
-- An `exclude-export` note with a missing, malformed, or reversed window stops the export and the report with an error, so a mistyped tag cannot publish the rows. Nothing is written.
+- An `exclude-export` note with a missing, malformed, or reversed window, or an `infinitary` session whose date cannot be read while an exclusion window is active, stops the export and the report with an error, so a mistyped tag or date cannot publish excluded rows. Nothing is written.
 
 `split_export_excluded()` in `scripts/ghost_hours_writer.py` applies the rule for all four.
 

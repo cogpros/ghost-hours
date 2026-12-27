@@ -64,6 +64,11 @@ EXPORT_EXCLUDE_TAG = "exclude-export"
 # same days were measured by the ordinary protocol and stay in exports and reports.
 EXPORT_EXCLUDE_SOURCE = "infinitary"
 EXCLUDE_WINDOW_RE = re.compile(r"exclude-window:(\d{4}-\d{2}-\d{2})\.\.(\d{4}-\d{2}-\d{2})")
+ENTRY_DAY_RE = re.compile(
+    r"([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})"
+    r"(?:[T ](?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\.[0-9]+)?)?"
+    r"(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):?[0-5][0-9])?)?"
+)
 
 DEFAULT_LOG_DIR = Path.home() / ".ghost-hours"
 DEFAULT_LOG_PATH = DEFAULT_LOG_DIR / "log.jsonl"
@@ -548,13 +553,26 @@ def apply_amendments(entries: list[dict]) -> list[dict]:
     return resolved
 
 
-def _export_exclusion_windows(entries: list[dict]) -> list[tuple[str, str]]:
-    """Return inclusive (start, end) windows from methodology notes tagged exclude-export.
+def _parse_iso_day(value) -> date | None:
+    """Parse an ISO-ordered date or datetime (with or without zero padding) into a date."""
+    if not isinstance(value, str):
+        return None
+    match = ENTRY_DAY_RE.fullmatch(value.strip())
+    if not match:
+        return None
+    try:
+        return date(int(match[1]), int(match[2]), int(match[3]))
+    except ValueError:
+        return None
+
+
+def _export_exclusion_windows(entries: list[dict]) -> list[tuple[date, date]]:
+    """Return inclusive (start, end) date windows from methodology notes tagged exclude-export.
 
     Raises ValidationError on a window it cannot read, so a mistyped tag stops an export
     instead of publishing the rows it was meant to hold back.
     """
-    windows: list[tuple[str, str]] = []
+    windows: list[tuple[date, date]] = []
     for note in entries:
         tags = note.get("tags") or []
         if note.get("type") != "methodology-note" or EXPORT_EXCLUDE_TAG not in tags:
@@ -568,14 +586,18 @@ def _export_exclusion_windows(entries: list[dict]) -> list[tuple[str, str]]:
         for tag in window_tags:
             match = EXCLUDE_WINDOW_RE.fullmatch(tag)
             try:
-                if not match or date.fromisoformat(match[1]) > date.fromisoformat(match[2]):
+                if not match:
+                    raise ValueError
+                start_day = date.fromisoformat(match[1])
+                end_day = date.fromisoformat(match[2])
+                if start_day > end_day:
                     raise ValueError
             except ValueError:
                 raise ValidationError(
                     f"Methodology note {note.get('session_id')} has an unreadable tag {tag!r}; "
                     "expected exclude-window:YYYY-MM-DD..YYYY-MM-DD with the earlier date first."
                 ) from None
-            windows.append((match[1], match[2]))
+            windows.append((start_day, end_day))
     return windows
 
 
@@ -586,15 +608,31 @@ def split_export_excluded(entries: list[dict]) -> tuple[list[dict], list[dict]]:
     would publish a score for a session the export leaves out.
     """
     windows = _export_exclusion_windows(entries)
+    if not windows:
+        return list(entries), []
+
     kept: list[dict] = []
     excluded: list[dict] = []
     for item in entries:
-        day = item.get("date") or str(item.get("ts", ""))[:10]
-        in_window = (
+        in_window = False
+        if (
             item.get("type") in ("speed", "unlock")
             and item.get("source") == EXPORT_EXCLUDE_SOURCE
-            and any(start <= day <= end for start, end in windows)
-        )
+        ):
+            raw_date = item.get("date")
+            # Fall back to ts only when date is missing or blank, never to mask a corrupt date.
+            raw = (
+                item.get("ts")
+                if raw_date is None or (isinstance(raw_date, str) and not raw_date.strip())
+                else raw_date
+            )
+            day = _parse_iso_day(raw)
+            if day is None:
+                raise ValidationError(
+                    f"Session {item.get('session_id')} has an unreadable date {raw!r}; "
+                    "cannot evaluate exclude-export window."
+                )
+            in_window = any(start <= day <= end for start, end in windows)
         (excluded if in_window else kept).append(item)
 
     excluded_ids = {item.get("session_id") for item in excluded}

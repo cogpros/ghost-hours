@@ -59,20 +59,30 @@ operator, compute your own silent blind FW-C score (1 to 10) for this session.
 Never print, mention, or hint at your silent FW-C score anywhere during closing-time.
 An interactive close records it as `fwc_eom` (`--fwc-eom` in `log-ghost-hours.sh`), surfaced
 only during `/ghost-hours retro` after the operator provides FW-R. A delegated close keeps it
-in the private binding (`--blind-score` in `cli-close.py`).
+in the private binding (`--blind-score-file` or `--blind-score-stdin` in `cli-close.py`,
+never on the command line).
 
 ## Phase 1: Bind and Extract Fact Sheet
 
 Extract mechanical timing and activity from the bound session transcript:
 
 - **Delegated mode** (binds session and locks the original blind score across retries):
+  Write only the silent integer (`1` to `10`) with your file-write tool to a temporary
+  private file (for example
+  `${CLOSING_TIME_STATE:-$HOME/.closing-time/state}/closing-time-cli/<native-session-id>.score`),
+  pass that path with `--blind-score-file`, and remove the temporary file right after
+  `prepare` returns. Never pass the score on the command line or write it with a shell
+  command (`echo`, `printf`, or a heredoc), which would record it in shell history.
+  Programmatic callers running `cli-close.py` directly without a shell (or interactive
+  TTY runs) may pass `--blind-score-stdin` instead.
   ```bash
   python3 "[skill_dir]/scripts/cli-close.py" prepare \
     --runtime <claude|grok|agy|codex> \
     --seat <your-agent-label> \
     --session-id <native-session-id> \
     --transcript <exact-transcript-path> \
-    --blind-score <1-10>
+    --blind-score-file <score-file-path>
+  rm -f <score-file-path>
   ```
   Retain the returned binding path as `BINDING` and keep the session ID for the seal step.
   Read `fact_sheet` from the binding JSON without printing `blind_fwc`.

@@ -166,6 +166,45 @@ class ExportExclusionTests(unittest.TestCase):
                     self.assertIn("Error: Methodology note pilot-note", result.stderr)
                 self.assertFalse(out.exists())
 
+    def test_date_comparison_handles_time_parts_unpadded_dates_and_whitespace(self) -> None:
+        """Source: export-exclusion rule; plain string order fails on time parts, missing zero padding, and whitespace."""
+        rows = [
+            {**session("unpadded-before", "2026-12-02", "infinitary", 10, 40), "date": "2026-12-2"},
+            {**session("unpadded-in", "2026-12-05", "infinitary", 20, 80), "date": "2026-12-5"},
+            {**session("padded-ws", "2026-12-15", "infinitary", 20, 80), "date": " 2026-12-15 "},
+            {**session("time-part-end", "2026-12-25", "infinitary", 20, 80), "date": "2026-12-25T18:00:00Z"},
+            {**session("ts-fallback-end", "2026-12-25", "infinitary", 20, 80), "date": "", "ts": "2026-12-25T23:59:59Z"},
+            pilot_note(["exclude-export", "exclude-window:2026-12-05..2026-12-25"]),
+        ]
+        kept, excluded = writer.split_export_excluded(rows)
+        self.assertEqual(
+            [r["session_id"] for r in excluded],
+            ["unpadded-in", "padded-ws", "time-part-end", "ts-fallback-end"],
+        )
+        self.assertEqual([r["session_id"] for r in kept], ["unpadded-before", "pilot-note"])
+
+    def test_unreadable_infinitary_date_stops_export_and_stats_when_window_is_active(self) -> None:
+        """Source: export-exclusion rule; an unreadable date must fail closed instead of leaking past an exclusion window."""
+        for case, bad_row in enumerate((
+            {**session("slash-date", "2026-12-15", "infinitary", 20, 80), "date": "12/15/2026"},
+            {**session("impossible-day", "2026-12-15", "infinitary", 20, 80), "date": "2026-02-30"},
+            {**session("bad-time", "2026-12-15", "infinitary", 20, 80), "date": "2026-12-15T99:99:99Z"},
+            {**session("int-date", "2026-12-15", "infinitary", 20, 80), "date": 20261215},
+            {**session("blank-both", "2026-12-15", "infinitary", 20, 80), "date": "", "ts": ""},
+        )):
+            with self.subTest(sid=bad_row["session_id"]):
+                out = self.root / f"bad-date-{case}.json"
+                self.write_log([bad_row, pilot_note(PILOT_TAGS)])
+                share = self.run_script(
+                    "bash", str(SCRIPTS / "ghost-hours-share.sh"),
+                    "--yes", "--no-save-config", "--output", str(out),
+                )
+                stats = self.run_script("bash", str(SCRIPTS / "ghost-hours-stats.sh"))
+                for result in (share, stats):
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn(f"Error: Session {bad_row['session_id']} has an unreadable date", result.stderr)
+                self.assertFalse(out.exists())
+
     def test_refresh_publishes_no_pilot_row_or_figure(self) -> None:
         self.write_log(LOG_ROWS)
         repo = self.root / "repo"

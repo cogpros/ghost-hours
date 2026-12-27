@@ -199,13 +199,15 @@ class AgyCloseFlowTests(unittest.TestCase):
 
     def test_agy_prepare_seal_and_retry_without_a_row(self) -> None:
         """Source: the owner's 2026-12-26 ruling that the log takes only the operator's own scores."""
+        first_score = self.root / "first.score"
+        first_score.write_text("4\n", encoding="utf-8")
         prep = self.call_close(
             "prepare",
             "--runtime", "agy",
             "--seat", "antigravity",
             "--session-id", SID,
             "--transcript", str(self.transcript),
-            "--blind-score", "4",
+            "--blind-score-file", str(first_score),
         )
         self.assertEqual(prep.returncode, 0, prep.stderr)
         binding_path = Path(prep.stdout.strip())
@@ -217,13 +219,15 @@ class AgyCloseFlowTests(unittest.TestCase):
         self.assertFalse(self.log_path.exists())
 
         # Retrying prepare with a new blind score keeps the original blind score intact.
+        retry_score = self.root / "retry.score"
+        retry_score.write_text("9\n", encoding="utf-8")
         retry_prep = self.call_close(
             "prepare",
             "--runtime", "agy",
             "--seat", "antigravity",
             "--session-id", SID,
             "--transcript", str(self.transcript),
-            "--blind-score", "9",
+            "--blind-score-file", str(retry_score),
         )
         self.assertEqual(retry_prep.returncode, 0, retry_prep.stderr)
         self.assertEqual(json.loads(binding_path.read_text(encoding="utf-8"))["blind_fwc"], 4)
@@ -245,10 +249,16 @@ class ClosingTimePublicSkillContractTests(unittest.TestCase):
         for host in ("claude", "grok", "agy", "codex"):
             self.assertIn(f"`{host}`", text)
         self.assertIn("~/.ghost-hours/local-steps.md", text)
+        phase0_pos = text.index("## Phase 0: Silent Blind FW-C")
+        phase1_pos = text.index("## Phase 1: Bind and Extract Fact Sheet")
         log_pos = text.index("## Phase 3: Measure (Ghost Hours)")
         hook_pos = text.index("## Phase 4: Local Post-Log Steps Hook")
         seal_pos = text.index("## Phase 5: Seal")
-        self.assertTrue(log_pos < hook_pos < seal_pos)
+        self.assertTrue(phase0_pos < phase1_pos < log_pos < hook_pos < seal_pos)
+        self.assertIn("--blind-score-file", text)
+        self.assertIn("--blind-score-stdin", text)
+        self.assertNotIn("--blind-score ", text)
+        self.assertNotIn("--blind-score`", text)
 
         # Public skill keeps install-specific steps externalized and carries no hardcoded user paths.
         self.assertNotIn("/Users/", text)
