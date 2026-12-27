@@ -1,4 +1,9 @@
-"""Exercise delegated close against real writers with all side effects in temp HOME."""
+"""Exercise the delegated close against real scripts with all side effects in temp HOME.
+
+Intent: a delegated close has no operator scores, so it seals the session without a Ghost
+Hours row. Source: the owner's 2026-12-26 ruling that the log takes only the operator's own
+scores, and the owner's standing choice that closing a session asks for no scores.
+"""
 import importlib.util
 import json
 import os
@@ -14,6 +19,13 @@ spec = importlib.util.spec_from_file_location('close_fixtures', Path(__file__).w
 fixtures = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fixtures)
 SID = fixtures.SID
+# A delegated row as the close wrote it before 2026-12-26.
+OLD_ROW = {
+    'session_id': SID, 'schema_version': '1.0', 'ts': '2026-09-04T12:03:00Z', 'date': '2026-09-04',
+    'type': 'speed', 'entry_class': 'human', 'human_mins': 2, 'gh_mins': 10, 'desc': 'Shipped adapter',
+    'source': 'codex-cli', 'seat': 'assistant-b', 'tags': ['operator-override-fill'],
+    'fwc': 7, 'fwc_source': 'eom-blind', 'fwc_eom': 4, 'note': 'Ship the adapter',
+}
 
 
 class CloseFlowTests(unittest.TestCase):
@@ -21,34 +33,30 @@ class CloseFlowTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
+        self.gh_log = self.root / 'measurements.jsonl'
         self.env = {**os.environ, 'HOME': str(self.root),
-                    'GHOST_HOURS_LOG': str(self.root / 'measurements.jsonl'),
+                    'GHOST_HOURS_LOG': str(self.gh_log),
                     'CLOSING_TIME_STATE': str(self.root / 'custom-state')}
         self.env.pop('CLOSING_TIME_UPSTREAM_DIR', None)
         self.binding = self.root / 'custom-state/closing-time-cli' / (SID + '.json')
         self.marker = self.root / 'custom-state/closing-time' / (SID + '.json')
         self.sheet = self.root / 'facts.md'
-        self.sheet.write_text(f'Session {SID}\nAgent-estimated appraisal.\n')
-        self.appraisal = self.root / 'appraisal.json'
-        self.appraisal.write_text(json.dumps({'type': 'speed', 'gh_mins': 10, 'fwc': 7,
-                                             'desc': 'Shipped adapter', 'note': 'Ship the adapter'}))
+        self.sheet.write_text(f'Session {SID}\n')
 
-    def call(self, *args):
+    def call(self, *args, cwd=None):
         return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)],
-                              env=self.env, capture_output=True, text=True)
+                              env=self.env, cwd=cwd, capture_output=True, text=True)
 
     def prepare(self, runtime='codex', sid=SID, score=4):
         path = getattr(fixtures.ExtractorTests, runtime)(self)
+        score_file = self.root / f'score-{runtime}-{sid}-{score}.txt'
+        score_file.write_text(f'{score}\n', encoding='utf-8')
         return self.call('prepare', '--runtime', runtime, '--seat',
                          {'claude': 'assistant-a', 'codex': 'assistant-b', 'grok': 'assistant-c'}[runtime],
-                         '--session-id', sid, '--transcript', path, '--blind-score', score)
-
-    def log(self):
-        return self.call('log', '--binding', self.binding, '--appraisal', self.appraisal,
-                         '--fact-sheet', self.sheet)
+                         '--session-id', sid, '--transcript', path, '--blind-score-file', score_file)
 
     def seal(self):
-        return self.call('seal', '--binding', self.binding)
+        return self.call('seal', '--binding', self.binding, '--fact-sheet', self.sheet)
 
     def assert_ok(self, result):
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -59,90 +67,116 @@ class CloseFlowTests(unittest.TestCase):
     def events(self):
         return self.rows(self.root / '.closing-time/events.jsonl')
 
-    def test_three_hosts_prepare_log_seal(self):
+    def test_three_hosts_seal_unscored_without_a_row(self):
         for runtime, seat in [('claude', 'assistant-a'), ('codex', 'assistant-b'), ('grok', 'assistant-c')]:
             with self.subTest(runtime=runtime):
                 self.assert_ok(self.prepare(runtime))
-                self.assert_ok(self.log())
                 result = self.seal()
                 self.assert_ok(result)
-                row = self.rows(Path(self.env['GHOST_HOURS_LOG']))[0]
-                self.assertEqual((row['source'], row['seat'], row['entry_class']),
-                                 (runtime + '-cli', seat, 'human'))
-                self.assertEqual((row['fwc_eom'], row['fwc']), (4, 7))
-                self.assertEqual(row['note'], 'Ship the adapter')
+                self.assertFalse(self.gh_log.exists())
                 self.assertTrue(self.marker.exists())
-                completions = [e for e in self.events() if e['type'] == 'closing_time_cli_facts_emitted']
-                self.assertEqual(len(completions), 1)
+                self.assertEqual([(e['type'], e['body']) for e in self.events()], [
+                    ('closing_time_cli_facts_emitted',
+                     f'mode=delegated fwc_mode=unscored seat={seat} runtime={runtime}')])
                 self.assertEqual(json.loads(result.stdout)['session_id'], SID)
+                self.assertNotIn('blind', result.stdout)
                 self.binding.unlink()
                 self.marker.unlink()
-                Path(self.env['GHOST_HOURS_LOG']).unlink()
                 (self.root / '.closing-time/events.jsonl').unlink()
 
-    def test_wrong_session_cannot_measure_or_seal_despite_newer_claude(self):
+    def test_agent_appraisal_cannot_reach_the_log(self):
+        self.assert_ok(self.prepare())
+        appraisal = self.root / 'appraisal.json'
+        appraisal.write_text(json.dumps({'type': 'speed', 'gh_mins': 10, 'fwc': 7,
+                                         'desc': 'Shipped adapter', 'note': 'Ship the adapter'}))
+        self.sheet.write_text(f'Session {SID}\nAgent-estimated appraisal.\n')
+        result = self.call('log', '--binding', self.binding, '--appraisal', appraisal,
+                           '--fact-sheet', self.sheet)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(self.gh_log.exists())
+
+    def test_wrong_session_cannot_seal_despite_newer_claude(self):
         fixtures.write_jsonl(self.root / '.claude/projects/example/newer.jsonl', [
             {'sessionId': 'newer', 'type': 'user', 'timestamp': fixtures.T1,
              'message': {'content': 'Another session'}}])
         result = self.prepare(sid='wrong-session')
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(self.binding.exists())
-        self.assertFalse(Path(self.env['GHOST_HOURS_LOG']).exists())
         self.assertFalse(self.marker.exists())
         self.assertEqual(self.events(), [])
 
-    def test_failed_writer_cannot_seal(self):
+    def test_missing_or_other_sessions_fact_sheet_cannot_seal(self):
         self.assert_ok(self.prepare())
-        self.env['GHOST_HOURS_LOG'] = str(self.root / 'blocked')
-        Path(self.env['GHOST_HOURS_LOG']).mkdir()
-        self.assertNotEqual(self.log().returncode, 0)
+        self.sheet.write_text('Session 99999999-9999-4999-8999-999999999999\n')
+        self.assertNotEqual(self.seal().returncode, 0)
+        self.sheet.unlink()
         self.assertNotEqual(self.seal().returncode, 0)
         self.assertFalse(self.marker.exists())
         self.assertEqual(self.events(), [])
 
-    def test_retry_one_measurement_one_completion_original_blind_score(self):
+    def test_retry_keeps_one_completion_and_original_blind_score(self):
         self.assert_ok(self.prepare())
-        self.assert_ok(self.log())
         self.assert_ok(self.seal())
         original_marker = self.marker.read_bytes()
         self.assert_ok(self.prepare(score=9))
-        self.assert_ok(self.log())
         self.assert_ok(self.seal())
         self.assertEqual(json.loads(self.binding.read_text())['blind_fwc'], 4)
-        self.assertEqual(len(self.rows(Path(self.env['GHOST_HOURS_LOG']))), 1)
-        events = [e for e in self.events() if e['type'] == 'closing_time_cli_facts_emitted']
-        self.assertEqual(len(events), 1)
+        self.assertEqual(len(self.events()), 1)
         self.assertEqual(self.marker.read_bytes(), original_marker)
 
-    def test_changed_retry_is_rejected_without_rewriting_measurement(self):
-        self.assert_ok(self.prepare())
-        self.assert_ok(self.log())
-        log = Path(self.env['GHOST_HOURS_LOG'])
-        before = log.read_bytes()
-        appraisal = json.loads(self.appraisal.read_text())
-        appraisal['gh_mins'] = 11
-        self.appraisal.write_text(json.dumps(appraisal))
-        self.assertNotEqual(self.log().returncode, 0)
-        self.assertEqual(log.read_bytes(), before)
-
-    def test_invented_quote_rejected_before_write(self):
-        self.assert_ok(self.prepare())
-        appraisal = json.loads(self.appraisal.read_text())
-        appraisal['note'] = 'The operator never said this'
-        self.appraisal.write_text(json.dumps(appraisal))
-        self.assertNotEqual(self.log().returncode, 0)
-        self.assertFalse(Path(self.env['GHOST_HOURS_LOG']).exists())
-        self.assertNotEqual(self.seal().returncode, 0)
+    def test_blind_score_cli_flag_is_rejected_even_with_matching_filename(self):
+        """Source: blind protocol privacy; keep the blind score off argv and shell history."""
+        path = fixtures.ExtractorTests.codex(self)
+        # Create a file named '4' in cwd so allow_abbrev=True would open it via --blind-score.
+        (self.root / '4').write_text('4\n', encoding='utf-8')
+        result = self.call('prepare', '--runtime', 'codex', '--seat', 'assistant-b',
+                           '--session-id', SID, '--transcript', path, '--blind-score', '4',
+                           cwd=self.root)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(self.binding.exists())
         self.assertFalse(self.marker.exists())
 
-    def test_export_preserves_local_legacy_and_strips_seat(self):
+    def test_invalid_or_missing_blind_score_rejected_without_echoing_input(self):
+        """Source: blind protocol privacy; reject bad scores cleanly without echoing input to stderr."""
+        path = fixtures.ExtractorTests.codex(self)
+        base = ['prepare', '--runtime', 'codex', '--seat', 'assistant-b',
+                '--session-id', SID, '--transcript', path]
+        expected_err = 'Close incomplete: Blind score must be an integer from 1 to 10'
+        for idx, raw in enumerate(('', '0', '11', '-1', '04', '4.5', '4\n5', 'secret99')):
+            with self.subTest(raw=raw):
+                bad_file = self.root / f'bad-{idx}.score'
+                bad_file.write_text(raw, encoding='utf-8')
+                res = self.call(*base, '--blind-score-file', bad_file)
+                self.assertNotEqual(res.returncode, 0)
+                self.assertEqual(res.stderr.strip(), expected_err)
+                self.assertEqual(res.stdout, '')
+                self.assertFalse(self.binding.exists())
+
+        binary_file = self.root / 'binary.score'
+        binary_file.write_bytes(b'\xff\xfe4\n')
+        bad_bytes = self.call(*base, '--blind-score-file', binary_file)
+        self.assertNotEqual(bad_bytes.returncode, 0)
+        self.assertEqual(bad_bytes.stderr.strip(), expected_err)
+        self.assertFalse(self.binding.exists())
+
+        missing = self.call(*base, '--blind-score-file', self.root / 'does-not-exist.score')
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertFalse(self.binding.exists())
+
+        neither = self.call(*base)
+        self.assertNotEqual(neither.returncode, 0)
+        self.assertFalse(self.binding.exists())
+
+    def test_close_leaves_a_row_logged_before_the_ruling_as_it_is(self):
+        self.gh_log.write_text(json.dumps(OLD_ROW) + '\n')
+        before = self.gh_log.read_bytes()
         self.assert_ok(self.prepare())
-        self.assert_ok(self.log())
-        log = Path(self.env['GHOST_HOURS_LOG'])
-        row = self.rows(log)[0]
-        row['fwc_source'] = 'eom-blind'
-        log.write_text(json.dumps(row) + '\n')
-        before = log.read_bytes()
+        self.assert_ok(self.seal())
+        self.assertEqual(self.gh_log.read_bytes(), before)
+
+    def test_export_preserves_local_legacy_and_strips_seat(self):
+        self.gh_log.write_text(json.dumps(OLD_ROW) + '\n')
+        before = self.gh_log.read_bytes()
         result = subprocess.run(['bash', str(ROOT / 'scripts/ghost-hours-share.sh'), '--yes'],
                                 env=self.env, text=True, capture_output=True)
         self.assert_ok(result)
@@ -150,7 +184,7 @@ class CloseFlowTests(unittest.TestCase):
         self.assertEqual(exported['entries'][0]['fwc_source'], 'agent-blind')
         self.assertNotIn('seat', exported['entries'][0])
         self.assertNotIn('session_id', exported['entries'][0])
-        self.assertEqual(log.read_bytes(), before)
+        self.assertEqual(self.gh_log.read_bytes(), before)
 
 
 if __name__ == '__main__':

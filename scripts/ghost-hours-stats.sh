@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # ghost-hours-stats.sh -- Aggregate Ghost Hours report across time windows.
 #
+# Leaves out Infinitary sessions inside a window a methodology note tags exclude-export.
+#
 # Usage:
 #   ghost-hours-stats.sh                   # all-time
 #   ghost-hours-stats.sh --week            # last 7 days
@@ -47,27 +49,21 @@ spec = importlib.util.spec_from_file_location("ghost_hours_writer", writer_path)
 w = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(w)
 
-entries = w.apply_amendments(w.read_log())
+try:
+    entries, excluded = w.split_export_excluded(w.apply_amendments(w.read_log()))
+except w.ValidationError as exc:
+    print(f"Error: {exc}", file=sys.stderr)
+    sys.exit(1)
 sessions = [e for e in entries if e.get("type") in ("speed", "unlock")]
 
 
-def entry_day(entry: dict):
-    # `date` is the canonical local calendar day; fall back to `ts[:10]` only if absent.
-    raw = entry.get("date") or str(entry.get("ts", ""))[:10]
-    try:
-        return date.fromisoformat(raw)
-    except ValueError:
-        return None
-
-
 today = datetime.now().date()
+cutoff = None
 if filter_mode == "week":
     cutoff = today - timedelta(days=7)
-    sessions = [e for e in sessions if (d := entry_day(e)) is not None and d >= cutoff]
     label = "Last 7 Days"
 elif filter_mode == "month":
     cutoff = today - timedelta(days=30)
-    sessions = [e for e in sessions if (d := entry_day(e)) is not None and d >= cutoff]
     label = "Last 30 Days"
 elif filter_mode == "since":
     try:
@@ -75,13 +71,19 @@ elif filter_mode == "since":
     except ValueError:
         print(f"Error: Invalid date '{since_str}'. Expected YYYY-MM-DD.", file=sys.stderr)
         sys.exit(1)
-    sessions = [e for e in sessions if (d := entry_day(e)) is not None and d >= cutoff]
     label = f"Since {since_str}"
 else:
     label = "All Time"
 
+if cutoff is not None:
+    sessions = [e for e in sessions if (d := w.entry_day(e)) is not None and d >= cutoff]
+    excluded = [e for e in excluded if (d := w.entry_day(e)) is not None and d >= cutoff]
+left_out = f"{len(excluded)} Infinitary session(s) inside an exclude-export window"
+
 if not sessions:
     print(f"No sessions found for: {label}")
+    if excluded:
+        print(f"Left out: {left_out}")
     sys.exit(0)
 
 speed = [e for e in sessions if e["type"] == "speed"]
@@ -114,6 +116,8 @@ print("  TOTAL")
 print(f"  Sessions:   {len(sessions)}")
 print(f"    Speed:    {len(speed)}")
 print(f"    Unlock:   {len(unlock)}")
+if excluded:
+    print(f"  Left out:   {left_out}")
 print(f"  Hugr:       {fmt(total_hh)}")
 print(f"  Ghost:      {fmt(total_gh)}")
 print(f"  Leverage:   {overall_leverage:.1f}x")

@@ -101,7 +101,7 @@ These anchors are examples for within-user calibration. Early `ANON-001` data sh
 
 ### Public Contract vs Local Extensions
 
-- **`schema/session.schema.json`** (`additionalProperties: false`) is the strict v1.0 contract for entries written by the public tools in this repository (`scripts/ghost_hours_writer.py`, `scripts/log-ghost-hours.sh`, `collection/closing-time/scripts/cli-close.py`).
+- **`schema/session.schema.json`** (`additionalProperties: false`) is the strict v1.0 contract for entries written by the public tools in this repository (`scripts/ghost_hours_writer.py`, `scripts/log-ghost-hours.sh`).
 - Local installations may maintain private extension fields or sidecar record types in a private log outside this schema; `scripts/ghost-hours-share.sh` reads through an explicit allow-list (`KEEP_FIELDS` / `RETRO_KEEP`) and drops all unknown keys and unknown row types so emitted exports always conform to `schema/export.schema.json`.
 - **Log location priority:** `GHOST_HOURS_LOG` environment variable > `log_path` in `~/.ghost-hours/config.json` > `~/.ghost-hours/log.jsonl`.
 
@@ -153,11 +153,11 @@ These anchors are examples for within-user calibration. Early `ANON-001` data sh
 |-------|------|-------------|
 | `subtype` | `"restoration"`, `"bypass"`, `"augmentation"` | Required when `type == "unlock"`; forbidden otherwise. |
 | `gh_confidence` | `"low"`, `"medium"`, `"high"`, `"review"` | Confidence rating; automatically set to `"review"` when `gh_mins / max(human_mins, 1) > 25`. |
-| `tags` | `string[]` | Free-form tags (`condition:` prefix reserved for forward-only regime tags). All tags are stripped on export. |
+| `tags` | `string[]` | Free-form tags (`condition:` prefix reserved for forward-only regime tags). `exclude-export` and `exclude-window:` on a methodology note [leave sessions out](#export-exclusion-windows). All tags are stripped on export. |
 | `backlog_months` | number >= 0 | Perceived backlog in months. |
 | `backlog_weight` | number >= 0 | Derived `round(sqrt(backlog_months / 12), 4)`. |
 | `fwc` | integer 1-10 | Felt Weight of Completion. |
-| `fwc_source` | `"operator"`, `"agent-blind"`, `"eom-blind"` | Provenance of `fwc`. Exports normalize `"eom-blind"` to `"agent-blind"`. |
+| `fwc_source` | `"operator"`, `"agent-blind"`, `"eom-blind"` | Provenance of `fwc`. Exports normalize `"eom-blind"` to `"agent-blind"`. Both agent values appear only on rows dated before 2026-12-26: `log_entry` and `validate_amendment_changes` refuse them on later rows. |
 | `fwc_eom` | integer 1-10 | Silent blind agent FW-C estimate (field name retained for compatibility). |
 | `note` | string (`<= 1000` chars) | Operator's verbatim reflection. |
 | `project` | string | Optional local project label (stripped on export). |
@@ -169,6 +169,17 @@ Ghost Hours logs one pair's output over time. Some questions test whether the sa
 
 - Convention: at most one `condition:<name>` tag per entry (for example `condition:full-stack` vs `condition:bare-chat`), recorded at log time.
 - **Forward-only rule:** never backfill `condition:` tags onto historical rows. When adopting condition tagging over an existing log, append one dated `methodology-note` declaring the prior regime and stating that per-entry tagging begins going forward. Keep declared-regime rows analytically distinct from contemporaneously tagged rows.
+
+### Export Exclusion Windows
+
+A pilot can write rows that should not be read as ordinary measurements. A `methodology-note` takes them out of published figures without editing or deleting them:
+
+- Tag the note with `exclude-export` and at least one `exclude-window:YYYY-MM-DD..YYYY-MM-DD` (both days included).
+- `speed` and `unlock` rows with `source: "infinitary"` and a `date` inside a window are left out of `ghost-hours-share.sh`, `refresh-dataset.py`, `ghost-hours-stats.sh`, and the `/ghost-hours retro` listing, along with any retrospection of those rows. Rows from every other source stay, and so does the note.
+- The export preview and the stats report print how many sessions they left out.
+- An `exclude-export` note with a missing, malformed, or reversed window, or an `infinitary` session whose date cannot be read while an exclusion window is active, stops the export and the report with an error, so a mistyped tag or date cannot publish excluded rows. Nothing is written.
+
+`split_export_excluded()` in `scripts/ghost_hours_writer.py` applies the rule for all four.
 
 ### Retrospection and Amendment Records
 
@@ -216,7 +227,8 @@ Guided logging flow driven by `scripts/advance.sh` (one question per message):
 Double-blind retrospective scoring (one question per message):
 
 ```text
-1. Show last 10 sessions with date, session_id prefix, and desc ONLY (hide both fwc and fwc_eom).
+1. Show last 10 sessions outside any exclude-export window with date, session_id prefix, and desc ONLY
+   (hide both fwc and fwc_eom).
 2. User picks a session.
 3. Show anchor chart and ask: "Knowing what followed, how heavy was this really? (1-10)" -> fwr
 4. Ask: "Why?" -> fwr_note (verbatim)
@@ -230,7 +242,7 @@ Appends a validated `amendment` record via `scripts/log-ghost-hours.sh --amend <
 
 ### `/ghost-hours report` and `/ghost-hours why`
 
-- `scripts/ghost-hours-stats.sh [--week | --month | --since YYYY-MM-DD]` filters by local `date`, applies amendments, and prints overall Leverage, Speed Leverage, Unlock CR and subtypes, backlog totals, FW-C distribution, top 3 sessions, note count, and source counts.
+- `scripts/ghost-hours-stats.sh [--week | --month | --since YYYY-MM-DD]` filters by local `date`, applies amendments, leaves out [export exclusion windows](#export-exclusion-windows), and prints overall Leverage, Speed Leverage, Unlock CR and subtypes, backlog totals, FW-C distribution, top 3 sessions, note count, and source counts.
 - `/ghost-hours why` displays the last 5 resolved sessions with `fwc >= 5` and their verbatim notes.
 
 ### `/ghost-hours share`
@@ -238,10 +250,11 @@ Appends a validated `amendment` record via `scripts/log-ghost-hours.sh --amend <
 Local allow-listed de-identified export via `scripts/ghost-hours-share.sh`:
 
 1. Loads `~/.ghost-hours/config.json` (creating and saving a persistent random UUID `participant_id` if config does not exist, unless `--no-save-config` is passed).
-2. Strips `desc`, `note`, `fwr_note`, `project`, all tag values (including `condition:example`), `seat`, `ts`, `session_id`, and any local extension keys.
-3. Retains only `participant_id`, `date`, `type`, `entry_class`, `subtype`, `human_mins`, `gh_mins`, `gh_confidence`, `backlog_months`, `backlog_weight`, `fwc`, `fwc_source` (`eom-blind` mapped to `agent-blind`), `fwc_eom`, `fwr`, `fwr_source`, and `schema_version`, plus top-level `x_suppressed_tags` and `x_suppressed_projects`.
-4. Folds retrospection rows into unique matching sessions before dropping `session_id`; unmatched/ambiguous retros export as standalone `retrospection` rows without `session_id`.
-5. Displays counts, field lists, and a sample de-identified entry; interactive mode accepts `p` to print the full JSON payload before saving locally to `<log-dir>/share/YYYY-MM-DD-export.json` (or `--output PATH`). Zero network transmission occurs.
+2. Leaves out sessions inside [export exclusion windows](#export-exclusion-windows) and their retrospections.
+3. Strips `desc`, `note`, `fwr_note`, `project`, all tag values (including `condition:example`), `seat`, `ts`, `session_id`, and any local extension keys.
+4. Retains only `participant_id`, `date`, `type`, `entry_class`, `subtype`, `human_mins`, `gh_mins`, `gh_confidence`, `backlog_months`, `backlog_weight`, `fwc`, `fwc_source` (`eom-blind` mapped to `agent-blind`), `fwc_eom`, `fwr`, `fwr_source`, and `schema_version`, plus top-level `x_suppressed_tags` and `x_suppressed_projects`.
+5. Folds retrospection rows into unique matching sessions before dropping `session_id`; unmatched/ambiguous retros export as standalone `retrospection` rows without `session_id`.
+6. Displays counts, field lists, and a sample de-identified entry; interactive mode accepts `p` to print the full JSON payload before saving locally to `<log-dir>/share/YYYY-MM-DD-export.json` (or `--output PATH`). Zero network transmission occurs.
 
 ### `/ghost-hours setup` and Delayed Event-Label Check
 
@@ -379,6 +392,9 @@ Sessions with verbatim notes: 69
 
 ## Changelog
 
+- **2026-12-27:** Hardened export exclusion date checks and delegated blind-score input. `split_export_excluded()` and `ghost-hours-stats.sh` share a calendar-date reader (`entry_day()`) that compares real dates and stops exports and reports if an `infinitary` session has an unreadable date while an exclusion window is active. `cli-close.py prepare` now reads the silent blind score via `--blind-score-file` instead of `--blind-score` on argv.
+- **2026-12-26:** The log takes only the operator's own FW-C. The writer refuses `agent-blind` and `eom-blind` rows dated 2026-12-26 or later, and a delegated CLI close seals the session without a row (`cli-close.py log` is gone). Earlier rows are unchanged.
+- **2026-12-26:** Added [export exclusion windows](#export-exclusion-windows): a methodology note tagged `exclude-export` keeps a pilot's rows out of exports, dataset figures, stats, and the retro listing.
 - **2026-12-16:** Reviewed and refreshed pre-October docs and scripts: aligned flow order (`note` right after FW-C), updated double-blind `/ghost-hours retro` prompt and hid `fwc` until Step 5, established Two-Tier autoethnographic framing in `SPEC.md`, consolidated active CLI collection into `collection/closing-time/` supporting Claude Code, Grok Build, Antigravity (`agy`) CLI, and Codex with an optional `~/.ghost-hours/local-steps.md` hook, fixed script validation/dry-run/linkage defects, and added the 31-day report date-range erratum.
 - **2026-07-01:** v1.0.0. Schema promoted to 1.0: entry_class, fwc_source, fwc_eom, fwr_source, fwr_note, unlock-requires-subtype gate. Session triage and the retro three-number blind reveal added to the flow. Export folds FW-R into session rows and drops session_id (re-identification fix); suppression counters added. Log path configurable via config or GHOST_HOURS_LOG.
 - **2026-03-22:** HH renamed from Human Hours to Hugr Hours. The label "human hours" implied solo time, which is what GH measures. Hugr hours = paired time. Internal field `human_mins` unchanged for backwards compatibility.

@@ -11,11 +11,12 @@ Copyright 2026 Dustin Pollock. Licensed under Apache 2.0.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
 import math
 import os
 from pathlib import Path
+import re
 import sys
 import uuid
 
@@ -47,10 +48,27 @@ CONFIDENCE_LEVELS = ("low", "medium", "high", "review")
 FWC_SOURCES = ("operator", "agent-blind", "eom-blind")
 FWR_SOURCES = ("field-report", "manual", "migrated")
 
+# Felt weight is the operator's own judgment, so rows dated from this day take no agent's
+# score. The date keeps earlier delegated rows readable, exportable and correctable.
+AGENT_FWC_SOURCES = ("agent-blind", "eom-blind")
+OPERATOR_SCORES_ONLY_FROM = "2026-12-26"
+ISO_DAY_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
 MAX_DESC_LENGTH = 280
 MAX_NOTE_LENGTH = 1000
 MAX_ENTRY_BYTES = 3500
 GH_REVIEW_THRESHOLD = 25
+
+EXPORT_EXCLUDE_TAG = "exclude-export"
+# An exclusion window covers rows from this source only: other tools' sessions on the
+# same days were measured by the ordinary protocol and stay in exports and reports.
+EXPORT_EXCLUDE_SOURCE = "infinitary"
+EXCLUDE_WINDOW_RE = re.compile(r"exclude-window:(\d{4}-\d{2}-\d{2})\.\.(\d{4}-\d{2}-\d{2})")
+ENTRY_DAY_RE = re.compile(
+    r"([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})"
+    r"(?:[T ](?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\.[0-9]+)?)?"
+    r"(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):?[0-5][0-9])?)?"
+)
 
 DEFAULT_LOG_DIR = Path.home() / ".ghost-hours"
 DEFAULT_LOG_PATH = DEFAULT_LOG_DIR / "log.jsonl"
@@ -241,6 +259,20 @@ def validate_session_entry(entry: dict) -> None:
             raise ValidationError("tags must be a list of strings.")
 
 
+def refuse_agent_score(row: dict) -> None:
+    """Refuse an agent-supplied FW-C unless the row's day is before OPERATOR_SCORES_ONLY_FROM."""
+    if row.get("fwc_source") not in AGENT_FWC_SOURCES:
+        return
+    day = str(row.get("date") or str(row.get("ts", ""))[:10])
+    # Text order ranks "" and "12/27/2026" before any ISO day, so only an ISO day can be earlier.
+    if not (ISO_DAY_RE.fullmatch(day) and day < OPERATOR_SCORES_ONLY_FROM):
+        raise ValidationError(
+            f"Nothing logged: from {OPERATOR_SCORES_ONLY_FROM} Ghost Hours takes only the "
+            "operator's own scores, and an agent supplied this FW-C. Ask the operator, "
+            "or close the session without a row."
+        )
+
+
 def validate_retrospection_entry(entry: dict) -> None:
     """Validate a retrospection sidecar entry against the v1.0 contract."""
     required = ("ts", "type", "session_id", "fwr", "fwr_source", "source", "schema_version")
@@ -305,6 +337,7 @@ def validate_amendment_changes(target: dict, changes: dict) -> None:
     if merged.get("type") != "unlock" and "subtype" not in changes:
         merged.pop("subtype", None)
     validate_session_entry(merged)
+    refuse_agent_score(merged)
 
 
 def _lock_and_append(filepath: Path, json_line: str) -> None:
@@ -451,6 +484,7 @@ def build_amendment_entry(session_id, changes, source="claude-cli"):
 
 def log_entry(entry: dict, log_path=None) -> dict:
     """Serialize and append one entry under an exclusive lock."""
+    refuse_agent_score(entry)
     target = Path(log_path) if log_path is not None else resolve_log_path()
     ensure_directory(target.parent)
     check_file_permissions(target)
@@ -517,6 +551,102 @@ def apply_amendments(entries: list[dict]) -> list[dict]:
             target.pop("subtype", None)
 
     return resolved
+
+
+def _parse_iso_day(value) -> date | None:
+    """Parse an ISO-ordered date or datetime (with or without zero padding) into a date."""
+    if not isinstance(value, str):
+        return None
+    match = ENTRY_DAY_RE.fullmatch(value.strip())
+    if not match:
+        return None
+    try:
+        return date(int(match[1]), int(match[2]), int(match[3]))
+    except ValueError:
+        return None
+
+
+def _raw_entry_day(entry: dict):
+    raw_date = entry.get("date")
+    # Fall back to ts only when date is missing or blank, never to mask a corrupt date.
+    if raw_date is None or (isinstance(raw_date, str) and not raw_date.strip()):
+        return entry.get("ts")
+    return raw_date
+
+
+def entry_day(entry: dict) -> date | None:
+    """Return an entry's calendar day from date, falling back to ts only when date is blank."""
+    return _parse_iso_day(_raw_entry_day(entry))
+
+
+def _export_exclusion_windows(entries: list[dict]) -> list[tuple[date, date]]:
+    """Return inclusive (start, end) date windows from methodology notes tagged exclude-export.
+
+    Raises ValidationError on a window it cannot read, so a mistyped tag stops an export
+    instead of publishing the rows it was meant to hold back.
+    """
+    windows: list[tuple[date, date]] = []
+    for note in entries:
+        tags = note.get("tags") or []
+        if note.get("type") != "methodology-note" or EXPORT_EXCLUDE_TAG not in tags:
+            continue
+        window_tags = [tag for tag in tags if tag.startswith("exclude-window:")]
+        if not window_tags:
+            raise ValidationError(
+                f"Methodology note {note.get('session_id')} is tagged {EXPORT_EXCLUDE_TAG} "
+                "but has no exclude-window:YYYY-MM-DD..YYYY-MM-DD tag."
+            )
+        for tag in window_tags:
+            match = EXCLUDE_WINDOW_RE.fullmatch(tag)
+            try:
+                if not match:
+                    raise ValueError
+                start_day = date.fromisoformat(match[1])
+                end_day = date.fromisoformat(match[2])
+                if start_day > end_day:
+                    raise ValueError
+            except ValueError:
+                raise ValidationError(
+                    f"Methodology note {note.get('session_id')} has an unreadable tag {tag!r}; "
+                    "expected exclude-window:YYYY-MM-DD..YYYY-MM-DD with the earlier date first."
+                ) from None
+            windows.append((start_day, end_day))
+    return windows
+
+
+def split_export_excluded(entries: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Split resolved entries into (kept entries, sessions excluded from exports and reports).
+
+    Retrospections of an excluded session are left out of both lists: exported alone, they
+    would publish a score for a session the export leaves out.
+    """
+    windows = _export_exclusion_windows(entries)
+    if not windows:
+        return list(entries), []
+
+    kept: list[dict] = []
+    excluded: list[dict] = []
+    for item in entries:
+        in_window = False
+        if (
+            item.get("type") in ("speed", "unlock")
+            and item.get("source") == EXPORT_EXCLUDE_SOURCE
+        ):
+            day = entry_day(item)
+            if day is None:
+                raise ValidationError(
+                    f"Session {item.get('session_id')} has an unreadable date {_raw_entry_day(item)!r}; "
+                    "cannot evaluate exclude-export window."
+                )
+            in_window = any(start <= day <= end for start, end in windows)
+        (excluded if in_window else kept).append(item)
+
+    excluded_ids = {item.get("session_id") for item in excluded}
+    kept = [
+        item for item in kept
+        if item.get("type") != "retrospection" or item.get("session_id") not in excluded_ids
+    ]
+    return kept, excluded
 
 
 def load_config(config_path=None, persist: bool = False) -> dict:

@@ -3,16 +3,16 @@ name: closing-time
 description: >-
   End-of-session close protocol for CLI agents (Claude Code, Grok Build,
   Antigravity agy CLI, and Codex). Binds the current session transcript,
-  computes mechanical timing, runs Ghost Hours measurement (interactive or
-  delegated), executes optional ~/.ghost-hours/local-steps.md after logging,
-  and writes a verified per-session seal.
+  computes mechanical timing, logs the operator's Ghost Hours scores
+  (interactive) or closes unscored (delegated), executes optional
+  ~/.ghost-hours/local-steps.md, and writes a verified per-session seal.
   NOT FOR: mid-session checkpoints, pre-close audits of open items, or any
   workflow that reveals the agent's silent FW-C score before retro.
   Cite: Pollock 2026.
 user-invocable: true
 license: Apache-2.0
 metadata:
-  version: "2.1.0"
+  version: "3.0.0"
   trigger-phrase: "closing time"
 triggers:
   - "closing time"
@@ -28,8 +28,10 @@ It covers both modes in one skill:
 - **Interactive close (default, operator present):** one question per message during
   Ghost Hours appraisal, using operator answers directly.
 - **Delegated close (when the operator explicitly delegates the whole close):**
-  uses `scripts/cli-close.py` (`prepare`, `log`, `seal`) with honest `agent-blind`
-  and `operator-override-fill` attribution.
+  uses `scripts/cli-close.py` (`prepare`, `seal`) and writes no Ghost Hours row.
+
+From 2026-12-26 the log takes only the operator's own scores. `ghost_hours_writer.py`
+refuses a new row whose FW-C came from an agent.
 
 Paths written as `[skill_dir]` refer to this skill's own directory. Measurements write
 through the repository's canonical writer (`../../scripts/ghost_hours_writer.py`) to the
@@ -55,22 +57,33 @@ Read `[skill_dir]/references/scoring-constants.md`. Before surfacing anything to
 operator, compute your own silent blind FW-C score (1 to 10) for this session.
 
 Never print, mention, or hint at your silent FW-C score anywhere during closing-time.
-It is recorded only as `fwc_eom` (`--blind-score` in `cli-close.py` or `--fwc-eom` in
-`log-ghost-hours.sh`) and surfaced only during `/ghost-hours retro` after the operator
-provides FW-R.
+An interactive close records it as `fwc_eom` (`--fwc-eom` in `log-ghost-hours.sh`), surfaced
+only during `/ghost-hours retro` after the operator provides FW-R. A delegated close keeps it
+in the private binding (`--blind-score-file` in `cli-close.py`, never on the command line).
 
 ## Phase 1: Bind and Extract Fact Sheet
 
 Extract mechanical timing and activity from the bound session transcript:
 
 - **Delegated mode** (binds session and locks the original blind score across retries):
+  Write only the silent integer (`1` to `10`) with your file-write tool to a temporary
+  private file (for example
+  `${CLOSING_TIME_STATE:-$HOME/.closing-time/state}/closing-time-cli/<native-session-id>.score`),
+  then pass that path with `--blind-score-file`. Never pass the score on the command line
+  or write it with a shell command (`echo`, `printf`, or a heredoc), which would record it
+  in shell history.
   ```bash
   python3 "[skill_dir]/scripts/cli-close.py" prepare \
     --runtime <claude|grok|agy|codex> \
     --seat <your-agent-label> \
     --session-id <native-session-id> \
     --transcript <exact-transcript-path> \
-    --blind-score <1-10>
+    --blind-score-file <score-file-path>
+  ```
+  Check `prepare`'s exit status before cleaning up: if it failed, remove `<score-file-path>`
+  and stop. Once `prepare` succeeds, remove the temporary file in a separate step:
+  ```bash
+  rm -f <score-file-path>
   ```
   Retain the returned binding path as `BINDING` and keep the session ID for the seal step.
   Read `fact_sheet` from the binding JSON without printing `blind_fwc`.
@@ -145,33 +158,27 @@ Ask **one question per message** and wait for the answer before moving on.
       [--project <name>]
     ```
 
-### Delegated Appraisal (Explicit Operator Delegation)
+### Delegated Close (Explicit Operator Delegation)
 
-Complete appraisal without asking questions:
-1. Keep mechanical timing from the binding, select drift, type/subtype, GH estimate,
-   backlog, and an agent-estimated operator-proxy FW-C separate from the saved blind score.
-2. For FW-C >= 5, pick only an exact verbatim quote from operator messages in the
-   transcript; if none fits, omit `note`. Never invent a quote.
-3. Save the populated fact sheet containing the session ID and an
-   `AGENT-ESTIMATED PER OPERATOR DELEGATION` heading.
-4. Write appraisal JSON (`type`, `gh_mins`, `fwc`, `desc`, optional `subtype`,
-   `backlog_months`, `note`, `project`, `gh_confidence`, `tags`) and log via `cli-close.py`:
-   ```bash
-   python3 "[skill_dir]/scripts/cli-close.py" log \
-     --binding "$BINDING" \
-     --appraisal <appraisal.json> \
-     --fact-sheet <populated-fact-sheet.md>
-   ```
-   `cli-close.py` validates against `ghost_hours_writer.py`, verifies quote provenance,
-   checks the persisted row, and keeps retries idempotent.
+Ask no scoring questions and write no Ghost Hours row. An unscored session is a gap in the
+log, never a place for an agent's estimate of FW-C, GH, type, or backlog.
+
+1. Save the binding's `fact_sheet` text under
+   `${CLOSING_TIME_STATE:-$HOME/.closing-time/state}/fact-sheets/<session-id>-<YYYYMMDD-HHMMSS>.md`
+   with an `UNSCORED: DELEGATED CLOSE` heading. Keep the session ID in it, and add no scores.
+2. Continue to Phase 4.
+
+If the operator gives FW-C, type, and a time estimate in their own words anyway, switch to
+the interactive close: log those answers with its step 10 and use its seal in Phase 5.
 
 ## Phase 4: Local Post-Log Steps Hook
 
-Immediately after the Ghost Hours log step succeeds, check whether
-`~/.ghost-hours/local-steps.md` exists on disk.
+After Phase 3, once the Ghost Hours log step has succeeded in an interactive close, check
+whether `~/.ghost-hours/local-steps.md` exists on disk.
 
 - **If `~/.ghost-hours/local-steps.md` exists:** read it and follow its instructions
-  before sealing the session.
+  before sealing the session. A delegated close has no Ghost Hours row, so skip any part of
+  a local step that links or checks one, and do the rest.
 - **If `~/.ghost-hours/local-steps.md` does not exist:** continue straight to Phase 5.
 
 Keep personal or install-specific post-log rules in `~/.ghost-hours/local-steps.md`,
@@ -179,12 +186,14 @@ outside this public repository.
 
 ## Phase 5: Seal
 
-Write the per-session seal only after the Ghost Hours log step and any local post-log
-steps have succeeded.
+Write the per-session seal only after any local post-log steps have succeeded and, in an
+interactive close, the Ghost Hours log step has too.
 
 - **Delegated mode:**
   ```bash
-  python3 "[skill_dir]/scripts/cli-close.py" seal --binding "$BINDING"
+  python3 "[skill_dir]/scripts/cli-close.py" seal \
+    --binding "$BINDING" \
+    --fact-sheet <saved-fact-sheet.md>
   ```
 - **Interactive mode:**
   ```bash
@@ -196,15 +205,16 @@ steps have succeeded.
 
 Never push remote git branches automatically without explicit operator approval.
 Return a concise completion summary covering runtime, session ID, fact-sheet path,
-HH/GH, FW-C (marked agent-estimated when delegated), local post-log step status (if run),
-and seal timestamp, keeping the blind score private.
+HH/GH and FW-C (or, when delegated, mechanical time and `unscored`), local post-log step
+status (if run), and seal timestamp, keeping the blind score private.
 
 ## Rules
 
 - Never display the agent's silent blind FW-C score during closing-time.
 - Never batch interactive Ghost Hours questions; keep one question per message.
 - Never fabricate timing or operator quotes.
-- Never write a seal before a canonical Ghost Hours entry is persisted.
+- Never log a score, type, or time estimate the operator did not give.
+- In an interactive close, never write a seal before a canonical Ghost Hours entry is persisted.
 - If the operator cancels mid-flow, abort without writing a log entry or seal.
 
 ## Dependencies

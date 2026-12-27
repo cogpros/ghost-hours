@@ -36,7 +36,7 @@
         "fwc_source": {
           "type": "string",
           "enum": ["operator", "agent-blind", "eom-blind"],
-          "description": "Who supplied the fwc score: the user (operator) or the agent estimating blind on the user's behalf."
+          "description": "Who supplied the fwc score: the user (operator) or the agent estimating blind on the user's behalf. The agent values appear only on rows dated before 2026-12-26."
         },
         "fwc_eom": {
           "type": "integer",

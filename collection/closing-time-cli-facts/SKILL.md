@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0"
 ---
 
-Nested copy, not a live skill; **HISTORICAL / ARCHIVED**: superseded by `../closing-time/SKILL.md`, which now handles Claude Code, Grok Build, Antigravity (`agy`) CLI, and Codex in one unified skill.
+Nested copy, not a live skill; **HISTORICAL / ARCHIVED**: superseded by `../closing-time/SKILL.md`, which now handles Claude Code, Grok Build, Antigravity (`agy`) CLI, and Codex in one unified skill. The `log` step below no longer exists (from 2026-12-26 a delegated close writes no Ghost Hours row), and `prepare` now reads the blind score via `--blind-score-file` instead of a command-line value.
 
 # Closing Time CLI Facts
 
@@ -38,13 +38,17 @@ runtime context. Never substitute the newest transcript from another session.
 | Grok Build | `grok` | `chat_history.jsonl` with sibling `events.jsonl` | `grok-cli` |
 
 Read `../closing-time/references/scoring-constants.md`. Compute a private blind
-FW-C before estimating the operator-proxy score, then bind it:
+FW-C before estimating the operator-proxy score, write it to a private file
+outside shell history, and bind it:
 
 ```bash
 python3 "$SCRIPTS/cli-close.py" prepare --runtime codex \
   --seat assistant --session-id <native-id> \
-  --transcript <exact-transcript-path> --blind-score <1-10>
+  --transcript <exact-transcript-path> --blind-score-file <score-file-path>
 ```
+
+Check `prepare`'s exit status before removing `<score-file-path>` in a separate
+step (`rm -f <score-file-path>`), stopping if `prepare` failed.
 
 `--seat` is your configured agent label; runtime is the actual host, not its
 model vendor. The command prints the saved binding path. Retain it as `BINDING`

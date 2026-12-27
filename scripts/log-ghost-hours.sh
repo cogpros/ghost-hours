@@ -216,7 +216,8 @@ Optional:
   --backlog            months this task waited (decimal allowed)
   --fwc                felt weight of completion (1-10)
   --fwc-eom            agent's blind FW-C estimate (1-10; alias --fwc-agent)
-  --fwc-source         operator | agent-blind | eom-blind (default: operator)
+  --fwc-source         operator (default). agent-blind and eom-blind are refused on rows
+                       dated 2026-12-26 or later; --amend still takes them on older rows
   --note               verbatim reflection (max 1000 chars)
   --project            project name
   --source             agent source (default: claude-cli)
