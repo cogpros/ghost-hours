@@ -190,7 +190,7 @@ bash "[skill_dir]/scripts/log-ghost-hours.sh" \
 bash "[skill_dir]/scripts/ghost-hours-stats.sh" [--week | --month | --since YYYY-MM-DD]
 ```
 
-Display the aggregate output (including overall Leverage, Speed Leverage, and Unlock CR).
+Display the aggregate output (including overall Leverage, Speed Leverage, and Unlock CR). When it prints a `Left out` line, relay it: those sessions sit inside an `exclude-export` window and are in none of the figures.
 
 ## /ghost-hours why
 
@@ -203,7 +203,7 @@ Retrospective felt-weight collection. Follow the same one-question-per-message p
 
 ### Flow
 
-1. Read resolved session entries from the active log. Show the last 10 sessions with: **date, `session_id` (first 8 chars), and `desc` ONLY**. **Hide both `fwc` and `fwc_eom`** so neither prior score anchors FW-R.
+1. Read session entries via `ghost_hours_writer.split_export_excluded(ghost_hours_writer.apply_amendments(ghost_hours_writer.read_log()))[0]`, which leaves out sessions inside an `exclude-export` window. Show the last 10 `speed`/`unlock` sessions with: **date, `session_id` (first 8 chars), and `desc` ONLY**. **Hide both `fwc` and `fwc_eom`** so neither prior score anchors FW-R.
 2. User picks a session.
 3. Show the FW-C anchor chart. Ask verbatim:
    `"Knowing what followed, how heavy was this really? (1-10)"`
@@ -236,7 +236,7 @@ Never reveal `fwc_eom` before `/ghost-hours retro` Step 5, and hide original `fw
 bash "[skill_dir]/scripts/ghost-hours-share.sh"
 ```
 
-The script prints counts, included/excluded fields, and a sample de-identified entry, allows printing the full JSON payload (`p`) before saving, persists `participant_id` if config is uninitialized, folds retrospections into their session rows so no `session_id` leaves the machine, and writes a local JSON file with zero network calls.
+The script prints counts, included/excluded fields, and a sample de-identified entry, allows printing the full JSON payload (`p`) before saving, persists `participant_id` if config is uninitialized, folds retrospections into their session rows so no `session_id` leaves the machine, and writes a local JSON file with zero network calls. Sessions inside an `exclude-export` window are left out and counted in the preview.
 
 ## Important Rules
 

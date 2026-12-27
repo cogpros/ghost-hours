@@ -4,6 +4,7 @@
 # Uses an explicit field allow-list: strips descriptions, notes, projects, all tag
 # values, timestamps, seat labels, session IDs, and any local extension keys.
 # Retrospection scores are folded into their session rows before session_id is dropped.
+# Leaves out Infinitary sessions inside a window a methodology note tags exclude-export.
 #
 # Usage:
 #   ghost-hours-share.sh                           # interactive preview (y / p / n)
@@ -59,7 +60,11 @@ spec.loader.exec_module(w)
 persist_config = no_save_config != "true"
 config = w.load_config(persist=persist_config)
 raw_entries = w.read_log()
-entries = w.apply_amendments(raw_entries)
+try:
+    entries, excluded = w.split_export_excluded(w.apply_amendments(raw_entries))
+except w.ValidationError as exc:
+    print(f"Error: {exc}", file=sys.stderr)
+    sys.exit(1)
 
 sessions = [e for e in entries if e.get("type") in ("speed", "unlock", "methodology-note")]
 retros = [e for e in entries if e.get("type") == "retrospection"]
@@ -166,6 +171,8 @@ print("=== GHOST HOURS SHARE EXPORT PREVIEW ===")
 print(f"Participant: {participant_id[:8]}...")
 print(f"Records: {len(sessions)} (sessions + methodology notes)")
 print(f"Retrospections: {len(retros)}")
+if excluded:
+    print(f"Left out: {len(excluded)} Infinitary session(s) inside an exclude-export window")
 print(f"Size: {size_bytes:,} bytes")
 print()
 print("Fields included: participant_id, date, type, entry_class, subtype, human_mins,")

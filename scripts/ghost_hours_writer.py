@@ -11,11 +11,12 @@ Copyright 2026 Dustin Pollock. Licensed under Apache 2.0.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
 import math
 import os
 from pathlib import Path
+import re
 import sys
 import uuid
 
@@ -51,6 +52,12 @@ MAX_DESC_LENGTH = 280
 MAX_NOTE_LENGTH = 1000
 MAX_ENTRY_BYTES = 3500
 GH_REVIEW_THRESHOLD = 25
+
+EXPORT_EXCLUDE_TAG = "exclude-export"
+# An exclusion window covers rows from this source only: other tools' sessions on the
+# same days were measured by the ordinary protocol and stay in exports and reports.
+EXPORT_EXCLUDE_SOURCE = "infinitary"
+EXCLUDE_WINDOW_RE = re.compile(r"exclude-window:(\d{4}-\d{2}-\d{2})\.\.(\d{4}-\d{2}-\d{2})")
 
 DEFAULT_LOG_DIR = Path.home() / ".ghost-hours"
 DEFAULT_LOG_PATH = DEFAULT_LOG_DIR / "log.jsonl"
@@ -517,6 +524,63 @@ def apply_amendments(entries: list[dict]) -> list[dict]:
             target.pop("subtype", None)
 
     return resolved
+
+
+def _export_exclusion_windows(entries: list[dict]) -> list[tuple[str, str]]:
+    """Return inclusive (start, end) windows from methodology notes tagged exclude-export.
+
+    Raises ValidationError on a window it cannot read, so a mistyped tag stops an export
+    instead of publishing the rows it was meant to hold back.
+    """
+    windows: list[tuple[str, str]] = []
+    for note in entries:
+        tags = note.get("tags") or []
+        if note.get("type") != "methodology-note" or EXPORT_EXCLUDE_TAG not in tags:
+            continue
+        window_tags = [tag for tag in tags if tag.startswith("exclude-window:")]
+        if not window_tags:
+            raise ValidationError(
+                f"Methodology note {note.get('session_id')} is tagged {EXPORT_EXCLUDE_TAG} "
+                "but has no exclude-window:YYYY-MM-DD..YYYY-MM-DD tag."
+            )
+        for tag in window_tags:
+            match = EXCLUDE_WINDOW_RE.fullmatch(tag)
+            try:
+                if not match or date.fromisoformat(match[1]) > date.fromisoformat(match[2]):
+                    raise ValueError
+            except ValueError:
+                raise ValidationError(
+                    f"Methodology note {note.get('session_id')} has an unreadable tag {tag!r}; "
+                    "expected exclude-window:YYYY-MM-DD..YYYY-MM-DD with the earlier date first."
+                ) from None
+            windows.append((match[1], match[2]))
+    return windows
+
+
+def split_export_excluded(entries: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Split resolved entries into (kept entries, sessions excluded from exports and reports).
+
+    Retrospections of an excluded session are left out of both lists: exported alone, they
+    would publish a score for a session the export leaves out.
+    """
+    windows = _export_exclusion_windows(entries)
+    kept: list[dict] = []
+    excluded: list[dict] = []
+    for item in entries:
+        day = item.get("date") or str(item.get("ts", ""))[:10]
+        in_window = (
+            item.get("type") in ("speed", "unlock")
+            and item.get("source") == EXPORT_EXCLUDE_SOURCE
+            and any(start <= day <= end for start, end in windows)
+        )
+        (excluded if in_window else kept).append(item)
+
+    excluded_ids = {item.get("session_id") for item in excluded}
+    kept = [
+        item for item in kept
+        if item.get("type") != "retrospection" or item.get("session_id") not in excluded_ids
+    ]
+    return kept, excluded
 
 
 def load_config(config_path=None, persist: bool = False) -> dict:

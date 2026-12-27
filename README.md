@@ -206,6 +206,8 @@ Fields included per entry: `participant_id`, `date`, `type`, `entry_class`, `sub
 
 Fields excluded: descriptions, notes, `fwr_note`, project names, all tag values, `seat`, timestamps, `session_id`, and any local extension keys. Every tag value, including `condition:example`, is stripped from emitted export JSON.
 
+Sessions left out: pilot rows inside a window that a methodology note tags `exclude-export` appear in neither the export nor the figures above. See [Export Exclusion Windows](SPEC.md#export-exclusion-windows).
+
 Apache-2.0, same as the rest of the repository.
 
 ## Sharing and Privacy
