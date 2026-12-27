@@ -101,7 +101,7 @@ These anchors are examples for within-user calibration. Early `ANON-001` data sh
 
 ### Public Contract vs Local Extensions
 
-- **`schema/session.schema.json`** (`additionalProperties: false`) is the strict v1.0 contract for entries written by the public tools in this repository (`scripts/ghost_hours_writer.py`, `scripts/log-ghost-hours.sh`, `collection/closing-time/scripts/cli-close.py`).
+- **`schema/session.schema.json`** (`additionalProperties: false`) is the strict v1.0 contract for entries written by the public tools in this repository (`scripts/ghost_hours_writer.py`, `scripts/log-ghost-hours.sh`).
 - Local installations may maintain private extension fields or sidecar record types in a private log outside this schema; `scripts/ghost-hours-share.sh` reads through an explicit allow-list (`KEEP_FIELDS` / `RETRO_KEEP`) and drops all unknown keys and unknown row types so emitted exports always conform to `schema/export.schema.json`.
 - **Log location priority:** `GHOST_HOURS_LOG` environment variable > `log_path` in `~/.ghost-hours/config.json` > `~/.ghost-hours/log.jsonl`.
 

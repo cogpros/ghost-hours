@@ -52,6 +52,7 @@ FWR_SOURCES = ("field-report", "manual", "migrated")
 # score. The date keeps earlier delegated rows readable, exportable and correctable.
 AGENT_FWC_SOURCES = ("agent-blind", "eom-blind")
 OPERATOR_SCORES_ONLY_FROM = "2026-12-26"
+ISO_DAY_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 MAX_DESC_LENGTH = 280
 MAX_NOTE_LENGTH = 1000
@@ -254,11 +255,12 @@ def validate_session_entry(entry: dict) -> None:
 
 
 def refuse_agent_score(row: dict) -> None:
-    """Refuse a session row dated from OPERATOR_SCORES_ONLY_FROM whose FW-C an agent supplied."""
-    if (
-        row.get("fwc_source") in AGENT_FWC_SOURCES
-        and str(row.get("date")) >= OPERATOR_SCORES_ONLY_FROM
-    ):
+    """Refuse an agent-supplied FW-C unless the row's day is before OPERATOR_SCORES_ONLY_FROM."""
+    if row.get("fwc_source") not in AGENT_FWC_SOURCES:
+        return
+    day = str(row.get("date") or str(row.get("ts", ""))[:10])
+    # Text order ranks "" and "12/27/2026" before any ISO day, so only an ISO day can be earlier.
+    if not (ISO_DAY_RE.fullmatch(day) and day < OPERATOR_SCORES_ONLY_FROM):
         raise ValidationError(
             f"Nothing logged: from {OPERATOR_SCORES_ONLY_FROM} Ghost Hours takes only the "
             "operator's own scores, and an agent supplied this FW-C. Ask the operator, "

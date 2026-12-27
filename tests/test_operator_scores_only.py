@@ -79,6 +79,15 @@ class OperatorScoresOnlyTests(unittest.TestCase):
             writer.log_entry(row("2026-12-26", "agent-blind"), self.log_path)
         self.assertEqual(self.log_path.read_bytes(), before)
 
+    def test_an_unreadable_date_cannot_pass_as_an_earlier_day(self) -> None:
+        """Source: a review found that text order let an empty or non-ISO date through the gate."""
+        for day in ("", "12/27/2026", " 2026-12-27"):
+            with self.subTest(date=day), self.assertRaises(writer.ValidationError):
+                writer.log_entry({**row("2026-12-27", "agent-blind"), "date": day}, self.log_path)
+        self.assertFalse(self.log_path.exists())
+        writer.log_entry({**row("2026-12-25", "agent-blind"), "date": ""}, self.log_path)
+        self.assertTrue(self.log_path.exists())
+
     def test_amendment_cannot_turn_a_new_row_into_an_agent_score(self) -> None:
         new, old = "44444444-4444-4444-8444-444444444444", "55555555-5555-4555-8555-555555555555"
         self.log_path.write_text(
