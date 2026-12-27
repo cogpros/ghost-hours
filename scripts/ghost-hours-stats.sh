@@ -57,15 +57,6 @@ except w.ValidationError as exc:
 sessions = [e for e in entries if e.get("type") in ("speed", "unlock")]
 
 
-def entry_day(entry: dict):
-    # `date` is the canonical local calendar day; fall back to `ts[:10]` only if absent.
-    raw = entry.get("date") or str(entry.get("ts", ""))[:10]
-    try:
-        return date.fromisoformat(raw)
-    except ValueError:
-        return None
-
-
 today = datetime.now().date()
 cutoff = None
 if filter_mode == "week":
@@ -85,8 +76,8 @@ else:
     label = "All Time"
 
 if cutoff is not None:
-    sessions = [e for e in sessions if (d := entry_day(e)) is not None and d >= cutoff]
-    excluded = [e for e in excluded if (d := entry_day(e)) is not None and d >= cutoff]
+    sessions = [e for e in sessions if (d := w.entry_day(e)) is not None and d >= cutoff]
+    excluded = [e for e in excluded if (d := w.entry_day(e)) is not None and d >= cutoff]
 left_out = f"{len(excluded)} Infinitary session(s) inside an exclude-export window"
 
 if not sessions:

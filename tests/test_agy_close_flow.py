@@ -256,7 +256,6 @@ class ClosingTimePublicSkillContractTests(unittest.TestCase):
         seal_pos = text.index("## Phase 5: Seal")
         self.assertTrue(phase0_pos < phase1_pos < log_pos < hook_pos < seal_pos)
         self.assertIn("--blind-score-file", text)
-        self.assertIn("--blind-score-stdin", text)
         self.assertNotIn("--blind-score ", text)
         self.assertNotIn("--blind-score`", text)
 

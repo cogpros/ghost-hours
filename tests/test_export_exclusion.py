@@ -183,6 +183,17 @@ class ExportExclusionTests(unittest.TestCase):
         )
         self.assertEqual([r["session_id"] for r in kept], ["unpadded-before", "pilot-note"])
 
+        self.write_log(rows)
+        since_mid = self.run_script("bash", str(SCRIPTS / "ghost-hours-stats.sh"), "--since", "2026-12-15")
+        self.assertEqual(since_mid.returncode, 0, since_mid.stderr)
+        self.assertIn("No sessions found for: Since 2026-12-15", since_mid.stdout)
+        self.assertIn("Left out: 3 Infinitary session(s)", since_mid.stdout)
+
+        since_start = self.run_script("bash", str(SCRIPTS / "ghost-hours-stats.sh"), "--since", "2026-12-01")
+        self.assertEqual(since_start.returncode, 0, since_start.stderr)
+        self.assertIn("Sessions:   1\n", since_start.stdout)
+        self.assertIn("Left out:   4 Infinitary session(s)", since_start.stdout)
+
     def test_unreadable_infinitary_date_stops_export_and_stats_when_window_is_active(self) -> None:
         """Source: export-exclusion rule; an unreadable date must fail closed instead of leaking past an exclusion window."""
         for case, bad_row in enumerate((

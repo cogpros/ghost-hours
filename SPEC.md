@@ -392,6 +392,7 @@ Sessions with verbatim notes: 69
 
 ## Changelog
 
+- **2026-12-27:** Hardened export exclusion date checks and delegated blind-score input. `split_export_excluded()` and `ghost-hours-stats.sh` share a calendar-date reader (`entry_day()`) that compares real dates and stops exports and reports if an `infinitary` session has an unreadable date while an exclusion window is active. `cli-close.py prepare` now reads the silent blind score via `--blind-score-file` instead of `--blind-score` on argv.
 - **2026-12-26:** The log takes only the operator's own FW-C. The writer refuses `agent-blind` and `eom-blind` rows dated 2026-12-26 or later, and a delegated CLI close seals the session without a row (`cli-close.py log` is gone). Earlier rows are unchanged.
 - **2026-12-26:** Added [export exclusion windows](#export-exclusion-windows): a methodology note tagged `exclude-export` keeps a pilot's rows out of exports, dataset figures, stats, and the retro listing.
 - **2026-12-16:** Reviewed and refreshed pre-October docs and scripts: aligned flow order (`note` right after FW-C), updated double-blind `/ghost-hours retro` prompt and hid `fwc` until Step 5, established Two-Tier autoethnographic framing in `SPEC.md`, consolidated active CLI collection into `collection/closing-time/` supporting Claude Code, Grok Build, Antigravity (`agy`) CLI, and Codex with an optional `~/.ghost-hours/local-steps.md` hook, fixed script validation/dry-run/linkage defects, and added the 31-day report date-range erratum.

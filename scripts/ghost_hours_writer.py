@@ -566,6 +566,19 @@ def _parse_iso_day(value) -> date | None:
         return None
 
 
+def _raw_entry_day(entry: dict):
+    raw_date = entry.get("date")
+    # Fall back to ts only when date is missing or blank, never to mask a corrupt date.
+    if raw_date is None or (isinstance(raw_date, str) and not raw_date.strip()):
+        return entry.get("ts")
+    return raw_date
+
+
+def entry_day(entry: dict) -> date | None:
+    """Return an entry's calendar day from date, falling back to ts only when date is blank."""
+    return _parse_iso_day(_raw_entry_day(entry))
+
+
 def _export_exclusion_windows(entries: list[dict]) -> list[tuple[date, date]]:
     """Return inclusive (start, end) date windows from methodology notes tagged exclude-export.
 
@@ -619,17 +632,10 @@ def split_export_excluded(entries: list[dict]) -> tuple[list[dict], list[dict]]:
             item.get("type") in ("speed", "unlock")
             and item.get("source") == EXPORT_EXCLUDE_SOURCE
         ):
-            raw_date = item.get("date")
-            # Fall back to ts only when date is missing or blank, never to mask a corrupt date.
-            raw = (
-                item.get("ts")
-                if raw_date is None or (isinstance(raw_date, str) and not raw_date.strip())
-                else raw_date
-            )
-            day = _parse_iso_day(raw)
+            day = entry_day(item)
             if day is None:
                 raise ValidationError(
-                    f"Session {item.get('session_id')} has an unreadable date {raw!r}; "
+                    f"Session {item.get('session_id')} has an unreadable date {_raw_entry_day(item)!r}; "
                     "cannot evaluate exclude-export window."
                 )
             in_window = any(start <= day <= end for start, end in windows)

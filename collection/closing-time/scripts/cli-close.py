@@ -2,9 +2,9 @@
 """Bound-session receipts for CLI closing across Claude Code, Grok Build, agy CLI, and Codex.
 
 Supports prepare and seal steps with strict session binding, exclusive file locks,
-blind-score input off the command line (private file or stdin), blind-score retention on
-retries, and zero blind-score stdout exposure. A delegated close has no operator scores,
-so it writes no Ghost Hours row and its event says so.
+blind-score input from a private file instead of argv, blind-score retention on retries,
+and zero blind-score stdout exposure. A delegated close has no operator scores, so it
+writes no Ghost Hours row and its event says so.
 
 Dependencies: Python 3.10+ (standard library only).
 Copyright 2026 Dustin Pollock. Licensed under Apache 2.0.
@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import fcntl
-import getpass
 import json
 import os
 from pathlib import Path
@@ -27,7 +26,6 @@ HERE = Path(__file__).resolve().parent
 RUNTIMES = ("agy", "claude", "codex", "grok")
 SAFE_SESSION_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,159}")
 BLIND_SCORE_RE = re.compile(r"(?:[1-9]|10)")
-MAX_SCORE_READ_BYTES = 64
 
 
 def read_json(path: Path) -> dict:
@@ -77,22 +75,13 @@ def validate_fact_sheet(path: Path, binding: dict) -> None:
         raise ValueError("Fact sheet must identify this session")
 
 
-def read_blind_score(args: argparse.Namespace) -> int:
-    """Read the silent blind FW-C (1-10) off argv without echoing the raw value on error."""
+def read_blind_score(score_file: str) -> int:
+    """Read the silent blind FW-C (1-10) from a private file without echoing raw input on error."""
     try:
-        if args.blind_score_file is not None:
-            score_path = Path(args.blind_score_file).expanduser()
-            with score_path.open("r", encoding="utf-8") as handle:
-                raw = handle.read(MAX_SCORE_READ_BYTES + 1)
-        elif sys.stdin.isatty():
-            raw = getpass.getpass("Blind FW-C (1-10): ")
-        else:
-            raw = sys.stdin.read(MAX_SCORE_READ_BYTES + 1)
-    except (EOFError, UnicodeDecodeError):
+        raw = Path(score_file).expanduser().read_text(encoding="utf-8")
+    except UnicodeDecodeError:
         raise ValueError("Blind score must be an integer from 1 to 10") from None
 
-    if len(raw) > MAX_SCORE_READ_BYTES:
-        raise ValueError("Blind score must be an integer from 1 to 10")
     text = raw.strip()
     if not BLIND_SCORE_RE.fullmatch(text):
         raise ValueError("Blind score must be an integer from 1 to 10")
@@ -198,27 +187,22 @@ def cmd_seal(args: argparse.Namespace, binding: dict) -> None:
 
 def main() -> None:
     os.umask(0o077)
-    # Disable option abbreviation so removed --blind-score cannot match --blind-score-file.
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
+    # Disable option abbreviation so --blind-score cannot match --blind-score-file.
     prep = sub.add_parser("prepare", allow_abbrev=False)
     prep.add_argument("--runtime", choices=RUNTIMES, required=True)
     prep.add_argument("--seat", required=True, help="Caller agent seat label")
     prep.add_argument("--session-id", required=True)
     prep.add_argument("--transcript", required=True)
-    score_source = prep.add_mutually_exclusive_group(required=True)
-    score_source.add_argument(
+    prep.add_argument(
         "--blind-score-file",
+        required=True,
         help="Path to a private file holding the silent blind FW-C (1-10)",
     )
-    score_source.add_argument(
-        "--blind-score-stdin",
-        action="store_true",
-        help="Read the silent blind FW-C (1-10) from stdin (hidden prompt on a TTY)",
-    )
 
-    seal_cmd = sub.add_parser("seal", allow_abbrev=False)
+    seal_cmd = sub.add_parser("seal")
     seal_cmd.add_argument("--binding", required=True)
     seal_cmd.add_argument("--fact-sheet", required=True)
 
@@ -227,8 +211,8 @@ def main() -> None:
     if not SAFE_SESSION_ID_RE.fullmatch(sid):
         raise ValueError("Unsafe session ID")
 
-    # Read and validate the blind score before acquiring the lock so bad input or a TTY prompt never holds it.
-    blind_score = read_blind_score(args) if args.command == "prepare" else None
+    # Read and validate the blind score before acquiring the lock so bad input never holds it.
+    blind_score = read_blind_score(args.blind_score_file) if args.command == "prepare" else None
 
     lock_path = state_root() / "closing-time-cli" / f"{sid}.lock"
     lock_path.parent.mkdir(parents=True, exist_ok=True)

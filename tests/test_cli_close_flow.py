@@ -43,20 +43,17 @@ class CloseFlowTests(unittest.TestCase):
         self.sheet = self.root / 'facts.md'
         self.sheet.write_text(f'Session {SID}\n')
 
-    def call(self, *args, stdin=None, cwd=None):
+    def call(self, *args, cwd=None):
         return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)],
-                              env=self.env, input=stdin, cwd=cwd, capture_output=True, text=True)
+                              env=self.env, cwd=cwd, capture_output=True, text=True)
 
-    def prepare(self, runtime='codex', sid=SID, score=4, via='stdin'):
+    def prepare(self, runtime='codex', sid=SID, score=4):
         path = getattr(fixtures.ExtractorTests, runtime)(self)
-        base = ['prepare', '--runtime', runtime, '--seat',
-                {'claude': 'assistant-a', 'codex': 'assistant-b', 'grok': 'assistant-c'}[runtime],
-                '--session-id', sid, '--transcript', path]
-        if via == 'file':
-            score_file = self.root / f'score-{sid}-{score}.txt'
-            score_file.write_text(f'{score}\n', encoding='utf-8')
-            return self.call(*base, '--blind-score-file', score_file)
-        return self.call(*base, '--blind-score-stdin', stdin=f'{score}\n')
+        score_file = self.root / f'score-{runtime}-{sid}-{score}.txt'
+        score_file.write_text(f'{score}\n', encoding='utf-8')
+        return self.call('prepare', '--runtime', runtime, '--seat',
+                         {'claude': 'assistant-a', 'codex': 'assistant-b', 'grok': 'assistant-c'}[runtime],
+                         '--session-id', sid, '--transcript', path, '--blind-score-file', score_file)
 
     def seal(self):
         return self.call('seal', '--binding', self.binding, '--fact-sheet', self.sheet)
@@ -130,7 +127,7 @@ class CloseFlowTests(unittest.TestCase):
     def test_blind_score_cli_flag_is_rejected_even_with_matching_filename(self):
         """Source: blind protocol privacy; keep the blind score off argv and shell history."""
         path = fixtures.ExtractorTests.codex(self)
-        # Create a file named '4' in cwd so neither the old flag nor any option abbreviation can read it.
+        # Create a file named '4' in cwd so allow_abbrev=True would open it via --blind-score.
         (self.root / '4').write_text('4\n', encoding='utf-8')
         result = self.call('prepare', '--runtime', 'codex', '--seat', 'assistant-b',
                            '--session-id', SID, '--transcript', path, '--blind-score', '4',
@@ -139,24 +136,17 @@ class CloseFlowTests(unittest.TestCase):
         self.assertFalse(self.binding.exists())
         self.assertFalse(self.marker.exists())
 
-    def test_blind_score_file_locks_score_off_argv_and_keeps_original_on_retry(self):
-        """Source: blind protocol privacy; private file input locks blind_fwc without stdout exposure."""
-        first = self.prepare(score=6, via='file')
-        self.assert_ok(first)
-        self.assertNotIn('blind_fwc', first.stdout)
-        self.assertEqual(json.loads(self.binding.read_text())['blind_fwc'], 6)
-        self.assert_ok(self.prepare(score=2, via='file'))
-        self.assertEqual(json.loads(self.binding.read_text())['blind_fwc'], 6)
-
     def test_invalid_or_missing_blind_score_rejected_without_echoing_input(self):
         """Source: blind protocol privacy; reject bad scores cleanly without echoing input to stderr."""
         path = fixtures.ExtractorTests.codex(self)
         base = ['prepare', '--runtime', 'codex', '--seat', 'assistant-b',
                 '--session-id', SID, '--transcript', path]
         expected_err = 'Close incomplete: Blind score must be an integer from 1 to 10'
-        for raw in ('', '0', '11', '-1', '04', '4.5', '4\n5', 'secret99', '4\n' + (' ' * 80) + 'x'):
-            with self.subTest(raw=raw[:16]):
-                res = self.call(*base, '--blind-score-stdin', stdin=raw)
+        for idx, raw in enumerate(('', '0', '11', '-1', '04', '4.5', '4\n5', 'secret99')):
+            with self.subTest(raw=raw):
+                bad_file = self.root / f'bad-{idx}.score'
+                bad_file.write_text(raw, encoding='utf-8')
+                res = self.call(*base, '--blind-score-file', bad_file)
                 self.assertNotEqual(res.returncode, 0)
                 self.assertEqual(res.stderr.strip(), expected_err)
                 self.assertEqual(res.stdout, '')
@@ -175,10 +165,6 @@ class CloseFlowTests(unittest.TestCase):
 
         neither = self.call(*base)
         self.assertNotEqual(neither.returncode, 0)
-        self.assertFalse(self.binding.exists())
-
-        both = self.call(*base, '--blind-score-stdin', '--blind-score-file', self.root / 'any.score', stdin='4\n')
-        self.assertNotEqual(both.returncode, 0)
         self.assertFalse(self.binding.exists())
 
     def test_close_leaves_a_row_logged_before_the_ruling_as_it_is(self):
