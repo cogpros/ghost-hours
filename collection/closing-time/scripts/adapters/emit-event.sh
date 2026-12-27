@@ -1,22 +1,36 @@
 #!/usr/bin/env bash
-# Adapter: event-bus emit. Uses an upstream bus writer when one exists; otherwise
-# appends to a local JSONL so the protocol runs identically on machines without
-# a wider stack.
+# Adapter: emit a closing-time completion event to an upstream bus or local JSONL fallback.
+# Set CLOSING_TIME_UPSTREAM_DIR to delegate to an executable emit-event.sh; otherwise
+# appends to $HOME/.closing-time/events.jsonl.
 #
-# Wire to your stack by setting CLOSING_TIME_UPSTREAM_DIR (a directory holding an
-# emit-event.sh). If it is unset, or nothing
-# executable is found there, the local fallback under ~/.closing-time/ is used.
+# Copyright 2026 Dustin Pollock. Licensed under Apache 2.0.
 set -euo pipefail
+
 UPSTREAM_DIR="${CLOSING_TIME_UPSTREAM_DIR:-}"
 UPSTREAM="$UPSTREAM_DIR/emit-event.sh"
-if [[ -x "$UPSTREAM" ]]; then exec "$UPSTREAM" "$@"; fi
+if [[ -n "$UPSTREAM_DIR" && -x "$UPSTREAM" ]]; then
+  exec "$UPSTREAM" "$@"
+fi
+
 mkdir -p "$HOME/.closing-time"
-printf '%s\n' "$(python3 - "$@" <<'PY'
-import json, sys, datetime
-a = sys.argv[1:]
-print(json.dumps({"ts": datetime.datetime.now().astimezone().isoformat(),
-                  "source": a[0] if a else "", "type": a[1] if len(a)>1 else "",
-                  "subject": a[2] if len(a)>2 else "", "body": a[3] if len(a)>3 else "",
-                  "topic": a[4] if len(a)>4 else ""}))
-PY
-)" >> "$HOME/.closing-time/events.jsonl"
+python3 - "$HOME/.closing-time/events.jsonl" "$@" <<'PYEOF'
+import datetime
+import json
+import os
+import sys
+
+out_path = sys.argv[1]
+args = sys.argv[2:]
+record = {
+    "ts": datetime.datetime.now().astimezone().isoformat(),
+    "source": args[0] if len(args) > 0 else "",
+    "type": args[1] if len(args) > 1 else "",
+    "subject": args[2] if len(args) > 2 else "",
+    "body": args[3] if len(args) > 3 else "",
+    "topic": args[4] if len(args) > 4 else "",
+}
+with open(out_path, "a", encoding="utf-8") as handle:
+    handle.write(json.dumps(record) + "\n")
+if sys.platform != "win32":
+    os.chmod(out_path, 0o600)
+PYEOF

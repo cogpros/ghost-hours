@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# [HISTORICAL / OPTIONAL LEGACY HELPER] Companion to archived sweep.sh.
 # secret-scan.sh — grep-based sensitivity scanner for the closing-time sweep.
 # Reads a list of file paths on stdin (one per line), scans each for
 # patterns in the patterns file, exits 0 if clean, 1 if any match found.

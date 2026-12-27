@@ -6,7 +6,7 @@ metadata:
   version: "3.0.0"
 ---
 
-Nested copy, not a live skill; duplicates the live `closing-time-cli-facts` skill.
+Nested copy, not a live skill; **HISTORICAL / ARCHIVED**: retired compatibility alias superseded by `../closing-time/SKILL.md`.
 
 # Closing Time Autofill
 

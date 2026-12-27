@@ -1,39 +1,36 @@
 #!/usr/bin/env python3
-"""
-ghost_hours_writer.py -- Core write engine for Ghost Hours.
+"""Core JSONL write engine, schema validation, config storage, and amendment resolver.
 
-Handles JSON construction, file locking, UUID generation, validation,
-and atomic append. All write operations go through this module.
+Handles structured entry creation, validation against the Ghost Hours v1.0 public
+contract, file locking (fcntl on POSIX, msvcrt on Windows), locked append, and
+append-only amendment resolution.
 
-Platform support: macOS, Linux, Windows.
-Dependencies: Python 3.6+ (stdlib only).
-
+Dependencies: Python 3.9+ (standard library only).
 Copyright 2026 Dustin Pollock. Licensed under Apache 2.0.
 """
 
+from __future__ import annotations
+
+from datetime import datetime, timezone
 import json
+import math
 import os
+from pathlib import Path
 import sys
 import uuid
-import math
-import stat
-from datetime import datetime, timezone
-from pathlib import Path
 
-# Platform-specific imports for file locking
 if sys.platform == "win32":
     import msvcrt
 else:
     import fcntl
 
 SCHEMA_VERSION = "1.0"
-# entry_class maps a `source` string to who/what produced the entry:
-#   human     -- a live human+agent working session
-#   scheduler -- an automated/cron agent logging on a schedule
-#   artifact  -- a machine-generated record derived from other work
-# Installs running their own agent fleet can EXTEND this map with their
-# agents' source names. Unknown sources default to "artifact".
+# Maps writer `source` strings to entry_class:
+#   human     -- interactive human+agent working session
+#   scheduler -- automated scheduled task or cron run
+#   artifact  -- machine-derived record (default for unknown sources)
 ENTRY_CLASS_MAP = {
+    "agy-cli": "human",
     "claude-cli": "human",
     "codex-cli": "human",
     "grok-cli": "human",
@@ -44,196 +41,286 @@ ENTRY_CLASS_MAP = {
     "scheduler": "scheduler",
 }
 SESSION_TYPES = ("speed", "unlock", "methodology-note")
+SUBTYPES = ("restoration", "bypass", "augmentation")
+ENTRY_CLASSES = ("human", "scheduler", "artifact")
+CONFIDENCE_LEVELS = ("low", "medium", "high", "review")
+FWC_SOURCES = ("operator", "agent-blind", "eom-blind")
+FWR_SOURCES = ("field-report", "manual", "migrated")
+
 MAX_DESC_LENGTH = 280
 MAX_NOTE_LENGTH = 1000
 MAX_ENTRY_BYTES = 3500
 GH_REVIEW_THRESHOLD = 25
+
 DEFAULT_LOG_DIR = Path.home() / ".ghost-hours"
 DEFAULT_LOG_PATH = DEFAULT_LOG_DIR / "log.jsonl"
 DEFAULT_CONFIG_PATH = DEFAULT_LOG_DIR / "config.json"
 
 
-def resolve_log_path():
-    """
-    Resolve the active log path, in priority order:
-      1. GHOST_HOURS_LOG environment variable
-      2. `log_path` in ~/.ghost-hours/config.json
-      3. ~/.ghost-hours/log.jsonl (default)
-    """
-    env_path = os.environ.get("GHOST_HOURS_LOG")
-    if env_path:
-        return Path(env_path).expanduser()
-    config_path = DEFAULT_CONFIG_PATH
-    if config_path.exists():
-        try:
-            with open(config_path, "r") as f:
-                cfg = json.load(f)
-            if cfg.get("log_path"):
-                return Path(cfg["log_path"]).expanduser()
-        except (json.JSONDecodeError, OSError):
-            pass
-    return DEFAULT_LOG_PATH
-
-
 class GhostHoursError(Exception):
-    pass
+    """Base error for Ghost Hours write and validation operations."""
 
 
 class ValidationError(GhostHoursError):
-    pass
+    """Raised when an entry violates the Ghost Hours v1.0 public contract."""
 
 
 class WriteError(GhostHoursError):
-    pass
+    """Raised when appending an entry to disk fails."""
 
 
-def ensure_directory(path=None):
-    """Create the ghost-hours directory with correct permissions (700)."""
-    d = path or DEFAULT_LOG_DIR
-    d = Path(d)
-    if not d.exists():
-        d.mkdir(parents=True, mode=0o700)
-    else:
-        current = d.stat().st_mode & 0o777
-        if current != 0o700:
-            print(f"WARNING: {d} has permissions {oct(current)}, expected 0o700. Fixing.",
-                  file=sys.stderr)
-            d.chmod(0o700)
+def _default_dir() -> Path:
+    return Path.home() / ".ghost-hours"
 
 
-def check_file_permissions(filepath):
-    """Warn if file permissions are not 600."""
-    p = Path(filepath)
-    if p.exists():
-        current = p.stat().st_mode & 0o777
-        if current != 0o600:
-            print(f"WARNING: {p} has permissions {oct(current)}, expected 0o600.",
-                  file=sys.stderr)
+def _default_config_path() -> Path:
+    return _default_dir() / "config.json"
 
 
-def generate_session_id():
-    """Generate a UUID v4 session ID."""
+def _default_log_path() -> Path:
+    return _default_dir() / "log.jsonl"
+
+
+def resolve_log_path() -> Path:
+    """Resolve active log path: GHOST_HOURS_LOG env > config log_path > ~/.ghost-hours/log.jsonl."""
+    env_path = os.environ.get("GHOST_HOURS_LOG")
+    if env_path:
+        return Path(env_path).expanduser()
+
+    cfg_path = _default_config_path()
+    if cfg_path.exists():
+        try:
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+            if isinstance(cfg, dict) and cfg.get("log_path"):
+                return Path(cfg["log_path"]).expanduser()
+        except (OSError, json.JSONDecodeError):
+            pass
+    return _default_log_path()
+
+
+def ensure_directory(path=None) -> None:
+    """Create the target directory with 0o700 permissions and enforce 0o700 if drifted."""
+    target = Path(path) if path is not None else _default_dir()
+    if not target.exists():
+        target.mkdir(parents=True, mode=0o700)
+        return
+    if sys.platform != "win32":
+        mode = target.stat().st_mode & 0o777
+        if mode != 0o700:
+            print(
+                f"WARNING: {target} has permissions {oct(mode)}, expected 0o700. Fixing.",
+                file=sys.stderr,
+            )
+            target.chmod(0o700)
+
+
+def check_file_permissions(filepath) -> None:
+    """Warn on stderr if an existing log file does not have 0o600 permissions."""
+    if sys.platform == "win32":
+        return
+    target = Path(filepath)
+    if target.exists():
+        mode = target.stat().st_mode & 0o777
+        if mode != 0o600:
+            print(
+                f"WARNING: {target} has permissions {oct(mode)}, expected 0o600.",
+                file=sys.stderr,
+            )
+
+
+def generate_session_id() -> str:
     return str(uuid.uuid4())
 
 
-def generate_participant_id():
-    """Generate a UUID v4 participant ID."""
+def generate_participant_id() -> str:
     return str(uuid.uuid4())
 
 
 def sanitize_recovery_tag(event_label):
-    """
-    Generate a recovery tag from event_label.
-    Lowercase, spaces to hyphens, strip non-alphanumeric except hyphens,
-    append -recovery, max 50 chars.
-    """
+    """Turn an event label into a safe lowercase `<slug>-recovery` tag (<= 50 chars)."""
     if not event_label:
         return None
-    tag = event_label.lower().strip()
-    tag = tag.replace(" ", "-")
-    tag = "".join(c for c in tag if c.isalnum() or c == "-")
-    tag = tag.strip("-")
-    tag = f"{tag}-recovery"
-    if len(tag) > 50:
-        tag = tag[:50]
-    return tag
+    cleaned = "".join(
+        ch for ch in event_label.lower().strip().replace(" ", "-")
+        if ch.isalnum() or ch == "-"
+    ).strip("-")
+    if not cleaned:
+        return None
+    return f"{cleaned}-recovery"[:50]
 
 
 def calculate_backlog_weight(backlog_months):
-    """BW = sqrt(BM / 12)"""
+    """Compute sub-linear backlog weight BW = sqrt(BM / 12), rounded to 4 decimals."""
     if not backlog_months or backlog_months <= 0:
         return 0
-    years = backlog_months / 12
-    return round(math.sqrt(years), 4)
+    return round(math.sqrt(float(backlog_months) / 12.0), 4)
 
 
-def validate_session_entry(entry):
-    """Validate a session entry against schema rules."""
-    required = ["session_id", "ts", "date", "type", "entry_class", "human_mins", "gh_mins",
-                "desc", "source", "schema_version"]
+def _validate_score(value, label: str) -> None:
+    if isinstance(value, bool) or not isinstance(value, int) or not (1 <= value <= 10):
+        raise ValidationError(f"{label} must be an integer 1-10, got {value!r}")
+
+
+def validate_session_entry(entry: dict) -> None:
+    """Validate a session entry dict against the public Ghost Hours v1.0 contract."""
+    required = (
+        "session_id",
+        "ts",
+        "date",
+        "type",
+        "entry_class",
+        "human_mins",
+        "gh_mins",
+        "desc",
+        "source",
+        "schema_version",
+    )
     for field in required:
         if field not in entry:
             raise ValidationError(f"Missing required field: {field}")
 
-    if entry["type"] not in SESSION_TYPES:
-        raise ValidationError(f"Invalid type: {entry['type']}. Must be one of {SESSION_TYPES}.")
+    entry_type = entry["type"]
+    if entry_type not in SESSION_TYPES:
+        raise ValidationError(f"Invalid type: {entry_type}. Must be one of {SESSION_TYPES}.")
 
-    if entry.get("entry_class") not in ("human", "scheduler", "artifact"):
+    if entry.get("entry_class") not in ENTRY_CLASSES:
         raise ValidationError(f"Invalid entry_class: {entry.get('entry_class')}")
 
-    if entry.get("subtype") and entry["type"] != "unlock":
-        raise ValidationError("subtype only valid when type is 'unlock'.")
+    for minutes_field in ("human_mins", "gh_mins"):
+        val = entry.get(minutes_field)
+        if isinstance(val, bool) or not isinstance(val, int) or val < 0:
+            raise ValidationError(f"{minutes_field} must be a non-negative integer, got {val!r}")
 
-    # v1.0 gate: a new (gate-enforced) unlock must carry a subtype.
-    if entry["type"] == "unlock" and not entry.get("subtype"):
+    subtype = entry.get("subtype")
+    if subtype and entry_type != "unlock":
+        raise ValidationError("subtype is only valid when type is 'unlock'.")
+    if entry_type == "unlock" and not subtype:
         raise ValidationError("unlock entries require a subtype (restoration|bypass|augmentation).")
+    if subtype and subtype not in SUBTYPES:
+        raise ValidationError(f"Invalid subtype: {subtype}")
 
-    if entry.get("subtype") and entry["subtype"] not in ("restoration", "bypass", "augmentation"):
-        raise ValidationError(f"Invalid subtype: {entry['subtype']}")
-
-    if entry.get("fwc_source") and entry["fwc_source"] not in ("operator", "agent-blind", "eom-blind"):
-        raise ValidationError(f"Invalid fwc_source: {entry['fwc_source']}")
+    fwc_source = entry.get("fwc_source")
+    if fwc_source is not None and fwc_source not in FWC_SOURCES:
+        raise ValidationError(f"Invalid fwc_source: {fwc_source}")
 
     if entry.get("fwc") is not None:
-        if not (1 <= entry["fwc"] <= 10):
-            raise ValidationError(f"FW-C must be 1-10, got {entry['fwc']}")
+        _validate_score(entry["fwc"], "FW-C")
+
+    if entry.get("fwc_eom") is not None:
+        _validate_score(entry["fwc_eom"], "fwc_eom")
 
     desc = entry.get("desc", "")
+    if not isinstance(desc, str):
+        raise ValidationError("desc must be a string.")
     if len(desc) > MAX_DESC_LENGTH:
         raise ValidationError(
-            f"desc exceeds {MAX_DESC_LENGTH} chars ({len(desc)}). Shorten it.")
+            f"desc exceeds {MAX_DESC_LENGTH} chars ({len(desc)}). Shorten it."
+        )
 
-    note = entry.get("note", "")
-    if note and len(note) > MAX_NOTE_LENGTH:
-        raise ValidationError(
-            f"note exceeds {MAX_NOTE_LENGTH} chars ({len(note)}). Shorten it.")
+    note = entry.get("note")
+    if note is not None:
+        if not isinstance(note, str):
+            raise ValidationError("note must be a string.")
+        if len(note) > MAX_NOTE_LENGTH:
+            raise ValidationError(
+                f"note exceeds {MAX_NOTE_LENGTH} chars ({len(note)}). Shorten it."
+            )
 
-    if entry.get("gh_confidence") and entry["gh_confidence"] not in ("low", "medium", "high", "review"):
-        raise ValidationError(f"Invalid gh_confidence: {entry['gh_confidence']}")
+    gh_confidence = entry.get("gh_confidence")
+    if gh_confidence is not None and gh_confidence not in CONFIDENCE_LEVELS:
+        raise ValidationError(f"Invalid gh_confidence: {gh_confidence}")
+
+    if entry.get("backlog_months") is not None:
+        bm = entry["backlog_months"]
+        if isinstance(bm, bool) or not isinstance(bm, (int, float)) or bm < 0:
+            raise ValidationError(f"backlog_months must be >= 0, got {bm!r}")
+
+    if entry.get("tags") is not None:
+        tags = entry["tags"]
+        if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
+            raise ValidationError("tags must be a list of strings.")
 
 
-def validate_retrospection_entry(entry):
-    """Validate a retrospection entry."""
-    required = ["ts", "type", "session_id", "fwr", "fwr_source", "source", "schema_version"]
+def validate_retrospection_entry(entry: dict) -> None:
+    """Validate a retrospection sidecar entry against the v1.0 contract."""
+    required = ("ts", "type", "session_id", "fwr", "fwr_source", "source", "schema_version")
     for field in required:
         if field not in entry:
             raise ValidationError(f"Missing required field: {field}")
     if entry["type"] != "retrospection":
         raise ValidationError("Retrospection entry must have type 'retrospection'.")
-    if entry["fwr_source"] not in ("field-report", "manual", "migrated"):
+    if entry["fwr_source"] not in FWR_SOURCES:
         raise ValidationError(f"Invalid fwr_source: {entry['fwr_source']}")
-    if not (1 <= entry["fwr"] <= 10):
-        raise ValidationError(f"FW-R must be 1-10, got {entry['fwr']}")
+    _validate_score(entry["fwr"], "FW-R")
+    fwr_note = entry.get("fwr_note")
+    if fwr_note is not None:
+        if not isinstance(fwr_note, str):
+            raise ValidationError("fwr_note must be a string.")
+        if len(fwr_note) > MAX_NOTE_LENGTH:
+            raise ValidationError(
+                f"fwr_note exceeds {MAX_NOTE_LENGTH} chars ({len(fwr_note)}). Shorten it."
+            )
 
 
-def validate_amendment_entry(entry):
-    """Validate an amendment entry."""
-    required = ["ts", "type", "session_id", "changes", "source", "schema_version"]
+def validate_amendment_entry(entry: dict) -> None:
+    """Validate an amendment sidecar entry structure."""
+    required = ("ts", "type", "session_id", "changes", "source", "schema_version")
     for field in required:
         if field not in entry:
             raise ValidationError(f"Missing required field: {field}")
     if entry["type"] != "amendment":
         raise ValidationError("Amendment entry must have type 'amendment'.")
     if not isinstance(entry["changes"], dict) or not entry["changes"]:
-        raise ValidationError("Amendment must contain non-empty 'changes' dict.")
+        raise ValidationError("Amendment must contain a non-empty 'changes' dict.")
 
 
-def _lock_and_append(filepath, json_line):
-    """
-    Acquire exclusive lock, append JSON line, release lock.
-    Uses fcntl on Mac/Linux, msvcrt on Windows.
-    """
-    filepath = Path(filepath)
+def validate_amendment_changes(target: dict, changes: dict) -> None:
+    """Validate proposed amendment changes against the resolved target session row."""
+    if not isinstance(changes, dict) or not changes:
+        raise ValidationError("Amendment must contain a non-empty 'changes' dict.")
+    allowed_fields = {
+        "type",
+        "subtype",
+        "human_mins",
+        "gh_mins",
+        "gh_confidence",
+        "desc",
+        "tags",
+        "backlog_months",
+        "backlog_weight",
+        "fwc",
+        "fwc_source",
+        "fwc_eom",
+        "note",
+        "project",
+        "seat",
+    }
+    unknown = sorted(set(changes.keys()) - allowed_fields)
+    if unknown:
+        raise ValidationError(f"Unsupported amendment field(s): {', '.join(unknown)}")
 
+    merged = dict(target)
+    merged.update(changes)
+    # Changing an unlock session to speed/methodology-note clears subtype unless set explicitly.
+    if merged.get("type") != "unlock" and "subtype" not in changes:
+        merged.pop("subtype", None)
+    validate_session_entry(merged)
+
+
+def _lock_and_append(filepath: Path, json_line: str) -> None:
+    """Acquire an exclusive file lock, append one JSONL line, flush, and set 0o600."""
+    target = Path(filepath)
     line_bytes = (json_line + "\n").encode("utf-8")
     if len(line_bytes) > MAX_ENTRY_BYTES:
-        print(f"WARNING: Entry is {len(line_bytes)} bytes (>{MAX_ENTRY_BYTES}). "
-              "PIPE_BUF atomicity not guaranteed, but file lock protects integrity.",
-              file=sys.stderr)
+        print(
+            f"WARNING: Entry is {len(line_bytes)} bytes (>{MAX_ENTRY_BYTES}); "
+            "relying on exclusive file lock for write safety.",
+            file=sys.stderr,
+        )
 
     try:
         if sys.platform == "win32":
-            fd = os.open(str(filepath), os.O_WRONLY | os.O_APPEND | os.O_CREAT)
+            fd = os.open(str(target), os.O_WRONLY | os.O_APPEND | os.O_CREAT)
             try:
                 msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
                 os.write(fd, line_bytes)
@@ -241,24 +328,23 @@ def _lock_and_append(filepath, json_line):
             finally:
                 os.close(fd)
         else:
-            with open(filepath, "a") as f:
-                fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+            with open(target, "a", encoding="utf-8") as handle:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
                 try:
-                    f.write(json_line + "\n")
-                    f.flush()
+                    handle.write(json_line + "\n")
+                    handle.flush()
                 finally:
-                    fcntl.flock(f.fileno(), fcntl.LOCK_UN)
-
-        # Ensure 600 permissions
-        filepath.chmod(0o600)
-
-    except Exception as e:
-        # CRITICAL: Print the entry so the user can recover it
-        print("\n=== WRITE FAILED === Entry preserved below for manual recovery:",
-              file=sys.stderr)
+                    fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+            target.chmod(0o600)
+    except Exception as exc:
+        # Print failed entry to stderr so completed user answers can be recovered manually.
+        print(
+            "\n=== WRITE FAILED === Entry preserved below for manual recovery:",
+            file=sys.stderr,
+        )
         print(json_line, file=sys.stderr)
-        print(f"=== Error: {e} ===\n", file=sys.stderr)
-        raise WriteError(f"Failed to append to {filepath}: {e}")
+        print(f"=== Error: {exc} ===\n", file=sys.stderr)
+        raise WriteError(f"Failed to append to {target}: {exc}") from exc
 
 
 def build_session_entry(
@@ -279,14 +365,13 @@ def build_session_entry(
     session_id=None,
     seat=None,
 ):
-    """Build a validated session entry dict (v1.0)."""
+    """Build and validate a Ghost Hours v1.0 session entry dict."""
+    now_utc = datetime.now(timezone.utc)
+    # `date` records the local calendar day; `ts` records UTC. Do not derive `date` from `ts`.
     entry = {
         "session_id": session_id or generate_session_id(),
         "schema_version": SCHEMA_VERSION,
-        # the day is the `date` field (LOCAL); never derive it from ts[:10] (UTC).
-        # Post-18:00-local entries carry the next UTC day in ts — 42% of the
-        # dataset day-mismatches by design (card t_b1367874).
-        "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "ts": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "date": datetime.now().strftime("%Y-%m-%d"),
         "type": type_,
         "entry_class": ENTRY_CLASS_MAP.get(source, "artifact"),
@@ -303,23 +388,22 @@ def build_session_entry(
     if gh_confidence:
         entry["gh_confidence"] = gh_confidence
     if tags:
-        entry["tags"] = tags
+        entry["tags"] = list(tags)
     if backlog_months:
-        entry["backlog_months"] = float(backlog_months)
-        entry["backlog_weight"] = calculate_backlog_weight(float(backlog_months))
+        bm = float(backlog_months)
+        entry["backlog_months"] = bm
+        entry["backlog_weight"] = calculate_backlog_weight(bm)
     if fwc is not None:
         entry["fwc"] = int(fwc)
         entry["fwc_source"] = fwc_source or "operator"
     if fwc_eom is not None:
-        # The agent's blind FW-C estimate. Field name retained for dataset
-        # compatibility with pre-1.0 logs; read it as "fwc_agent".
-        entry["fwc_eom"] = int(fwc_eom)   # blind by protocol; deltas computed at analysis time
+        # Historical field name kept for dataset compatibility; stores blind agent FW-C.
+        entry["fwc_eom"] = int(fwc_eom)
     if note:
         entry["note"] = note
     if project:
         entry["project"] = project
 
-    # Auto-tag high ratios
     ratio = int(gh_mins) / max(int(human_mins), 1)
     if ratio > GH_REVIEW_THRESHOLD:
         entry["gh_confidence"] = "review"
@@ -328,8 +412,14 @@ def build_session_entry(
     return entry
 
 
-def build_retrospection_entry(session_id, fwr, source="claude-cli", fwr_source="manual", fwr_note=None):
-    """Build a validated retrospection entry dict (v1.0). Keyed by session_id; never on the session row."""
+def build_retrospection_entry(
+    session_id,
+    fwr,
+    source="claude-cli",
+    fwr_source="manual",
+    fwr_note=None,
+):
+    """Build and validate a retrospection entry keyed by session_id."""
     entry = {
         "type": "retrospection",
         "schema_version": SCHEMA_VERSION,
@@ -346,12 +436,12 @@ def build_retrospection_entry(session_id, fwr, source="claude-cli", fwr_source="
 
 
 def build_amendment_entry(session_id, changes, source="claude-cli"):
-    """Build a validated amendment entry dict."""
+    """Build and validate an append-only amendment entry."""
     entry = {
         "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "type": "amendment",
         "session_id": session_id,
-        "changes": changes,
+        "changes": dict(changes),
         "source": source,
         "schema_version": SCHEMA_VERSION,
     }
@@ -359,59 +449,56 @@ def build_amendment_entry(session_id, changes, source="claude-cli"):
     return entry
 
 
-def log_entry(entry, log_path=None):
-    """Validate, serialize, and append an entry to the log file."""
-    log_path = Path(log_path) if log_path else resolve_log_path()
-    ensure_directory(log_path.parent)
-    check_file_permissions(log_path)
-
+def log_entry(entry: dict, log_path=None) -> dict:
+    """Serialize and append one entry under an exclusive lock."""
+    target = Path(log_path) if log_path is not None else resolve_log_path()
+    ensure_directory(target.parent)
+    check_file_permissions(target)
     json_line = json.dumps(entry, ensure_ascii=False)
-    _lock_and_append(log_path, json_line)
+    _lock_and_append(target, json_line)
     return entry
 
 
-def read_log(log_path=None):
-    """Read all valid entries from the log file. Skips malformed lines with warning."""
-    log_path = Path(log_path) if log_path else resolve_log_path()
-    if not log_path.exists():
+def read_log(log_path=None) -> list[dict]:
+    """Read all valid JSONL entries, warning on stderr and skipping malformed lines."""
+    target = Path(log_path) if log_path is not None else resolve_log_path()
+    if not target.exists():
         return []
 
-    entries = []
-    with open(log_path, "r") as f:
-        for i, line in enumerate(f, 1):
-            line = line.strip()
-            if not line:
+    entries: list[dict] = []
+    with open(target, "r", encoding="utf-8") as handle:
+        for line_num, raw_line in enumerate(handle, 1):
+            stripped = raw_line.strip()
+            if not stripped:
                 continue
             try:
-                entries.append(json.loads(line))
+                entries.append(json.loads(stripped))
             except json.JSONDecodeError:
-                print(f"WARNING: Malformed JSON on line {i}, skipping.", file=sys.stderr)
+                print(f"WARNING: Malformed JSON on line {line_num}, skipping.", file=sys.stderr)
     return entries
 
 
-def apply_amendments(entries):
-    """Apply amendment entries to their target sessions. Returns resolved list."""
-    targets_by_sid = {}
-    amendments = []
-    result = []
+def apply_amendments(entries: list[dict]) -> list[dict]:
+    """Apply amendments to unique speed/unlock targets, keeping shared-id rows distinct."""
+    targets_by_sid: dict[str, list[dict]] = {}
+    amendments: list[dict] = []
+    resolved: list[dict] = []
 
-    for e in entries:
-        if e.get("type") == "amendment":
-            amendments.append(e)
-        elif e.get("type") in ("speed", "unlock"):
-            # Only speed/unlock sessions are amendment targets. Retrospections
-            # and methodology-notes can carry the same session_id as a session
-            # (e.g. migration artifacts) and must not clobber or block it.
-            row = dict(e)
+    for item in entries:
+        item_type = item.get("type")
+        if item_type == "amendment":
+            amendments.append(item)
+        elif item_type in ("speed", "unlock"):
+            row = dict(item)
             sid = row.get("session_id")
             if sid:
                 targets_by_sid.setdefault(sid, []).append(row)
-            result.append(row)
+            resolved.append(row)
         else:
-            result.append(e)
+            resolved.append(item)
 
-    for a in amendments:
-        sid = a.get("session_id")
+    for amendment in amendments:
+        sid = amendment.get("session_id")
         targets = targets_by_sid.get(sid)
         if not targets:
             continue
@@ -423,20 +510,27 @@ def apply_amendments(entries):
             )
             continue
         target = targets[0]
-        for field, value in a.get("changes", {}).items():
+        changes = amendment.get("changes", {})
+        for field, value in changes.items():
             target[field] = value
+        if target.get("type") != "unlock" and "subtype" not in changes:
+            target.pop("subtype", None)
 
-    return result
+    return resolved
 
 
-def load_config(config_path=None):
-    """Load config, return defaults if not found."""
-    config_path = Path(config_path or DEFAULT_CONFIG_PATH)
-    if config_path.exists():
-        with open(config_path, "r") as f:
-            return json.load(f)
-    return {
-        "log_path": str(DEFAULT_LOG_PATH),
+def load_config(config_path=None, persist: bool = False) -> dict:
+    """Load config.json, or build defaults (optionally persisting a new participant_id)."""
+    target = Path(config_path) if config_path is not None else _default_config_path()
+    if target.exists():
+        config = json.loads(target.read_text(encoding="utf-8"))
+        if persist and not config.get("participant_id"):
+            config["participant_id"] = generate_participant_id()
+            save_config(config, target)
+        return config
+
+    config = {
+        "log_path": str(_default_log_path()),
         "participant_id": generate_participant_id(),
         "share_reminder": None,
         "sessions_logged": 0,
@@ -446,19 +540,22 @@ def load_config(config_path=None):
         "schema_version": SCHEMA_VERSION,
         "setup_date": datetime.now().strftime("%Y-%m-%d"),
     }
+    if persist:
+        save_config(config, target)
+    return config
 
 
-def save_config(config, config_path=None):
-    """Save config with correct permissions."""
-    config_path = Path(config_path or DEFAULT_CONFIG_PATH)
-    ensure_directory(config_path.parent)
-    with open(config_path, "w") as f:
-        json.dump(config, f, indent=2, ensure_ascii=False)
-    config_path.chmod(0o600)
+def save_config(config: dict, config_path=None) -> None:
+    """Save config.json with 0o700 parent directory and 0o600 file permissions."""
+    target = Path(config_path) if config_path is not None else _default_config_path()
+    ensure_directory(target.parent)
+    target.write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if sys.platform != "win32":
+        target.chmod(0o600)
 
 
-def increment_session_count(config_path=None):
-    """Increment sessions_logged counter. Advisory -- drift in multi-agent is acceptable."""
+def increment_session_count(config_path=None) -> int:
+    """Increment advisory sessions_logged counter in config.json."""
     config = load_config(config_path)
     config["sessions_logged"] = config.get("sessions_logged", 0) + 1
     save_config(config, config_path)

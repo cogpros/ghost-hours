@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# [HISTORICAL / OPTIONAL LEGACY HELPER] Not required by the core CLI closing-time flow.
 # closing-time sweep — background worker
 # Runs during the interactive Q&A phases of closing-time. Pushes already-committed
 # work, auto-commits new files under whitelist paths, and optionally refreshes a

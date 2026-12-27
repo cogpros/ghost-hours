@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# [HISTORICAL / OPTIONAL LEGACY HELPER] Legacy fallback adapter; active CLI closes write
+# directly through ../../scripts/ghost_hours_writer.py or ../../scripts/log-ghost-hours.sh.
 # Adapter: Ghost Hours row write. Routes to an upstream writer when one exists;
 # otherwise records the full argument vector to a local JSONL so no measurement
 # is ever lost on machines without a wider stack.

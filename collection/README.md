@@ -1,75 +1,65 @@
 # Collection Protocols
 
-These are the protocols that generate Ghost Hours data. The root skill
-(`../SKILL.md`) defines the taxonomy and the log format. The skills in this
-directory are how entries actually get produced, day after day: a session-close
-ritual that ends with the Ghost Hours measurement built in.
+These files wrap Ghost Hours measurement (`../SKILL.md`) into an end-of-session CLI
+close workflow.
 
-One term used throughout: **hugr** — the human+agent pair, treated as a single
-working unit. HH (Hugr Hours) is the time that pair spent; GH (Ghost Hours) is
-the counterfactual solo time.
+One term used throughout: **hugr**, the human+agent pair working together.
+**HH** (Hugr Hours) is the recorded working time of that pair; **GH** (Ghost Hours)
+is the self-reported counterfactual solo time estimate.
 
-## The pipeline
+## Active CLI Skill
 
-```
-  CLI session or Buzz working day
-        |
-        v
-  capture evidence -> clarify work -> appraise Ghost Hours
-        |
-        v
-  canonical Ghost Hours writer -> verified measurement
-        |
-        v
-  local report / fact sheet -> seal -> completion receipt
-```
-
-CLI facts binds a native transcript. Buzz facts captures a relay window through
-read-only access. Both use the bundled Ghost Hours writer and verify the saved
-row before sealing. The interactive base protocol retains its configurable
-logging adapter; an argument-only fallback is a pending write, not a canonical
-measurement receipt.
-
-Every measurement records who supplied felt weight and preserves the agent's
-separate blind estimate.
-
-## The variants
-
-| Skill | When | Who fills the operator fields |
+| Skill | Supported CLIs | Modes |
 |---|---|---|
-| [`closing-time/`](closing-time/SKILL.md) | Default. Operator present at session end. | Operator, one question at a time |
-| [`closing-time-cli-facts/`](closing-time-cli-facts/SKILL.md) | Operator delegates the whole close ("close out while I sleep"). | The agent, with every estimate honesty-tagged (`fwc_source`, `operator-override-fill`) |
-| [`closing-time-buzz-facts/`](closing-time-buzz-facts/SKILL.md) | Close the Buzz working day across channels, threads, and agents. | Operator-confirmed, or agent-estimated only on explicit delegation. |
+| [`closing-time/`](closing-time/SKILL.md) | Claude Code (`claude`), Grok Build (`grok`), Antigravity CLI (`agy`), plus Codex (`codex`) compatibility | Interactive close (one question at a time) and delegated bound close (`cli-close.py`) |
 
-`closing-time-autofill` remains a forwarding alias. The delegated CLI variant
-supports Claude Code, Codex, and Grok Build, with Python 3.10+ for its helpers.
+### How the pipeline runs
 
-The CLI variants share `closing-time/scripts/` and `closing-time/config/`.
-All variants reuse the root Ghost Hours writer and
-`closing-time/references/scoring-constants.md`.
-The CLI variant ships no scripts of its own; its shared helper binds an exact
-session and writes through the bundled Ghost Hours writer, requiring a durable
-measurement receipt before sealing. Buzz facts adds a read-only relay collector
-and a local measurement/seal helper.
-The retired Discord fleet skill and its posting/thread helpers are no longer shipped.
+```text
+  bound CLI transcript (claude | grok | agy | codex)
+        |
+        v
+  session-fact-sheet.py -> mechanical timing & activity
+        |
+        v
+  Ghost Hours writer (../../scripts/ghost_hours_writer.py) -> verified v1.0 row
+        |
+        v
+  optional ~/.ghost-hours/local-steps.md (if present on this machine)
+        |
+        v
+  local fact sheet + per-session seal (mark-closed.sh)
+```
 
-## What's configurable
+Every close binds an explicit native session ID and transcript, keeps the agent's blind
+FW-C score (`fwc_eom`) separate from operator or agent-proxy ratings, and verifies the
+persisted Ghost Hours row before sealing.
 
-- **Seal/binding state** defaults to `~/.closing-time/state/` (override with `CLOSING_TIME_STATE`).
-- **Adapters** (`closing-time/scripts/adapters/`) route log writes, bus events,
-  and notifications to your stack via `CLOSING_TIME_UPSTREAM_DIR`, with local
-  JSONL fallbacks so the protocol runs identically on a bare machine.
-- **Sweep whitelist** and **secret-scan patterns** live in
-  `closing-time/config/` — both ship as examples; populate your own.
-- **Buzz** uses an already-configured read-only CLI identity, `BUZZ_RELAY_URL`,
-  and `BUZZ_OPERATOR_NAME`. Its state lives under the state root in
-  `closing-time-buzz/`; work logs can be supplied with `BUZZ_WORK_LOGS_DIR`.
+### Optional local post-log hook
 
-## Why publish the collection layer
+After logging a Ghost Hours entry, [`closing-time/SKILL.md`](closing-time/SKILL.md)
+checks for `~/.ghost-hours/local-steps.md`. If that local file exists, the agent follows
+it before sealing. This keeps install-specific workflows out of the public repository.
 
-The root skill defines what a Ghost Hours entry is. These protocols answer the
-harder question: how do you get a real one logged at the end of every session
-without the measurement contaminating itself? The answers are procedural —
-silent agent scoring, one question per message, seal-before-surfacing, verbatim
-notes, honesty tags on delegated fills — and they are the part most worth
-copying. Pollock 2026.
+### Configuration
+
+- **Ghost Hours log:** resolved from `GHOST_HOURS_LOG`, `log_path` in
+  `~/.ghost-hours/config.json`, or `~/.ghost-hours/log.jsonl`.
+- **Seal and binding state:** defaults to `~/.closing-time/state/` (override with
+  `CLOSING_TIME_STATE`).
+- **Event adapter:** `closing-time/scripts/adapters/emit-event.sh` delegates to
+  `$CLOSING_TIME_UPSTREAM_DIR/emit-event.sh` when executable, or appends locally to
+  `~/.closing-time/events.jsonl`.
+- **Requirements:** Python 3.10+ (standard library only) and `bash`.
+
+## Archived / Historical Variants
+
+The older split protocols remain in this directory strictly as historical archives and
+are superseded by [`closing-time/`](closing-time/SKILL.md):
+
+- [`closing-time-cli-facts/`](closing-time-cli-facts/SKILL.md): superseded by the unified `closing-time` skill.
+- [`closing-time-autofill/`](closing-time-autofill/SKILL.md): retired compatibility alias.
+- [`closing-time-buzz-facts/`](closing-time-buzz-facts/SKILL.md): retired Buzz daily close archive (its regression tests remain in `tests/` as historical checks).
+- Legacy optional scripts inside `closing-time/scripts/` (`sweep.sh`, `secret-scan.sh`, `resolve.sh`, `adapters/log-leverage.sh`, and `config/sweep-paths.conf`) remain archived as optional legacy helpers.
+
+Pollock 2026.
