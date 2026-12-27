@@ -165,8 +165,10 @@ bash "[skill_dir]/scripts/log-ghost-hours.sh" \
   --source <claude-cli|grok-cli|agy-cli|codex-cli|manual> \
   [--subtype <restoration|bypass|augmentation>] [--confidence <low|medium|high|review>] \
   [--tags "tag1,tag2"] [--backlog <months>] [--fwc <1-10>] [--fwc-eom <1-10>] \
-  [--fwc-source <operator|agent-blind|eom-blind>] [--note "<verbatim text>"] [--project <name>]
+  [--fwc-source operator] [--note "<verbatim text>"] [--project <name>]
 ```
+
+A row dated 2026-12-26 or later takes only the operator's own FW-C: `agent-blind` and `eom-blind` are refused, except when `--amend` corrects an older row.
 
 `--hugr` (`--human` alias) is paired human+AI time. Display the returned summary (never `fwc_eom`).
 

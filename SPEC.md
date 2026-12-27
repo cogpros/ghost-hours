@@ -157,7 +157,7 @@ These anchors are examples for within-user calibration. Early `ANON-001` data sh
 | `backlog_months` | number >= 0 | Perceived backlog in months. |
 | `backlog_weight` | number >= 0 | Derived `round(sqrt(backlog_months / 12), 4)`. |
 | `fwc` | integer 1-10 | Felt Weight of Completion. |
-| `fwc_source` | `"operator"`, `"agent-blind"`, `"eom-blind"` | Provenance of `fwc`. Exports normalize `"eom-blind"` to `"agent-blind"`. |
+| `fwc_source` | `"operator"`, `"agent-blind"`, `"eom-blind"` | Provenance of `fwc`. Exports normalize `"eom-blind"` to `"agent-blind"`. Both agent values appear only on rows dated before 2026-12-26: `log_entry` and `validate_amendment_changes` refuse them on later rows. |
 | `fwc_eom` | integer 1-10 | Silent blind agent FW-C estimate (field name retained for compatibility). |
 | `note` | string (`<= 1000` chars) | Operator's verbatim reflection. |
 | `project` | string | Optional local project label (stripped on export). |
@@ -392,6 +392,7 @@ Sessions with verbatim notes: 69
 
 ## Changelog
 
+- **2026-12-26:** The log takes only the operator's own FW-C. The writer refuses `agent-blind` and `eom-blind` rows dated 2026-12-26 or later, and a delegated CLI close seals the session without a row (`cli-close.py log` is gone). Earlier rows are unchanged.
 - **2026-12-26:** Added [export exclusion windows](#export-exclusion-windows): a methodology note tagged `exclude-export` keeps a pilot's rows out of exports, dataset figures, stats, and the retro listing.
 - **2026-12-16:** Reviewed and refreshed pre-October docs and scripts: aligned flow order (`note` right after FW-C), updated double-blind `/ghost-hours retro` prompt and hid `fwc` until Step 5, established Two-Tier autoethnographic framing in `SPEC.md`, consolidated active CLI collection into `collection/closing-time/` supporting Claude Code, Grok Build, Antigravity (`agy`) CLI, and Codex with an optional `~/.ghost-hours/local-steps.md` hook, fixed script validation/dry-run/linkage defects, and added the 31-day report date-range erratum.
 - **2026-07-01:** v1.0.0. Schema promoted to 1.0: entry_class, fwc_source, fwc_eom, fwr_source, fwr_note, unlock-requires-subtype gate. Session triage and the retro three-number blind reveal added to the flow. Export folds FW-R into session rows and drops session_id (re-identification fix); suppression counters added. Log path configurable via config or GHOST_HOURS_LOG.

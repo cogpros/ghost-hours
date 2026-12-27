@@ -11,7 +11,7 @@ is the self-reported counterfactual solo time estimate.
 
 | Skill | Supported CLIs | Modes |
 |---|---|---|
-| [`closing-time/`](closing-time/SKILL.md) | Claude Code (`claude`), Grok Build (`grok`), Antigravity CLI (`agy`), plus Codex (`codex`) compatibility | Interactive close (one question at a time) and delegated bound close (`cli-close.py`) |
+| [`closing-time/`](closing-time/SKILL.md) | Claude Code (`claude`), Grok Build (`grok`), Antigravity CLI (`agy`), plus Codex (`codex`) compatibility | Interactive close (one question at a time) and delegated unscored close (`cli-close.py`, no Ghost Hours row) |
 
 ### How the pipeline runs
 
@@ -22,7 +22,7 @@ is the self-reported counterfactual solo time estimate.
   session-fact-sheet.py -> mechanical timing & activity
         |
         v
-  Ghost Hours writer (../../scripts/ghost_hours_writer.py) -> verified v1.0 row
+  Ghost Hours writer (../../scripts/ghost_hours_writer.py) -> v1.0 row, interactive close only
         |
         v
   optional ~/.ghost-hours/local-steps.md (if present on this machine)
@@ -31,13 +31,13 @@ is the self-reported counterfactual solo time estimate.
   local fact sheet + per-session seal (mark-closed.sh)
 ```
 
-Every close binds an explicit native session ID and transcript, keeps the agent's blind
-FW-C score (`fwc_eom`) separate from operator or agent-proxy ratings, and verifies the
-persisted Ghost Hours row before sealing.
+Every close binds an explicit native session ID and transcript and keeps the agent's blind
+FW-C score (`fwc_eom`) separate from the operator's ratings. From 2026-12-26 only the
+operator's own scores make a row, so a delegated close seals the session without one.
 
 ### Optional local post-log hook
 
-After logging a Ghost Hours entry, [`closing-time/SKILL.md`](closing-time/SKILL.md)
+After its measurement phase, [`closing-time/SKILL.md`](closing-time/SKILL.md)
 checks for `~/.ghost-hours/local-steps.md`. If that local file exists, the agent follows
 it before sealing. This keeps install-specific workflows out of the public repository.
 

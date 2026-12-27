@@ -187,20 +187,7 @@ class AgyCloseFlowTests(unittest.TestCase):
             sample_agy_records(),
         )
         self.sheet = self.root / "facts.md"
-        self.sheet.write_text(f"Session {SID}\nAGENT-ESTIMATED PER OPERATOR DELEGATION\n", encoding="utf-8")
-        self.appraisal = self.root / "appraisal.json"
-        self.appraisal.write_text(
-            json.dumps(
-                {
-                    "type": "speed",
-                    "gh_mins": 30,
-                    "fwc": 7,
-                    "desc": "Unified closing-time skill",
-                    "note": "Ship the unified closing-time skill",
-                }
-            ),
-            encoding="utf-8",
-        )
+        self.sheet.write_text(f"Session {SID}\n", encoding="utf-8")
 
     def call_close(self, *args: str) -> subprocess.CompletedProcess:
         return subprocess.run(
@@ -210,7 +197,8 @@ class AgyCloseFlowTests(unittest.TestCase):
             text=True,
         )
 
-    def test_agy_prepare_log_seal_and_retry(self) -> None:
+    def test_agy_prepare_seal_and_retry_without_a_row(self) -> None:
+        """Source: the owner's 2026-12-26 ruling that the log takes only the operator's own scores."""
         prep = self.call_close(
             "prepare",
             "--runtime", "agy",
@@ -224,29 +212,9 @@ class AgyCloseFlowTests(unittest.TestCase):
         self.assertTrue(binding_path.is_file())
         self.assertNotIn("blind_fwc", prep.stdout)
 
-        logged = self.call_close(
-            "log",
-            "--binding", str(binding_path),
-            "--appraisal", str(self.appraisal),
-            "--fact-sheet", str(self.sheet),
-        )
-        self.assertEqual(logged.returncode, 0, logged.stderr)
-        self.assertNotIn("fwc_eom", logged.stdout)
-
-        sealed = self.call_close("seal", "--binding", str(binding_path))
+        sealed = self.call_close("seal", "--binding", str(binding_path), "--fact-sheet", str(self.sheet))
         self.assertEqual(sealed.returncode, 0, sealed.stderr)
-
-        rows = [json.loads(line) for line in self.log_path.read_text(encoding="utf-8").splitlines()]
-        self.assertEqual(len(rows), 1)
-        row = rows[0]
-        self.assertEqual(row["source"], "agy-cli")
-        self.assertEqual(row["seat"], "antigravity")
-        self.assertEqual(row["entry_class"], "human")
-        self.assertEqual(row["fwc_source"], "agent-blind")
-        self.assertEqual(row["fwc_eom"], 4)
-        self.assertEqual(row["fwc"], 7)
-        self.assertEqual(row["human_mins"], 6)
-        self.assertIn("operator-override-fill", row["tags"])
+        self.assertFalse(self.log_path.exists())
 
         # Retrying prepare with a new blind score keeps the original blind score intact.
         retry_prep = self.call_close(
@@ -259,8 +227,8 @@ class AgyCloseFlowTests(unittest.TestCase):
         )
         self.assertEqual(retry_prep.returncode, 0, retry_prep.stderr)
         self.assertEqual(json.loads(binding_path.read_text(encoding="utf-8"))["blind_fwc"], 4)
-        self.assertEqual(self.call_close("log", "--binding", str(binding_path), "--appraisal", str(self.appraisal), "--fact-sheet", str(self.sheet)).returncode, 0)
-        self.assertEqual(self.call_close("seal", "--binding", str(binding_path)).returncode, 0)
+        resealed = self.call_close("seal", "--binding", str(binding_path), "--fact-sheet", str(self.sheet))
+        self.assertEqual(resealed.returncode, 0, resealed.stderr)
 
         marker = self.state_dir / "closing-time" / f"{SID}.json"
         self.assertTrue(marker.is_file())

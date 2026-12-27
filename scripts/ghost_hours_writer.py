@@ -48,6 +48,11 @@ CONFIDENCE_LEVELS = ("low", "medium", "high", "review")
 FWC_SOURCES = ("operator", "agent-blind", "eom-blind")
 FWR_SOURCES = ("field-report", "manual", "migrated")
 
+# Felt weight is the operator's own judgment, so rows dated from this day take no agent's
+# score. The date keeps earlier delegated rows readable, exportable and correctable.
+AGENT_FWC_SOURCES = ("agent-blind", "eom-blind")
+OPERATOR_SCORES_ONLY_FROM = "2026-12-26"
+
 MAX_DESC_LENGTH = 280
 MAX_NOTE_LENGTH = 1000
 MAX_ENTRY_BYTES = 3500
@@ -248,6 +253,19 @@ def validate_session_entry(entry: dict) -> None:
             raise ValidationError("tags must be a list of strings.")
 
 
+def refuse_agent_score(row: dict) -> None:
+    """Refuse a session row dated from OPERATOR_SCORES_ONLY_FROM whose FW-C an agent supplied."""
+    if (
+        row.get("fwc_source") in AGENT_FWC_SOURCES
+        and str(row.get("date")) >= OPERATOR_SCORES_ONLY_FROM
+    ):
+        raise ValidationError(
+            f"Nothing logged: from {OPERATOR_SCORES_ONLY_FROM} Ghost Hours takes only the "
+            "operator's own scores, and an agent supplied this FW-C. Ask the operator, "
+            "or close the session without a row."
+        )
+
+
 def validate_retrospection_entry(entry: dict) -> None:
     """Validate a retrospection sidecar entry against the v1.0 contract."""
     required = ("ts", "type", "session_id", "fwr", "fwr_source", "source", "schema_version")
@@ -312,6 +330,7 @@ def validate_amendment_changes(target: dict, changes: dict) -> None:
     if merged.get("type") != "unlock" and "subtype" not in changes:
         merged.pop("subtype", None)
     validate_session_entry(merged)
+    refuse_agent_score(merged)
 
 
 def _lock_and_append(filepath: Path, json_line: str) -> None:
@@ -458,6 +477,7 @@ def build_amendment_entry(session_id, changes, source="claude-cli"):
 
 def log_entry(entry: dict, log_path=None) -> dict:
     """Serialize and append one entry under an exclusive lock."""
+    refuse_agent_score(entry)
     target = Path(log_path) if log_path is not None else resolve_log_path()
     ensure_directory(target.parent)
     check_file_permissions(target)

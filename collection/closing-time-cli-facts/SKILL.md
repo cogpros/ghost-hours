@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0"
 ---
 
-Nested copy, not a live skill; **HISTORICAL / ARCHIVED**: superseded by `../closing-time/SKILL.md`, which now handles Claude Code, Grok Build, Antigravity (`agy`) CLI, and Codex in one unified skill.
+Nested copy, not a live skill; **HISTORICAL / ARCHIVED**: superseded by `../closing-time/SKILL.md`, which now handles Claude Code, Grok Build, Antigravity (`agy`) CLI, and Codex in one unified skill. The `log` step below no longer exists: from 2026-12-26 a delegated close writes no Ghost Hours row.
 
 # Closing Time CLI Facts
 
