@@ -68,6 +68,11 @@ while [[ $# -gt 0 ]]; do
       BLIND_SCORE_FILE="$2"
       shift 2
       ;;
+    --blind-score-file=*)
+      # A mistyped score like --blind-score-file=9 must not reach the catch-all echo.
+      echo "Error: --blind-score-file does not accept '=' syntax. Write the silent score to a private file and pass --blind-score-file <path>." >&2
+      exit 1
+      ;;
     --fwc-eom|--fwc-agent|--fwc-eom=*|--fwc-agent=*)
       echo "Error: ${1%%=*} is not accepted. Write the silent score to a private file and pass --blind-score-file <path>." >&2
       exit 1

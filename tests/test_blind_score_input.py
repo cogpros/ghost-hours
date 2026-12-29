@@ -141,6 +141,37 @@ class BlindScoreInputTests(unittest.TestCase):
         self.assertNotEqual(refused.returncode, 0)
         self.assertFalse(self.log_path.exists())
 
+    def test_equals_form_of_blind_score_file_is_refused_without_echoing_value(self) -> None:
+        """Source: review follow-up asking log-ghost-hours.sh to refuse --blind-score-file=* without echo."""
+        cases = (
+            ("--blind-score-file=9", SCORE),
+            ("--blind-score-file=/tmp/secret-77", "secret-77"),
+            ("--blind-score-file=", None),
+        )
+        for arg, forbidden in cases:
+            with self.subTest(mode="direct", arg=arg):
+                refused = self.run_sh(LOG_SH, *SESSION, arg)
+                printed = refused.stdout + refused.stderr
+                self.assertNotEqual(refused.returncode, 0)
+                self.assertEqual(refused.stdout, "")
+                self.assertIn("--blind-score-file <path>", refused.stderr)
+                self.assertNotIn("Unknown arg", printed)
+                if forbidden is not None:
+                    self.assertNotIn(forbidden, printed)
+                self.assertFalse(self.log_path.exists())
+
+        self.ok(LOG_SH, *SESSION)
+        session_id = self.rows()[0]["session_id"]
+        before = self.log_path.read_bytes()
+        refused = self.run_sh(LOG_SH, "--amend", session_id, "--blind-score-file=9")
+        printed = refused.stdout + refused.stderr
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertEqual(refused.stdout, "")
+        self.assertIn("--blind-score-file <path>", refused.stderr)
+        self.assertNotIn("Unknown arg", printed)
+        self.assertNotIn(SCORE, printed)
+        self.assertEqual(self.log_path.read_bytes(), before)
+
     def test_a_score_file_is_never_taken_as_the_operators_note(self) -> None:
         self.ok(ADVANCE_SH, "--start")
         self.ok(ADVANCE_SH, "--blind-score-file", self.score_file())
