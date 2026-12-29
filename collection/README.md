@@ -31,9 +31,10 @@ is the self-reported counterfactual solo time estimate.
   local fact sheet + per-session seal (mark-closed.sh)
 ```
 
-Every close binds an explicit native session ID and transcript and keeps the agent's blind
-FW-C score (`fwc_eom`) separate from the operator's ratings. From 2026-12-26 only the
-operator's own scores make a row, so a delegated close seals the session without one.
+Every close binds an explicit native session ID and transcript. An interactive close keeps
+the agent's blind FW-C score (`fwc_eom`) separate from the operator's ratings. From
+2026-12-26 only the operator's own scores make a row, so a delegated close seals the
+session without one and collects no blind score.
 
 ### Optional local post-log hook
 

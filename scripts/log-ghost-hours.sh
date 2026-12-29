@@ -6,6 +6,9 @@
 #   log-ghost-hours.sh --from-state [state.json] [--source claude-cli] [--project name] [--tags "a,b"]
 #   log-ghost-hours.sh --amend <session-id-prefix> --gh 360 [--fwc 7 ...]
 #
+# The agent's silent FW-C comes only from a file (--blind-score-file) or the advance.sh state:
+# an argument would show it in shell history and process lists before retro.
+#
 # Delegates JSON construction, validation, and locked append to ghost_hours_writer.py.
 # Copyright 2026 Dustin Pollock. Licensed under Apache 2.0.
 set -euo pipefail
@@ -28,7 +31,7 @@ GH_CONF=""
 TAGS=""
 BACKLOG=""
 FWC=""
-FWC_EOM=""
+BLIND_SCORE_FILE=""
 FWC_SOURCE=""
 NOTE=""
 PROJECT=""
@@ -55,7 +58,20 @@ while [[ $# -gt 0 ]]; do
     --tags)                require_val "$@"; TAGS="$2"; shift 2 ;;
     --backlog)             require_val "$@"; BACKLOG="$2"; shift 2 ;;
     --fwc)                 require_val "$@"; FWC="$2"; shift 2 ;;
-    --fwc-eom|--fwc-agent) require_val "$@"; FWC_EOM="$2"; shift 2 ;;
+    --blind-score-file)
+      require_val "$@"
+      # An unset shell variable arrives as an empty path; accepting it would lose the score silently.
+      if [[ -z "$2" ]]; then
+        echo "Error: --blind-score-file got an empty path." >&2
+        exit 1
+      fi
+      BLIND_SCORE_FILE="$2"
+      shift 2
+      ;;
+    --fwc-eom|--fwc-agent|--fwc-eom=*|--fwc-agent=*)
+      echo "Error: ${1%%=*} is not accepted. Write the silent score to a private file and pass --blind-score-file <path>." >&2
+      exit 1
+      ;;
     --fwc-source)          require_val "$@"; FWC_SOURCE="$2"; shift 2 ;;
     --note)                require_val "$@"; NOTE="$2"; shift 2 ;;
     --project)             require_val "$@"; PROJECT="$2"; shift 2 ;;
@@ -79,7 +95,7 @@ done
 
 if [[ -n "$AMEND" ]]; then
   python3 - "$AMEND" "$NOTE" "$FWC" "$DESC" "$SUBTYPE" "$GH_CONF" "$TAGS" \
-    "$BACKLOG" "$HUMAN" "$GH" "$TYPE" "$PROJECT" "$SOURCE" "$FWC_EOM" \
+    "$BACKLOG" "$HUMAN" "$GH" "$TYPE" "$PROJECT" "$SOURCE" "$BLIND_SCORE_FILE" \
     "$FWC_SOURCE" "$WRITER" <<'AMENDEOF'
 import importlib.util
 import sys
@@ -98,7 +114,7 @@ import sys
     type_,
     project,
     source,
-    fwc_eom,
+    blind_score_file,
     fwc_source,
     writer_path,
 ) = sys.argv[1:]
@@ -162,17 +178,20 @@ try:
         changes["type"] = type_
     if project:
         changes["project"] = project
-    if fwc_eom:
-        changes["fwc_eom"] = int(fwc_eom)
+    if blind_score_file:
+        changes["fwc_eom"] = w.read_blind_score(blind_score_file)
     if fwc_source:
         changes["fwc_source"] = fwc_source
 except ValueError as exc:
     print(f"Error: Invalid numeric amendment value: {exc}", file=sys.stderr)
     sys.exit(1)
+except w.GhostHoursError as exc:
+    print(f"Error: {exc}", file=sys.stderr)
+    sys.exit(1)
 
 if not changes:
     print("Error: --amend requires at least one field to change.", file=sys.stderr)
-    print("  Supported: --note, --fwc, --fwc-eom, --fwc-source, --desc, --subtype,", file=sys.stderr)
+    print("  Supported: --note, --fwc, --blind-score-file, --fwc-source, --desc, --subtype,", file=sys.stderr)
     print("             --confidence, --tags, --backlog, --hugr, --gh, --type, --project", file=sys.stderr)
     sys.exit(1)
 
@@ -215,7 +234,7 @@ Optional:
   --tags               comma-separated tags
   --backlog            months this task waited (decimal allowed)
   --fwc                felt weight of completion (1-10)
-  --fwc-eom            agent's blind FW-C estimate (1-10; alias --fwc-agent)
+  --blind-score-file   private file holding only the agent's silent FW-C estimate (1-10)
   --fwc-source         operator (default). agent-blind and eom-blind are refused on rows
                        dated 2026-12-26 or later; --amend still takes them on older rows
   --note               verbatim reflection (max 1000 chars)
@@ -229,7 +248,7 @@ USAGE
 fi
 
 python3 - "$TYPE" "$HUMAN" "$GH" "$DESC" "$SOURCE" "$SUBTYPE" "$GH_CONF" "$TAGS" \
-  "$BACKLOG" "$FWC" "$NOTE" "$PROJECT" "$FWC_EOM" "$FWC_SOURCE" "$WRITER" \
+  "$BACKLOG" "$FWC" "$NOTE" "$PROJECT" "$BLIND_SCORE_FILE" "$FWC_SOURCE" "$WRITER" \
   "$FROM_STATE" "$STATE_FILE" <<'PYEOF'
 import importlib.util
 import json
@@ -248,7 +267,7 @@ import sys
     fwc,
     note,
     project,
-    fwc_eom,
+    blind_score_file,
     fwc_source,
     writer_path,
     from_state,
@@ -256,6 +275,7 @@ import sys
 ) = sys.argv[1:]
 
 state_tags = []
+state_blind_score = None
 if from_state:
     try:
         with open(state_file, "r", encoding="utf-8") as handle:
@@ -280,8 +300,7 @@ if from_state:
         backlog = str(state["backlog"])
     if not fwc and state.get("fwc") is not None:
         fwc = str(state["fwc"])
-    if not fwc_eom and state.get("fwc_eom") is not None:
-        fwc_eom = str(state["fwc_eom"])
+    state_blind_score = state.get("fwc_eom")
     if not note and state.get("note"):
         note = str(state["note"])
     if not project and state.get("project"):
@@ -307,6 +326,7 @@ merged_tags = list(dict.fromkeys(state_tags + cli_tags))
 tags = merged_tags or None
 
 try:
+    fwc_eom = w.read_blind_score(blind_score_file) if blind_score_file else state_blind_score
     entry = w.build_session_entry(
         type_=type_,
         human_mins=int(human),
@@ -320,7 +340,7 @@ try:
         fwc=int(fwc) if fwc else None,
         note=note or None,
         project=project or None,
-        fwc_eom=int(fwc_eom) if fwc_eom else None,
+        fwc_eom=fwc_eom,
         fwc_source=fwc_source or None,
     )
     result = w.log_entry(entry)

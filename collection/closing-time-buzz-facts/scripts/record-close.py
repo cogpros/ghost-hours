@@ -85,6 +85,8 @@ def main():
         tags=tags, note=appraisal.get('note'), subtype=appraisal.get('subtype'),
         backlog_months=appraisal.get('backlog_months'))
     entry['date'] = day
+    # Before the binding is frozen: a refused day must stay open for the operator's own score.
+    writer.refuse_agent_score(entry)
     root = Path(os.environ.get('CLOSING_TIME_STATE', str(Path.home() / '.closing-time/state'))).expanduser() / 'closing-time-buzz'
     root.mkdir(parents=True, exist_ok=True)
     marker, binding = root / (key + '.json'), root / (key + '.binding.json')

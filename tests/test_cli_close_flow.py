@@ -47,13 +47,11 @@ class CloseFlowTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)],
                               env=self.env, cwd=cwd, capture_output=True, text=True)
 
-    def prepare(self, runtime='codex', sid=SID, score=4):
+    def prepare(self, runtime='codex', sid=SID, *extra):
         path = getattr(fixtures.ExtractorTests, runtime)(self)
-        score_file = self.root / f'score-{runtime}-{sid}-{score}.txt'
-        score_file.write_text(f'{score}\n', encoding='utf-8')
         return self.call('prepare', '--runtime', runtime, '--seat',
                          {'claude': 'assistant-a', 'codex': 'assistant-b', 'grok': 'assistant-c'}[runtime],
-                         '--session-id', sid, '--transcript', path, '--blind-score-file', score_file)
+                         '--session-id', sid, '--transcript', path, *extra)
 
     def seal(self):
         return self.call('seal', '--binding', self.binding, '--fact-sheet', self.sheet)
@@ -79,7 +77,6 @@ class CloseFlowTests(unittest.TestCase):
                     ('closing_time_cli_facts_emitted',
                      f'mode=delegated fwc_mode=unscored seat={seat} runtime={runtime}')])
                 self.assertEqual(json.loads(result.stdout)['session_id'], SID)
-                self.assertNotIn('blind', result.stdout)
                 self.binding.unlink()
                 self.marker.unlink()
                 (self.root / '.closing-time/events.jsonl').unlink()
@@ -114,58 +111,32 @@ class CloseFlowTests(unittest.TestCase):
         self.assertFalse(self.marker.exists())
         self.assertEqual(self.events(), [])
 
-    def test_retry_keeps_one_completion_and_original_blind_score(self):
+    def test_retry_keeps_one_completion(self):
         self.assert_ok(self.prepare())
         self.assert_ok(self.seal())
         original_marker = self.marker.read_bytes()
-        self.assert_ok(self.prepare(score=9))
+        self.assert_ok(self.prepare())
         self.assert_ok(self.seal())
-        self.assertEqual(json.loads(self.binding.read_text())['blind_fwc'], 4)
         self.assertEqual(len(self.events()), 1)
         self.assertEqual(self.marker.read_bytes(), original_marker)
 
-    def test_blind_score_cli_flag_is_rejected_even_with_matching_filename(self):
-        """Source: blind protocol privacy; keep the blind score off argv and shell history."""
-        path = fixtures.ExtractorTests.codex(self)
-        # Create a file named '4' in cwd so allow_abbrev=True would open it via --blind-score.
-        (self.root / '4').write_text('4\n', encoding='utf-8')
-        result = self.call('prepare', '--runtime', 'codex', '--seat', 'assistant-b',
-                           '--session-id', SID, '--transcript', path, '--blind-score', '4',
-                           cwd=self.root)
-        self.assertNotEqual(result.returncode, 0)
+    def test_delegated_close_neither_takes_nor_keeps_an_agent_score(self):
+        """Source: the owner's 2026-12-27 ask to stop collecting a score that nothing reads."""
+        score_file = self.root / 'silent-score'
+        score_file.write_text('4\n', encoding='utf-8')
+        self.assertNotEqual(self.prepare('codex', SID, '--blind-score-file', score_file).returncode, 0)
         self.assertFalse(self.binding.exists())
-        self.assertFalse(self.marker.exists())
+        self.assert_ok(self.prepare())
+        self.assertEqual([key for key in json.loads(self.binding.read_text()) if 'blind' in key or 'fwc' in key], [])
 
-    def test_invalid_or_missing_blind_score_rejected_without_echoing_input(self):
-        """Source: blind protocol privacy; reject bad scores cleanly without echoing input to stderr."""
-        path = fixtures.ExtractorTests.codex(self)
-        base = ['prepare', '--runtime', 'codex', '--seat', 'assistant-b',
-                '--session-id', SID, '--transcript', path]
-        expected_err = 'Close incomplete: Blind score must be an integer from 1 to 10'
-        for idx, raw in enumerate(('', '0', '11', '-1', '04', '4.5', '4\n5', 'secret99')):
-            with self.subTest(raw=raw):
-                bad_file = self.root / f'bad-{idx}.score'
-                bad_file.write_text(raw, encoding='utf-8')
-                res = self.call(*base, '--blind-score-file', bad_file)
-                self.assertNotEqual(res.returncode, 0)
-                self.assertEqual(res.stderr.strip(), expected_err)
-                self.assertEqual(res.stdout, '')
-                self.assertFalse(self.binding.exists())
-
-        binary_file = self.root / 'binary.score'
-        binary_file.write_bytes(b'\xff\xfe4\n')
-        bad_bytes = self.call(*base, '--blind-score-file', binary_file)
-        self.assertNotEqual(bad_bytes.returncode, 0)
-        self.assertEqual(bad_bytes.stderr.strip(), expected_err)
-        self.assertFalse(self.binding.exists())
-
-        missing = self.call(*base, '--blind-score-file', self.root / 'does-not-exist.score')
-        self.assertNotEqual(missing.returncode, 0)
-        self.assertFalse(self.binding.exists())
-
-        neither = self.call(*base)
-        self.assertNotEqual(neither.returncode, 0)
-        self.assertFalse(self.binding.exists())
+    def test_binding_an_earlier_version_saved_with_a_score_still_seals(self):
+        """Source: closes prepared before 2026-12-27 hold blind_fwc and may be sealed after an update."""
+        self.assert_ok(self.prepare())
+        saved = json.loads(self.binding.read_text())
+        self.binding.write_text(json.dumps({**saved, 'blind_fwc': 4}))
+        self.assert_ok(self.prepare())
+        self.assert_ok(self.seal())
+        self.assertTrue(self.marker.exists())
 
     def test_close_leaves_a_row_logged_before_the_ruling_as_it_is(self):
         self.gh_log.write_text(json.dumps(OLD_ROW) + '\n')

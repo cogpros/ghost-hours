@@ -183,9 +183,14 @@ class AdvanceStateMachineTests(unittest.TestCase):
             text=True,
         )
 
+    def blind(self, score: int) -> tuple[str, str]:
+        path = self.root / "silent-score"
+        path.write_text(f"{score}\n", encoding="utf-8")
+        return ("--blind-score-file", str(path))
+
     def test_fwc_five_or_higher_asks_note_before_type(self) -> None:
         self.assertEqual(self.advance("--start").returncode, 0)
-        r = self.advance("--answer", "fwc_eom=6")
+        r = self.advance(*self.blind(6))
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("STEP:fwc", r.stdout)
 
@@ -204,7 +209,7 @@ class AdvanceStateMachineTests(unittest.TestCase):
         # FW-C < 5 skips note and moves straight to type.
         self.assertEqual(self.advance("--reset").returncode, 0)
         self.assertEqual(self.advance("--start").returncode, 0)
-        self.assertEqual(self.advance("--answer", "fwc_eom=3").returncode, 0)
+        self.assertEqual(self.advance(*self.blind(3)).returncode, 0)
         r = self.advance("--answer", "4")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("STEP:type", r.stdout)
@@ -212,7 +217,7 @@ class AdvanceStateMachineTests(unittest.TestCase):
     def test_high_ratio_sanity_omits_bogus_review_tag_and_sets_field_on_log(self) -> None:
         for args in (
             ("--start",),
-            ("--answer", "fwc_eom=5"),
+            self.blind(5),
             ("--answer", "4"),
             ("--answer", "yes"),
         ):
@@ -253,7 +258,7 @@ class AdvanceStateMachineTests(unittest.TestCase):
         self.assertNotIn("gh_confidence:review", row.get("tags", []))
 
     def test_zero_human_minutes_and_overlong_desc_rejected(self) -> None:
-        for args in (("--start",), ("--answer", "fwc_eom=4"), ("--answer", "3"), ("--answer", "yes")):
+        for args in (("--start",), self.blind(4), ("--answer", "3"), ("--answer", "yes")):
             self.assertEqual(self.advance(*args).returncode, 0)
 
         zero_res = self.advance("--answer", "gh=60,human=0")
@@ -282,7 +287,7 @@ class AdvanceStateMachineTests(unittest.TestCase):
         for neg in ("nope", "nah"):
             with self.subTest(neg=neg):
                 self.assertEqual(self.advance("--reset").returncode, 0)
-                for args in (("--start",), ("--answer", "fwc_eom=4"), ("--answer", "3")):
+                for args in (("--start",), self.blind(4), ("--answer", "3")):
                     self.assertEqual(self.advance(*args).returncode, 0)
                 r_type = self.advance("--answer", neg)
                 self.assertEqual(r_type.returncode, 0, r_type.stderr)
@@ -293,7 +298,7 @@ class AdvanceStateMachineTests(unittest.TestCase):
 
         # Substring false positives containing "no" (such as "another") are still rejected.
         self.assertEqual(self.advance("--reset").returncode, 0)
-        for args in (("--start",), ("--answer", "fwc_eom=4"), ("--answer", "3")):
+        for args in (("--start",), self.blind(4), ("--answer", "3")):
             self.assertEqual(self.advance(*args).returncode, 0)
         bad = self.advance("--answer", "another day")
         self.assertNotEqual(bad.returncode, 0)
@@ -345,11 +350,13 @@ class LogAndStatsScriptTests(unittest.TestCase):
                 self.assertNotEqual(bad.returncode, 0)
                 self.assertEqual(self.log_path.read_bytes(), initial_bytes)
 
+        score_file = self.root / "silent-score"
+        score_file.write_text("6\n", encoding="utf-8")
         amended = self.run_sh(
             LOG_SH,
             "--amend", sid[:8],
             "--gh", "240",
-            "--fwc-eom", "6",
+            "--blind-score-file", str(score_file),
             "--fwc-source", "operator",
         )
         self.assertEqual(amended.returncode, 0, amended.stderr)

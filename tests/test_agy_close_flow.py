@@ -199,38 +199,29 @@ class AgyCloseFlowTests(unittest.TestCase):
 
     def test_agy_prepare_seal_and_retry_without_a_row(self) -> None:
         """Source: the owner's 2026-12-26 ruling that the log takes only the operator's own scores."""
-        first_score = self.root / "first.score"
-        first_score.write_text("4\n", encoding="utf-8")
         prep = self.call_close(
             "prepare",
             "--runtime", "agy",
             "--seat", "antigravity",
             "--session-id", SID,
             "--transcript", str(self.transcript),
-            "--blind-score-file", str(first_score),
         )
         self.assertEqual(prep.returncode, 0, prep.stderr)
         binding_path = Path(prep.stdout.strip())
         self.assertTrue(binding_path.is_file())
-        self.assertNotIn("blind_fwc", prep.stdout)
 
         sealed = self.call_close("seal", "--binding", str(binding_path), "--fact-sheet", str(self.sheet))
         self.assertEqual(sealed.returncode, 0, sealed.stderr)
         self.assertFalse(self.log_path.exists())
 
-        # Retrying prepare with a new blind score keeps the original blind score intact.
-        retry_score = self.root / "retry.score"
-        retry_score.write_text("9\n", encoding="utf-8")
         retry_prep = self.call_close(
             "prepare",
             "--runtime", "agy",
             "--seat", "antigravity",
             "--session-id", SID,
             "--transcript", str(self.transcript),
-            "--blind-score-file", str(retry_score),
         )
         self.assertEqual(retry_prep.returncode, 0, retry_prep.stderr)
-        self.assertEqual(json.loads(binding_path.read_text(encoding="utf-8"))["blind_fwc"], 4)
         resealed = self.call_close("seal", "--binding", str(binding_path), "--fact-sheet", str(self.sheet))
         self.assertEqual(resealed.returncode, 0, resealed.stderr)
 

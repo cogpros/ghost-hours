@@ -53,40 +53,34 @@ context. Never substitute another session's transcript.
 
 ## Phase 0: Silent Blind FW-C
 
-Read `[skill_dir]/references/scoring-constants.md`. Before surfacing anything to the
-operator, compute your own silent blind FW-C score (1 to 10) for this session.
+Only an interactive close has this phase. A delegated close has no operator score to
+compare yours with, so skip to Phase 1 and compute none.
 
-Never print, mention, or hint at your silent FW-C score anywhere during closing-time.
-An interactive close records it as `fwc_eom` (`--fwc-eom` in `log-ghost-hours.sh`), surfaced
-only during `/ghost-hours retro` after the operator provides FW-R. A delegated close keeps it
-in the private binding (`--blind-score-file` in `cli-close.py`, never on the command line).
+Read `[skill_dir]/references/scoring-constants.md`. Before surfacing anything to the
+operator, compute your own silent blind FW-C score (1 to 10) for this session. Write only
+that integer with your file-write tool to a temporary private file, for example
+`${CLOSING_TIME_STATE:-$HOME/.closing-time/state}/closing-time/<native-session-id>.score`,
+and keep its path for the log step in Phase 3.
+
+Never print, mention, or hint at your silent FW-C score anywhere during closing-time. Never
+put it in a command, including `echo`, `printf`, or a heredoc: shell history and process
+lists would show it. The log step records it as `fwc_eom`, surfaced only during
+`/ghost-hours retro` after the operator provides FW-R.
 
 ## Phase 1: Bind and Extract Fact Sheet
 
 Extract mechanical timing and activity from the bound session transcript:
 
-- **Delegated mode** (binds session and locks the original blind score across retries):
-  Write only the silent integer (`1` to `10`) with your file-write tool to a temporary
-  private file (for example
-  `${CLOSING_TIME_STATE:-$HOME/.closing-time/state}/closing-time-cli/<native-session-id>.score`),
-  then pass that path with `--blind-score-file`. Never pass the score on the command line
-  or write it with a shell command (`echo`, `printf`, or a heredoc), which would record it
-  in shell history.
+- **Delegated mode** (binds the session; a retry keeps the original binding):
   ```bash
   python3 "[skill_dir]/scripts/cli-close.py" prepare \
     --runtime <claude|grok|agy|codex> \
     --seat <your-agent-label> \
     --session-id <native-session-id> \
-    --transcript <exact-transcript-path> \
-    --blind-score-file <score-file-path>
+    --transcript <exact-transcript-path>
   ```
-  Check `prepare`'s exit status before cleaning up: if it failed, remove `<score-file-path>`
-  and stop. Once `prepare` succeeds, remove the temporary file in a separate step:
-  ```bash
-  rm -f <score-file-path>
-  ```
-  Retain the returned binding path as `BINDING` and keep the session ID for the seal step.
-  Read `fact_sheet` from the binding JSON without printing `blind_fwc`.
+  Stop if `prepare` fails. Retain the returned binding path as `BINDING` and keep the
+  session ID for the seal step. Read `fact_sheet` from the binding JSON.
 - **Interactive mode:**
   ```bash
   python3 "[skill_dir]/scripts/session-fact-sheet.py" \
@@ -149,7 +143,7 @@ Ask **one question per message** and wait for the answer before moving on.
       --desc "<summary <= 280 chars>" \
       --source <claude-cli|grok-cli|agy-cli|codex-cli> \
       --fwc <score> \
-      --fwc-eom <silent-score> \
+      --blind-score-file <score-file-path> \
       --fwc-source operator \
       [--subtype <restoration|bypass|augmentation>] \
       [--backlog <months>] \
@@ -157,6 +151,7 @@ Ask **one question per message** and wait for the answer before moving on.
       [--tags "<comma-separated tags>"] \
       [--project <name>]
     ```
+    Once it succeeds, remove the score file in a separate step: `rm -f <score-file-path>`.
 
 ### Delegated Close (Explicit Operator Delegation)
 
@@ -170,6 +165,7 @@ log, never a place for an agent's estimate of FW-C, GH, type, or backlog.
 
 If the operator gives FW-C, type, and a time estimate in their own words anyway, switch to
 the interactive close: log those answers with its step 10 and use its seal in Phase 5.
+Leave out `--blind-score-file`, because a score you compute after seeing theirs is not blind.
 
 ## Phase 4: Local Post-Log Steps Hook
 
@@ -206,7 +202,7 @@ interactive close, the Ghost Hours log step has too.
 Never push remote git branches automatically without explicit operator approval.
 Return a concise completion summary covering runtime, session ID, fact-sheet path,
 HH/GH and FW-C (or, when delegated, mechanical time and `unscored`), local post-log step
-status (if run), and seal timestamp, keeping the blind score private.
+status (if run), and seal timestamp, keeping any blind score private.
 
 ## Rules
 
@@ -215,7 +211,7 @@ status (if run), and seal timestamp, keeping the blind score private.
 - Never fabricate timing or operator quotes.
 - Never log a score, type, or time estimate the operator did not give.
 - In an interactive close, never write a seal before a canonical Ghost Hours entry is persisted.
-- If the operator cancels mid-flow, abort without writing a log entry or seal.
+- If the operator cancels mid-flow, remove the score file and abort without writing a log entry or seal.
 
 ## Dependencies
 

@@ -30,6 +30,11 @@ class AdvancePrivacyTests(unittest.TestCase):
         )
         return proc.stdout
 
+    def _give_blind_score(self, score: int, temp: Path, env: dict[str, str]) -> str:
+        path = temp / "silent-score"
+        path.write_text(f"{score}\n", encoding="utf-8")
+        return self._run(ADVANCE_SCRIPT, ["--blind-score-file", str(path)], env)
+
     def _make_env(self, temp: Path) -> tuple[dict[str, str], Path, Path]:
         home = temp / "home"
         ghost_dir = home / ".ghost-hours"
@@ -72,8 +77,8 @@ class AdvancePrivacyTests(unittest.TestCase):
             state["x-private-note"] = {"nested": "secret-marker-beta"}
             state_file.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
+            outputs.append(("summary", self._give_blind_score(9, Path(tmp), env)))
             steps = [
-                ("summary", "fwc_eom=9"),
                 ("fwc", "6"),
                 ("note", "Solid step forward"),
                 ("type", "no"),
@@ -155,7 +160,7 @@ class AdvancePrivacyTests(unittest.TestCase):
 
             self._run(ADVANCE_SCRIPT, ["--reset"], env)
             self._run(ADVANCE_SCRIPT, ["--start"], env)
-            self._run(ADVANCE_SCRIPT, ["--answer", "fwc_eom=8"], env)
+            self._give_blind_score(8, Path(tmp), env)
             self._run(ADVANCE_SCRIPT, ["--answer", "3"], env)
             self._run(ADVANCE_SCRIPT, ["--answer", "yes"], env)
             self._run(ADVANCE_SCRIPT, ["--answer", "gh=60,human=20"], env)

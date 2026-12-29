@@ -19,7 +19,7 @@ validity. Every item is a binary YES/NO check.
 
 ## Calibration Integrity (both must be YES)
 
-9. **Silent agent FW-C never exposed:** The agent never displayed, hinted at, or printed `fwc_eom` during logging (checked via `advance.sh` stdout redaction and `log-ghost-hours.sh --from-state`).
+9. **Silent agent FW-C never exposed:** The agent never displayed, hinted at, or printed `fwc_eom` during logging, and no command held it (checked via `advance.sh` stdout redaction, `--blind-score-file`, and `log-ghost-hours.sh --from-state`).
 10. **High-ratio sanity check fired above 25x:** When `gh_mins / human_mins > 25`, the prompt `"That's a [N]x ratio. Does that feel right?"` ran and `gh_confidence` was recorded as `"review"` (with no bogus `"gh_confidence:review"` string in `tags`).
 
 ## Verification Command

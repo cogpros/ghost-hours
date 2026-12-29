@@ -51,8 +51,8 @@ FWR_SOURCES = ("field-report", "manual", "migrated")
 # Felt weight is the operator's own judgment, so rows dated from this day take no agent's
 # score. The date keeps earlier delegated rows readable, exportable and correctable.
 AGENT_FWC_SOURCES = ("agent-blind", "eom-blind")
-OPERATOR_SCORES_ONLY_FROM = "2026-12-26"
-ISO_DAY_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+OPERATOR_SCORES_ONLY_FROM = date(2026, 12, 26)
+BLIND_SCORE_RE = re.compile(r"[1-9]|10")
 
 MAX_DESC_LENGTH = 280
 MAX_NOTE_LENGTH = 1000
@@ -259,13 +259,30 @@ def validate_session_entry(entry: dict) -> None:
             raise ValidationError("tags must be a list of strings.")
 
 
+def read_blind_score(score_file) -> int:
+    """Read the agent's silent FW-C (1-10) from a private file.
+
+    Errors name neither the content nor the path: a score passed where the path belongs
+    would otherwise be printed before retro.
+    """
+    try:
+        text = Path(score_file).expanduser().read_text(encoding="utf-8").strip()
+    except OSError as exc:
+        raise ValidationError(f"Cannot read the blind score file: {exc.strerror}") from None
+    except UnicodeDecodeError:
+        text = ""
+    if not BLIND_SCORE_RE.fullmatch(text):
+        raise ValidationError("The blind score file must hold one integer from 1 to 10 and nothing else")
+    return int(text)
+
+
 def refuse_agent_score(row: dict) -> None:
     """Refuse an agent-supplied FW-C unless the row's day is before OPERATOR_SCORES_ONLY_FROM."""
     if row.get("fwc_source") not in AGENT_FWC_SOURCES:
         return
-    day = str(row.get("date") or str(row.get("ts", ""))[:10])
-    # Text order ranks "" and "12/27/2026" before any ISO day, so only an ISO day can be earlier.
-    if not (ISO_DAY_RE.fullmatch(day) and day < OPERATOR_SCORES_ONLY_FROM):
+    day = entry_day(row)
+    # A date that cannot be read is no proof of an earlier day, so it is refused too.
+    if day is None or day >= OPERATOR_SCORES_ONLY_FROM:
         raise ValidationError(
             f"Nothing logged: from {OPERATOR_SCORES_ONLY_FROM} Ghost Hours takes only the "
             "operator's own scores, and an agent supplied this FW-C. Ask the operator, "

@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Bound-session receipts for CLI closing across Claude Code, Grok Build, agy CLI, and Codex.
 
-Supports prepare and seal steps with strict session binding, exclusive file locks,
-blind-score input from a private file instead of argv, blind-score retention on retries,
-and zero blind-score stdout exposure. A delegated close has no operator scores, so it
-writes no Ghost Hours row and its event says so.
+Supports prepare and seal steps with strict session binding and exclusive file locks.
+A delegated close has no operator scores, so it writes no Ghost Hours row and its event
+says so. It takes no agent score either: without a row there is nothing to compare it with.
 
 Dependencies: Python 3.10+ (standard library only).
 Copyright 2026 Dustin Pollock. Licensed under Apache 2.0.
@@ -25,7 +24,6 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 RUNTIMES = ("agy", "claude", "codex", "grok")
 SAFE_SESSION_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,159}")
-BLIND_SCORE_RE = re.compile(r"(?:[1-9]|10)")
 
 
 def read_json(path: Path) -> dict:
@@ -75,20 +73,7 @@ def validate_fact_sheet(path: Path, binding: dict) -> None:
         raise ValueError("Fact sheet must identify this session")
 
 
-def read_blind_score(score_file: str) -> int:
-    """Read the silent blind FW-C (1-10) from a private file without echoing raw input on error."""
-    try:
-        raw = Path(score_file).expanduser().read_text(encoding="utf-8")
-    except UnicodeDecodeError:
-        raise ValueError("Blind score must be an integer from 1 to 10") from None
-
-    text = raw.strip()
-    if not BLIND_SCORE_RE.fullmatch(text):
-        raise ValueError("Blind score must be an integer from 1 to 10")
-    return int(text)
-
-
-def cmd_prepare(args: argparse.Namespace, blind_score: int) -> None:
+def cmd_prepare(args: argparse.Namespace) -> None:
     if not SAFE_SESSION_ID_RE.fullmatch(args.session_id):
         raise ValueError("Unsafe session ID")
 
@@ -103,7 +88,6 @@ def cmd_prepare(args: argparse.Namespace, blind_score: int) -> None:
         binding = read_json(target)
         if any(binding.get(k) != v for k, v in identity.items()):
             raise ValueError("Existing close binding belongs to a different runtime or transcript")
-        # Preserve the original blind score on retries.
         print(target)
         return
 
@@ -126,7 +110,7 @@ def cmd_prepare(args: argparse.Namespace, blind_score: int) -> None:
     binding = json.loads(output)
     if any(binding.get(k) != v for k, v in identity.items()):
         raise ValueError("Extractor identity does not match the requested session")
-    binding.update(identity, blind_fwc=blind_score)
+    binding.update(identity)
     save_json_atomic(target, binding)
     print(target)
 
@@ -190,17 +174,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
-    # Disable option abbreviation so --blind-score cannot match --blind-score-file.
-    prep = sub.add_parser("prepare", allow_abbrev=False)
+    prep = sub.add_parser("prepare")
     prep.add_argument("--runtime", choices=RUNTIMES, required=True)
     prep.add_argument("--seat", required=True, help="Caller agent seat label")
     prep.add_argument("--session-id", required=True)
     prep.add_argument("--transcript", required=True)
-    prep.add_argument(
-        "--blind-score-file",
-        required=True,
-        help="Path to a private file holding the silent blind FW-C (1-10)",
-    )
 
     seal_cmd = sub.add_parser("seal")
     seal_cmd.add_argument("--binding", required=True)
@@ -211,15 +189,12 @@ def main() -> None:
     if not SAFE_SESSION_ID_RE.fullmatch(sid):
         raise ValueError("Unsafe session ID")
 
-    # Read and validate the blind score before acquiring the lock so bad input never holds it.
-    blind_score = read_blind_score(args.blind_score_file) if args.command == "prepare" else None
-
     lock_path = state_root() / "closing-time-cli" / f"{sid}.lock"
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     with lock_path.open("a", encoding="utf-8") as lock_handle:
         fcntl.flock(lock_handle, fcntl.LOCK_EX)
         if args.command == "prepare":
-            cmd_prepare(args, blind_score)
+            cmd_prepare(args)
         else:
             cmd_seal(args, read_json(Path(args.binding)))
 
