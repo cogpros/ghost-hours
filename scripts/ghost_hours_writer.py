@@ -199,7 +199,7 @@ def validate_session_entry(entry: dict) -> None:
 
     entry_type = entry["type"]
     if entry_type not in SESSION_TYPES:
-        raise ValidationError(f"Invalid type: {entry_type}. Must be one of {SESSION_TYPES}.")
+        raise ValidationError(f"Invalid type. Must be one of {SESSION_TYPES}.")
 
     if entry.get("entry_class") not in ENTRY_CLASSES:
         raise ValidationError(f"Invalid entry_class: {entry.get('entry_class')}")
@@ -215,11 +215,11 @@ def validate_session_entry(entry: dict) -> None:
     if entry_type == "unlock" and not subtype:
         raise ValidationError("unlock entries require a subtype (restoration|bypass|augmentation).")
     if subtype and subtype not in SUBTYPES:
-        raise ValidationError(f"Invalid subtype: {subtype}")
+        raise ValidationError(f"Invalid subtype. Must be one of {SUBTYPES}.")
 
     fwc_source = entry.get("fwc_source")
     if fwc_source is not None and fwc_source not in FWC_SOURCES:
-        raise ValidationError(f"Invalid fwc_source: {fwc_source}")
+        raise ValidationError(f"Invalid fwc_source. Must be one of {FWC_SOURCES}.")
 
     if entry.get("fwc") is not None:
         _validate_score(entry["fwc"], "FW-C")
@@ -246,7 +246,7 @@ def validate_session_entry(entry: dict) -> None:
 
     gh_confidence = entry.get("gh_confidence")
     if gh_confidence is not None and gh_confidence not in CONFIDENCE_LEVELS:
-        raise ValidationError(f"Invalid gh_confidence: {gh_confidence}")
+        raise ValidationError(f"Invalid gh_confidence. Must be one of {CONFIDENCE_LEVELS}.")
 
     if entry.get("backlog_months") is not None:
         bm = entry["backlog_months"]

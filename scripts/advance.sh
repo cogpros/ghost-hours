@@ -164,13 +164,11 @@ if (mode == "--blind-score-file") != (step == "summary"):
         print(f"ERROR: --blind-score-file belongs to the summary step; this is the {step} step")
     sys.exit(1)
 
-# Reject silent-score tokens passed via --answer after summary so they can never be
-# echoed by an error message or stored as fwc, note, backlog, or desc.
+# Reject silent-score values passed via --answer after summary so they can never be
+# echoed by an error message or stored as fwc, note, backlog, or desc, while still
+# allowing ordinary notes or summaries that merely name a flag or field.
 SILENT_SCORE_ANSWER_RE = re.compile(
-    r"""(?:^|[\s,;(\[{"'])(?:--)?(?:fwc[-_](?:eom|agent)|blind[-_]score(?:[-_]file)?)"""
-    r"""(?:\s*[=:]\s*\S*|\s+(?:10|[1-9])\b|\s*$)"""
-    r"""|(?:^|[\s,;(\[{"'])--(?:fwc[-_](?:eom|agent)|blind[-_]score(?:[-_]file)?)(?:\s|$)"""
-    r"""|(?:^|[\s,;(\[{"'])blind[-_]score[-_]file(?:\s|$)""",
+    r"""\b(?:fwc[-_](?:eom|agent)|blind[-_]score(?:[-_]file)?)[\s=:]+["']?(?:10|[1-9])\b""",
     re.IGNORECASE,
 )
 

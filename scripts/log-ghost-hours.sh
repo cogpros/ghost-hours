@@ -72,7 +72,7 @@ while [[ $# -gt 0 ]]; do
       shift 2
       ;;
     --blind-score-file=*)
-      # A mistyped score like --blind-score-file=9 must not reach the catch-all echo.
+      # Kept separate from the generic refusal so callers get guidance to use the file form.
       echo "Error: --blind-score-file does not accept '=' syntax. Write the silent score to a private file and pass --blind-score-file <path>." >&2
       exit 1
       ;;
@@ -198,8 +198,11 @@ try:
         changes["fwc_eom"] = w.read_blind_score(blind_score_file)
     if fwc_source:
         changes["fwc_source"] = fwc_source
-except ValueError as exc:
-    print(f"Error: Invalid numeric amendment value: {exc}", file=sys.stderr)
+except ValueError:
+    print(
+        "Error: Invalid numeric value for --fwc, --hugr, --gh, or --backlog.",
+        file=sys.stderr,
+    )
     sys.exit(1)
 except w.GhostHoursError as exc:
     print(f"Error: {exc}", file=sys.stderr)
@@ -299,8 +302,8 @@ if from_state:
     except OSError as exc:
         print(f"Error: Failed to read state file: {exc.strerror}", file=sys.stderr)
         sys.exit(1)
-    except json.JSONDecodeError as exc:
-        print(f"Error: Failed to parse state file: {exc.msg}", file=sys.stderr)
+    except ValueError:
+        print("Error: Failed to parse state file.", file=sys.stderr)
         sys.exit(1)
 
     if not type_ and state.get("type"):
@@ -363,7 +366,13 @@ try:
         fwc_source=fwc_source or None,
     )
     result = w.log_entry(entry)
-except (ValueError, w.GhostHoursError) as exc:
+except ValueError:
+    print(
+        "Error: Invalid numeric value for --fwc, --hugr, --gh, or --backlog.",
+        file=sys.stderr,
+    )
+    sys.exit(1)
+except w.GhostHoursError as exc:
     print(f"Error: {exc}", file=sys.stderr)
     sys.exit(1)
 

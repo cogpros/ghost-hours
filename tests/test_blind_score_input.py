@@ -297,7 +297,7 @@ class BlindScoreInputTests(unittest.TestCase):
         # Walk every post-summary step; at each step, refuse silent-score forms without echo or state change.
         journey = (
             ("fwc", "6", ("maybe-77", "0", "11", "-9", "agent=9")),
-            ("note", "Solid step forward", ()),
+            ("note", "Added --blind-score-file to the log script", ()),
             ("type", "no", ("maybe-77",)),
             ("subtype_restore", "no", ("maybe-77",)),
             ("subtype_bypass", "yes", ()),
@@ -305,7 +305,7 @@ class BlindScoreInputTests(unittest.TestCase):
             ("gh_sanity", "yes", ()),
             ("gh_confidence", "high", ()),
             ("backlog", "2", ("agent=9", "-3")),
-            ("desc", "Stopped fwc_eom from printing in error messages", ()),
+            ("desc", "Stopped printing fwc_eom", ()),
             ("log", "logged", ()),
             ("done", None, ()),
         )
@@ -316,6 +316,7 @@ class BlindScoreInputTests(unittest.TestCase):
             "--blind-score=9",
             "--blind-score-file=9",
             "(fwc_eom=9)",
+            "`fwc_eom=9`",
             "gh=60,human=20,fwc_eom=9",
         )
         for step_name, valid_answer, bad_answers in journey:
@@ -350,9 +351,18 @@ class BlindScoreInputTests(unittest.TestCase):
         logged = self.rows()[0]
         self.assertEqual(logged["fwc"], 6)
         self.assertEqual(logged["fwc_eom"], 9)
-        self.assertEqual(logged["note"], "Solid step forward")
+        self.assertEqual(logged["note"], "Added --blind-score-file to the log script")
         self.assertEqual(logged["backlog_months"], 2.0)
-        self.assertEqual(logged["desc"], "Stopped fwc_eom from printing in error messages")
+        self.assertEqual(logged["desc"], "Stopped printing fwc_eom")
+
+        # Ordinary text naming blind_score_file without a score is also accepted as a note.
+        self.ok(ADVANCE_SH, "--reset")
+        self.ok(ADVANCE_SH, "--start")
+        self.ok(ADVANCE_SH, "--blind-score-file", self.score_file())
+        self.ok(ADVANCE_SH, "--answer", "6")
+        self.ok(ADVANCE_SH, "--answer", "Documented blind_score_file handling")
+        state = json.loads(self.state_file.read_text(encoding="utf-8"))
+        self.assertEqual(state["note"], "Documented blind_score_file handling")
 
     def test_amend_missing_session_id_and_missing_option_values_do_not_echo_or_store(self) -> None:
         """Source: review follow-up requiring log-ghost-hours.sh --amend with a missing session id not to echo a mistyped score or flag."""
@@ -403,6 +413,9 @@ class BlindScoreInputTests(unittest.TestCase):
         self.log_path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
         before = self.log_path.read_bytes()
 
+        bad_utf8_state = self.root / "bad-utf8-state.json"
+        bad_utf8_state.write_bytes(b"\xff\xfe{\"step\": \"log\"}\n")
+
         cases = (
             ("amend --blind-score-file=9", ("--amend", "--blind-score-file=9"), ("9", "blind-score-file")),
             ("amend --blind-score=9", ("--amend", "--blind-score=9"), ("9", "blind-score")),
@@ -416,6 +429,23 @@ class BlindScoreInputTests(unittest.TestCase):
             ("hugr missing value before flag", ("--type", "speed", "--hugr", "--blind-score-file=9", "--gh", "60", "--desc", "x"), ("9", "blind-score-file")),
             ("desc missing value before flag", ("--type", "speed", "--hugr", "20", "--gh", "60", "--desc", "--blind-score-file=9"), ("9", "blind-score-file")),
             ("from-state fwc_eom=9", ("--from-state", "fwc_eom=9"), ("9", "fwc_eom")),
+            ("from-state non-utf8", ("--from-state", str(bad_utf8_state)), ("Traceback", "bad-utf8-state")),
+            ("direct numeric --fwc fwc_eom=9", ("--type", "speed", "--hugr", "20", "--gh", "60", "--desc", "x", "--fwc", "fwc_eom=9"), ("9", "fwc_eom")),
+            ("direct numeric --hugr fwc_eom=9", ("--type", "speed", "--hugr", "fwc_eom=9", "--gh", "60", "--desc", "x"), ("9", "fwc_eom")),
+            ("direct numeric --gh fwc_eom=9", ("--type", "speed", "--hugr", "20", "--gh", "fwc_eom=9", "--desc", "x"), ("9", "fwc_eom")),
+            ("direct numeric --backlog fwc_eom=9", ("--type", "speed", "--hugr", "20", "--gh", "60", "--desc", "x", "--backlog", "fwc_eom=9"), ("9", "fwc_eom")),
+            ("amend numeric --fwc fwc_eom=9", ("--amend", "aaaaaaaa", "--fwc", "fwc_eom=9"), ("9", "fwc_eom")),
+            ("amend numeric --hugr fwc_eom=9", ("--amend", "aaaaaaaa", "--hugr", "fwc_eom=9"), ("9", "fwc_eom")),
+            ("amend numeric --gh fwc_eom=9", ("--amend", "aaaaaaaa", "--gh", "fwc_eom=9"), ("9", "fwc_eom")),
+            ("amend numeric --backlog fwc_eom=9", ("--amend", "aaaaaaaa", "--backlog", "fwc_eom=9"), ("9", "fwc_eom")),
+            ("direct choice --type fwc_eom=9", ("--type", "fwc_eom=9", "--hugr", "20", "--gh", "60", "--desc", "x"), ("9", "fwc_eom")),
+            ("direct choice --subtype fwc_eom=9", ("--type", "unlock", "--subtype", "fwc_eom=9", "--hugr", "20", "--gh", "60", "--desc", "x"), ("9", "fwc_eom")),
+            ("direct choice --confidence fwc_eom=9", ("--type", "speed", "--confidence", "fwc_eom=9", "--hugr", "20", "--gh", "60", "--desc", "x"), ("9", "fwc_eom")),
+            ("direct choice --fwc-source fwc_eom=9", ("--type", "speed", "--hugr", "20", "--gh", "60", "--desc", "x", "--fwc", "6", "--fwc-source", "fwc_eom=9"), ("9", "fwc_eom")),
+            ("amend choice --type fwc_eom=9", ("--amend", "aaaaaaaa", "--type", "fwc_eom=9"), ("9", "fwc_eom")),
+            ("amend choice --subtype fwc_eom=9", ("--amend", "aaaaaaaa", "--type", "unlock", "--subtype", "fwc_eom=9"), ("9", "fwc_eom")),
+            ("amend choice --confidence fwc_eom=9", ("--amend", "aaaaaaaa", "--confidence", "fwc_eom=9"), ("9", "fwc_eom")),
+            ("amend choice --fwc-source fwc_eom=9", ("--amend", "aaaaaaaa", "--fwc-source", "fwc_eom=9"), ("9", "fwc_eom")),
         )
         for label, argv, forbidden in cases:
             with self.subTest(case=label):
