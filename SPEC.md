@@ -268,6 +268,7 @@ Local allow-listed de-identified export via `scripts/ghost-hours-share.sh`:
 
 ```text
 ghost-hours/
+  AGENTS.md                    # Rules for agents working in this repository
   SKILL.md                     # Core /ghost-hours agent instructions
   README.md                    # Public overview, generated snapshot, limitations, citation
   SPEC.md                      # This specification
