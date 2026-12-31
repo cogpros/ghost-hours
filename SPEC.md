@@ -175,11 +175,11 @@ Ghost Hours logs one pair's output over time. Some questions test whether the sa
 A pilot can write rows that should not be read as ordinary measurements. A `methodology-note` takes them out of published figures without editing or deleting them:
 
 - Tag the note with `exclude-export` and at least one `exclude-window:YYYY-MM-DD..YYYY-MM-DD` (both days included).
-- `speed` and `unlock` rows with `source: "infinitary"` and a `date` inside a window are left out of `ghost-hours-share.sh`, `refresh-dataset.py`, `ghost-hours-stats.sh`, and the `/ghost-hours retro` listing, along with any retrospection of those rows. Rows from every other source stay, and so does the note.
+- `speed` and `unlock` rows with `source: "infinitary"` and a `date` inside a window are left out of `ghost-hours-share.sh`, `refresh-dataset.py`, `ghost-hours-stats.sh`, and the `/ghost-hours retro` and `/ghost-hours why` listings, along with any retrospection of those rows. Rows from every other source stay, and so does the note.
 - The export preview and the stats report print how many sessions they left out.
 - An `exclude-export` note with a missing, malformed, or reversed window, or an `infinitary` session whose date cannot be read while an exclusion window is active, stops the export and the report with an error, so a mistyped tag or date cannot publish excluded rows. Nothing is written.
 
-`split_export_excluded()` in `scripts/ghost_hours_writer.py` applies the rule for all four.
+`split_export_excluded()` in `scripts/ghost_hours_writer.py` applies the rule for all five.
 
 ### Regime R6: Card Time (from 2026-12-26)
 
@@ -240,8 +240,8 @@ Guided logging flow driven by `scripts/advance.sh` (one question per message):
    User selects GH; ratio > 25x triggers "That's a [N]x ratio. Does that feel right?"
    "How confident is that estimate? (low / medium / high)" -> gh_confidence (writer forces "review" above 25x)
 6. "How long was this waiting? (months, or 0 if new)" -> backlog_months (decimals accepted)
-7. Agent passes concise desc (<= 280 chars) to advance.sh, logs via log-ghost-hours.sh --from-state,
-   and closes state with advance.sh --answer "logged".
+7. Agent passes concise desc (<= 280 chars) to advance.sh, then log-ghost-hours.sh --from-state
+   logs the row and finishes the flow.
 ```
 
 - The silent score enters only through a private file: `advance.sh --blind-score-file <path>` at the summary step, or `log-ghost-hours.sh --blind-score-file <path>` for direct logging and `--amend`. Both refuse it as a command-line value and never repeat what they refused, because shell history and process lists would show it before retro.

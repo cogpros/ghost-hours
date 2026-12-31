@@ -194,6 +194,22 @@ class AmendmentTests(ScriptTestCase):
                 self.ok(LOG_SH, "--amend", SID, *change)
                 self.assertEqual(self.resolved()["gh_confidence"], expected)
 
+    def test_a_mistyped_confidence_is_refused_above_25x_too(self) -> None:
+        self.write_log(session())
+        before = self.log_path.read_bytes()
+        high = ("--hugr", "10", "--gh", "600", "--confidence", "fwc_eom=9")
+        for args in (("--amend", SID, *high), ("--type", "speed", "--desc", "Fixed the export script", *high)):
+            with self.subTest(args=args):
+                self.assertIn("Invalid gh_confidence", self.refused(LOG_SH, *args))
+                self.assertEqual(self.log_path.read_bytes(), before)
+
+    def test_only_look_backs_and_score_changes_depend_on_the_older_rows(self) -> None:
+        """Source: review of this change; reading the whole log on every write let one bad line block them all."""
+        self.log_path.write_bytes(b"\xff\xfe damaged line\n")
+        writer.log_entry(session(), self.log_path)
+        writer.log_entry(writer.build_amendment_entry(SID, {"gh_mins": 200}), self.log_path)
+        self.assertEqual(len(self.log_path.read_bytes().splitlines()), 3)
+
     def test_a_look_back_locks_both_scores_and_nothing_else(self) -> None:
         self.write_log(session(), session("55555555-5555-4555-8555-555555555555"))
         writer.log_entry(writer.build_retrospection_entry(SID, 4), self.log_path)
@@ -319,10 +335,10 @@ class AdvanceAnswerTests(ScriptTestCase):
                 self.assertIsNone(self.answer("note", skip)["note"])
 
     def test_felt_weight(self) -> None:
-        for text, score in (("7", 7), ("about 8/10", 8), ("6-7", 6)):
+        for text, score in (("7", 7), ("about 8/10", 8), ("6-7", 6), ("hmm...7", 7)):
             with self.subTest(text=text):
                 self.assertEqual(self.answer("fwc", text)["fwc"], score)
-        self.assert_refused("fwc", "maybe -4", "minus 4", "7.5")
+        self.assert_refused("fwc", "maybe -4", "minus 4", "7.5", ".5", "about .8")
 
     def test_backlog(self) -> None:
         cases = (

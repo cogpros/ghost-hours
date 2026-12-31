@@ -155,9 +155,7 @@ bash "[skill_dir]/scripts/log-ghost-hours.sh" \
   [--tags "tag1,tag2"] [--project name]
 ```
 
-Then finish the state machine with `bash "[skill_dir]/scripts/advance.sh" --answer "logged"`.
-
-`--from-state` works only at the `log` step and clears the state once the row is written, so each flow logs one row. If it says the flow is not at its log step, the entry is already logged or a question is still open: check the log, and never re-enter the entry with flags. If the row was refused, the state is kept: fix the cause and run it again.
+This also finishes the state machine. `--from-state` works only at the `log` step and clears the state once the row is written, so each flow logs one row. If it says the flow is not at its log step, the entry is already logged or a question is still open: check the log, and never re-enter the entry with flags. If the row was refused, the state is kept: fix the cause and run it again.
 
 For direct non-interactive logging without `advance.sh`:
 
@@ -268,7 +266,7 @@ Step 4 (event_label = "TBI"):
   "Could you have learned to do this before TBI?" -> User: Yes -> subtype = "bypass", tag = "tbi-recovery"
 Step 5: Agent estimates 6-10 hours -> User: 6 hours (gh=360, human=45, 8.0x) -> Confidence: high
 Step 6: "How long was this waiting? (months, or 0 if new)" -> User: 2
-Step 7: advance.sh --answer "<desc>", then log-ghost-hours.sh --from-state --source claude-cli, then advance.sh --answer "logged".
+Step 7: advance.sh --answer "<desc>", then log-ghost-hours.sh --from-state --source claude-cli, which logs the row and finishes the flow.
 ```
 
 Scorecard verification: see `references/output-scorecard.md`.

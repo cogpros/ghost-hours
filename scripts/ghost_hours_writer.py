@@ -183,6 +183,11 @@ def _validate_score(value, label: str) -> None:
         raise ValidationError(f"{label} must be an integer 1-10, got {value!r}")
 
 
+def _validate_confidence(value) -> None:
+    if value is not None and value not in CONFIDENCE_LEVELS:
+        raise ValidationError(f"Invalid gh_confidence. Must be one of {CONFIDENCE_LEVELS}.")
+
+
 def validate_session_entry(entry: dict) -> None:
     """Validate a session entry dict against the public Ghost Hours v1.0 contract."""
     required = (
@@ -248,9 +253,7 @@ def validate_session_entry(entry: dict) -> None:
                 f"note exceeds {MAX_NOTE_LENGTH} chars ({len(note)}). Shorten it."
             )
 
-    gh_confidence = entry.get("gh_confidence")
-    if gh_confidence is not None and gh_confidence not in CONFIDENCE_LEVELS:
-        raise ValidationError(f"Invalid gh_confidence. Must be one of {CONFIDENCE_LEVELS}.")
+    _validate_confidence(entry.get("gh_confidence"))
 
     if entry.get("backlog_months") is not None:
         bm = entry["backlog_months"]
@@ -332,6 +335,8 @@ def complete_amendment_changes(target: dict, changes: dict) -> dict:
     completed = dict(changes)
     if completed.get("fwc") is not None:
         completed.setdefault("fwc_source", "operator")
+    # Before "review" can replace it, so a mistyped confidence is refused at any ratio.
+    _validate_confidence(completed.get("gh_confidence"))
     # Untouched rows older than the review rule keep their confidence when only their text changes.
     if {"human_mins", "gh_mins", "gh_confidence"} & completed.keys():
         merged = {**target, **completed}
@@ -374,7 +379,7 @@ def validate_amendment_changes(target: dict, changes: dict) -> None:
     refuse_agent_score(merged)
 
 
-def refuse_after_retrospection(entry: dict, logged: list[dict]) -> None:
+def refuse_after_retrospection(entry: dict, log_path: Path) -> None:
     """Refuse a second FW-R, or a changed FW-C or fwc_eom, once a session has its retrospection.
 
     Retro shows both earlier scores, so anything recorded after it is no longer blind.
@@ -385,6 +390,7 @@ def refuse_after_retrospection(entry: dict, logged: list[dict]) -> None:
     if entry_type != "retrospection" and not changes_score:
         return
     sid = entry.get("session_id")
+    logged = _parse_log(log_path) if log_path.exists() else []
     if not any(row.get("type") == "retrospection" and row.get("session_id") == sid for row in logged):
         return
     if changes_score:
@@ -425,7 +431,7 @@ def _lock_and_append(filepath: Path, entry: dict) -> None:
     try:
         if sys.platform == "win32":
             # msvcrt locks are mandatory, so the log cannot be read back while one is held.
-            refuse_after_retrospection(entry, _parse_log(target) if target.exists() else [])
+            refuse_after_retrospection(entry, target)
             fd = os.open(str(target), os.O_WRONLY | os.O_APPEND | os.O_CREAT)
             try:
                 msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
@@ -440,7 +446,7 @@ def _lock_and_append(filepath: Path, entry: dict) -> None:
                 fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
                 try:
                     # Under the lock, so two retrospections at once cannot both pass.
-                    refuse_after_retrospection(entry, _parse_log(target))
+                    refuse_after_retrospection(entry, target)
                     handle.write(json_line + "\n")
                     handle.flush()
                 finally:
@@ -518,6 +524,8 @@ def build_session_entry(
     if project:
         entry["project"] = project
 
+    # Before "review" can replace it, so a mistyped confidence is refused at any ratio.
+    _validate_confidence(entry.get("gh_confidence"))
     if needs_review(int(human_mins), int(gh_mins)):
         entry["gh_confidence"] = "review"
 

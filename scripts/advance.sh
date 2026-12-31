@@ -257,7 +257,8 @@ elif step == "fwc":
     if "=" in answer or answer.lstrip().startswith("-") or NEGATIVE_RE.search(answer):
         print("ERROR: Expected number 1-10")
         sys.exit(1)
-    m = re.search(r"\d+(?:\.\d+)?", answer)
+    # A lone leading dot is a decimal (.5); the dots in "hmm...7" are not.
+    m = re.search(r"\d+(?:\.\d+)?|(?<!\.)\.\d+", answer)
     if not m or "." in m.group(0):
         print("ERROR: Expected number 1-10")
         sys.exit(1)
