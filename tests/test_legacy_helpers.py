@@ -51,8 +51,8 @@ class SweepTests(Scratch):
         path.write_text(text)
         os.utime(path, (SETTLED, SETTLED))
 
-    def sweep(self, repo_column='~/notes', mode='worker'):
-        (self.skill / 'config/sweep-paths.conf').write_text(f'{repo_column} | *.md | false\n')
+    def sweep(self, repo_column='~/notes', mode='worker', end='\n'):
+        (self.skill / 'config/sweep-paths.conf').write_text(f'{repo_column} | *.md | false{end}')
         result = subprocess.run(['bash', str(self.skill / 'scripts/sweep.sh'), mode, 'tag'],
                                 env=self.env, cwd=self.root, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -98,6 +98,19 @@ class SweepTests(Scratch):
         self.patterns.write_text('api_key\nAWS_SECRET')
         self.add('key.md', 'AWS_SECRET=example\n')
         self.assert_blocked(self.sweep(), 'secret-scan blocked commit')
+
+    def test_scanner_reads_every_named_file(self):
+        for name in ('last.md', '-dash.md', 'charset=binary.md'):
+            with self.subTest(name=name):
+                self.add(name, 'AWS_ACCESS_KEY_ID=example\n')
+                result = subprocess.run(['bash', str(self.skill / 'scripts/secret-scan.sh')], input=name,
+                                        env=self.env, cwd=self.repo, capture_output=True, text=True)
+                self.assertEqual((result.returncode, result.stderr), (1, ''))
+                self.assertIn(f'{name}:1:AWS_ACCESS_KEY_ID', result.stdout)
+
+    def test_last_repo_without_a_newline_is_swept(self):
+        self.add('day.md', 'Planted the garlic.\n')
+        self.assertIn('1 new file(s) auto-committed', self.sweep(end=''))
 
     def test_repo_path_with_a_space_is_swept_and_pushed(self):
         repo = self.make_repo('field notes')

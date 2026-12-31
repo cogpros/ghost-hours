@@ -38,6 +38,7 @@ class BuzzFactsTests(unittest.TestCase):
                     'FIXTURE': str(self.fixture), 'CALLS': str(self.calls),
                     'CLOSING_TIME_STATE': str(self.root / 'state')}
         self.env.pop('BUZZ_OPERATOR_PUBKEY', None)
+        self.env.pop('BUZZ_WORK_LOGS_DIR', None)
         self.data = {'channels': [{'channel_id': 'channel-a', 'name': 'example'}],
                      'messages': [
                          {'id': 'root-event', 'pubkey': 'human-key', 'created_at': 1788523200, 'content': 'Root', 'tags': []},

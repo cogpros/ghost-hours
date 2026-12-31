@@ -67,7 +67,7 @@ if [ "$MODE" = "worker" ]; then
         exit 1
     }
 
-    while IFS='|' read -r repo_raw globs_raw gitnexus_raw <&3; do
+    while IFS='|' read -r repo_raw globs_raw gitnexus_raw <&3 || [ -n "$repo_raw" ]; do
         # skip comments / blanks
         [[ "$repo_raw" =~ ^[[:space:]]*# ]] && continue
         [[ -z "${repo_raw// }" ]] && continue
@@ -302,7 +302,7 @@ fi
 # -----------------------------------------------------------------------------
 if [ "$MODE" = "push" ]; then
     [ -f "$CONFIG" ] || { echo "[error] no config at $CONFIG" >&2; exit 1; }
-    while IFS='|' read -r repo_raw globs_raw gitnexus_raw <&3; do
+    while IFS='|' read -r repo_raw globs_raw gitnexus_raw <&3 || [ -n "$repo_raw" ]; do
         [[ "$repo_raw" =~ ^[[:space:]]*# ]] && continue
         [[ -z "${repo_raw// }" ]] && continue
         REPO=$(repo_path "$repo_raw")

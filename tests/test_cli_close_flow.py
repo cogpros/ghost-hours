@@ -164,6 +164,14 @@ class CloseFlowTests(unittest.TestCase):
                                  '--fact-sheet', self.sheet))
         self.assertTrue(json.loads(self.binding.read_text())['event_emitted'])
 
+    def test_interrupted_grok_session_prepares_and_seals(self):
+        """Source: the owner's ask that an interrupted Grok session can still be closed."""
+        path = fixtures.ExtractorTests.interrupted_grok(self)
+        self.assert_ok(self.call('prepare', '--runtime', 'grok', '--seat', 'assistant-c',
+                                 '--session-id', SID, '--transcript', path))
+        self.assert_ok(self.seal())
+        self.assertEqual(json.loads(self.marker.read_text())['session_id'], SID)
+
     def mark(self, *args):
         return subprocess.run(['bash', str(SCRIPT.with_name('mark-closed.sh')), *args],
                               env=self.env, capture_output=True, text=True)

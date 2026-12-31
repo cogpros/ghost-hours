@@ -177,7 +177,7 @@ class ExtractorTests(unittest.TestCase):
 
     def interrupted_grok(self, *after):
         """The record order Grok Build writes when it is stopped mid-turn, with no turn_ended."""
-        path = self.grok()
+        path = ExtractorTests.grok(self)
         write_jsonl(path.with_name('events.jsonl'), [
             {'type': 'turn_started', 'ts': T0},
             {'type': 'loop_started', 'ts': '2026-09-04T12:00:01Z'},

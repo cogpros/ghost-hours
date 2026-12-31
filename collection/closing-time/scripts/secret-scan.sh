@@ -31,15 +31,15 @@ fi
 
 HITS=0
 ERRORS=0
-while IFS= read -r file; do
+while IFS= read -r file || [ -n "$file" ]; do
     [ -z "$file" ] && continue
-    if [ ! -f "$file" ]; then
+    if [ ! -f "$file" ] || [ ! -r "$file" ]; then
         echo "error: cannot scan $file" >&2
         ERRORS=$((ERRORS + 1))
         continue
     fi
-    # Skip binary files
-    file --mime "$file" 2>/dev/null | grep -q "charset=binary" && continue
+    # Skip binary files. -b keeps the name out of the output being matched.
+    file -b --mime -- "$file" 2>/dev/null | grep -q "charset=binary" && continue
 
     for pattern in "${PATTERNS[@]}"; do
         # -e: a pattern such as the private-key header starts with dashes.
