@@ -38,9 +38,12 @@ PROJECT=""
 AMEND=""
 FROM_STATE=""
 STATE_FILE=""
+UNRECOGNIZED_ARG_ERROR="Error: Unrecognized argument; refused without repeating it."
 
 require_val() {
-  if [[ $# -lt 2 ]]; then
+  # Reject a missing value or a following --flag so an omitted value cannot swallow
+  # a mistyped score flag like --blind-score-file=9 into another field or error echo.
+  if [[ $# -lt 2 || "$2" == --* ]]; then
     echo "Error: $1 requires a value." >&2
     exit 1
   fi
@@ -80,7 +83,15 @@ while [[ $# -gt 0 ]]; do
     --fwc-source)          require_val "$@"; FWC_SOURCE="$2"; shift 2 ;;
     --note)                require_val "$@"; NOTE="$2"; shift 2 ;;
     --project)             require_val "$@"; PROJECT="$2"; shift 2 ;;
-    --amend)               require_val "$@"; AMEND="$2"; shift 2 ;;
+    --amend)
+      require_val "$@"
+      if [[ -z "$2" || "$2" == -* ]]; then
+        echo "Error: --amend requires a session id." >&2
+        exit 1
+      fi
+      AMEND="$2"
+      shift 2
+      ;;
     --from-state)
       FROM_STATE="1"
       if [[ $# -ge 2 && "${2:-}" != --* ]]; then
@@ -92,7 +103,7 @@ while [[ $# -gt 0 ]]; do
       fi
       ;;
     *)
-      echo "Unknown arg: $1" >&2
+      echo "$UNRECOGNIZED_ARG_ERROR" >&2
       exit 1
       ;;
   esac
@@ -135,13 +146,13 @@ matches = [
     and str(e.get("session_id", "")).startswith(session_prefix)
 ]
 if not matches:
-    print(f"Error: No session found matching prefix '{session_prefix}'", file=sys.stderr)
+    print("Error: No session found matching the given session id prefix.", file=sys.stderr)
     sys.exit(1)
 
 unique_sids = list(dict.fromkeys(e["session_id"] for e in matches))
 if len(unique_sids) > 1:
     print(
-        f"Error: Prefix '{session_prefix}' matches multiple sessions ({len(unique_sids)}). "
+        f"Error: The given session id prefix matches multiple sessions ({len(unique_sids)}). "
         "Provide a longer session_id prefix.",
         file=sys.stderr,
     )
@@ -285,8 +296,11 @@ if from_state:
     try:
         with open(state_file, "r", encoding="utf-8") as handle:
             state = json.load(handle)
-    except Exception as exc:
-        print(f"Error: Failed to read state file '{state_file}': {exc}", file=sys.stderr)
+    except OSError as exc:
+        print(f"Error: Failed to read state file: {exc.strerror}", file=sys.stderr)
+        sys.exit(1)
+    except json.JSONDecodeError as exc:
+        print(f"Error: Failed to parse state file: {exc.msg}", file=sys.stderr)
         sys.exit(1)
 
     if not type_ and state.get("type"):

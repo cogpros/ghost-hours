@@ -24,6 +24,30 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 RUNTIMES = ("agy", "claude", "codex", "grok")
 SAFE_SESSION_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,159}")
+UNRECOGNIZED_ARG_ERROR = "Error: Unrecognized argument; refused without repeating it."
+
+
+class _NoEchoArgumentParser(argparse.ArgumentParser):
+    """Refuse unrecognized or invalid CLI tokens without echoing them.
+
+    A silent score mistyped as an option or choice must not print before retro.
+    Disabling allow_abbrev also prevents prefix-match errors from echoing the token.
+    """
+
+    def __init__(self, *args, **kwargs) -> None:
+        kwargs.setdefault("allow_abbrev", False)
+        super().__init__(*args, **kwargs)
+
+    def error(self, message: str) -> None:
+        if (
+            message.startswith("unrecognized arguments:")
+            or "invalid choice:" in message
+            or "ignored explicit argument" in message
+            or message.startswith("ambiguous option:")
+        ):
+            self.exit(2, f"{UNRECOGNIZED_ARG_ERROR}\n")
+        self.print_usage(sys.stderr)
+        self.exit(2, f"{self.prog}: error: {message}\n")
 
 
 def read_json(path: Path) -> dict:
@@ -171,7 +195,7 @@ def cmd_seal(args: argparse.Namespace, binding: dict) -> None:
 
 def main() -> None:
     os.umask(0o077)
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = _NoEchoArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
     prep = sub.add_parser("prepare")

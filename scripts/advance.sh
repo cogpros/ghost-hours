@@ -10,14 +10,28 @@ set -euo pipefail
 STATE_FILE="${GHOST_HOURS_STATE_FILE:-$HOME/.claude/state/ghost-hours/current.json}"
 CONFIG_FILE="$HOME/.ghost-hours/config.json"
 WRITER="$(cd "$(dirname "$0")" && pwd)/ghost_hours_writer.py"
+UNRECOGNIZED_ARG_ERROR="Error: Unrecognized argument; refused without repeating it."
 
-if [[ "${1:-}" == "--reset" ]]; then
+if [[ $# -eq 0 ]]; then
+  echo 'ERROR: Usage: advance.sh [--reset | --start | --blind-score-file path | --answer "response"]' >&2
+  exit 1
+fi
+
+if [[ "$1" == "--reset" ]]; then
+  if [[ $# -ne 1 ]]; then
+    echo "$UNRECOGNIZED_ARG_ERROR" >&2
+    exit 1
+  fi
   rm -f "$STATE_FILE"
   echo "STATE_RESET"
   exit 0
 fi
 
-if [[ "${1:-}" == "--start" ]]; then
+if [[ "$1" == "--start" ]]; then
+  if [[ $# -ne 1 ]]; then
+    echo "$UNRECOGNIZED_ARG_ERROR" >&2
+    exit 1
+  fi
   mkdir -p "$(dirname "$STATE_FILE")"
   python3 - "$STATE_FILE" <<'PYEOF'
 import json
@@ -49,13 +63,23 @@ PYEOF
   exit 0
 fi
 
-MODE="${1:-}"
+MODE="$1"
 if [[ "$MODE" != "--answer" && "$MODE" != "--blind-score-file" ]]; then
-  echo 'ERROR: Usage: advance.sh [--reset | --start | --blind-score-file path | --answer "response"]' >&2
+  echo "$UNRECOGNIZED_ARG_ERROR" >&2
   exit 1
 fi
 
-ANSWER="${2:-}"
+if [[ $# -lt 2 ]]; then
+  echo "Error: $MODE requires a value." >&2
+  exit 1
+fi
+
+if [[ $# -gt 2 ]]; then
+  echo "$UNRECOGNIZED_ARG_ERROR" >&2
+  exit 1
+fi
+
+ANSWER="$2"
 
 python3 - "$STATE_FILE" "$CONFIG_FILE" "$MODE" "$ANSWER" "$WRITER" <<'PYEOF'
 import importlib.util
@@ -140,6 +164,24 @@ if (mode == "--blind-score-file") != (step == "summary"):
         print(f"ERROR: --blind-score-file belongs to the summary step; this is the {step} step")
     sys.exit(1)
 
+# Reject silent-score tokens passed via --answer after summary so they can never be
+# echoed by an error message or stored as fwc, note, backlog, or desc.
+SILENT_SCORE_ANSWER_RE = re.compile(
+    r"""(?:^|[\s,;(\[{"'])(?:--)?(?:fwc[-_](?:eom|agent)|blind[-_]score(?:[-_]file)?)"""
+    r"""(?:\s*[=:]\s*\S*|\s+(?:10|[1-9])\b|\s*$)"""
+    r"""|(?:^|[\s,;(\[{"'])--(?:fwc[-_](?:eom|agent)|blind[-_]score(?:[-_]file)?)(?:\s|$)"""
+    r"""|(?:^|[\s,;(\[{"'])blind[-_]score[-_]file(?:\s|$)""",
+    re.IGNORECASE,
+)
+
+if mode == "--answer" and SILENT_SCORE_ANSWER_RE.search(answer):
+    print(
+        "ERROR: Silent scores are not accepted via --answer. "
+        "Pass --blind-score-file PATH at the summary step.",
+        file=sys.stderr,
+    )
+    sys.exit(1)
+
 if step == "summary":
     spec = importlib.util.spec_from_file_location("ghost_hours_writer", writer_path)
     writer = importlib.util.module_from_spec(spec)
@@ -154,13 +196,16 @@ if step == "summary":
     emit("fwc", "How heavy was this? (1-10)")
 
 elif step == "fwc":
+    if "=" in answer or answer.lstrip().startswith("-"):
+        print("ERROR: Expected number 1-10")
+        sys.exit(1)
     m = re.search(r"\d+", answer)
     if not m:
-        print(f"ERROR: Expected number 1-10, got: {answer}")
+        print("ERROR: Expected number 1-10")
         sys.exit(1)
     score = int(m.group(0))
     if not (1 <= score <= 10):
-        print(f"ERROR: Expected number 1-10, got: {answer}")
+        print("ERROR: Expected number 1-10")
         sys.exit(1)
     state["fwc"] = score
     if score >= 5:
@@ -200,7 +245,7 @@ elif step == "type":
             save_state()
             emit("gh_estimate", "AGENT_PROVIDES_GH_RANGE")
     else:
-        print(f"ERROR: Expected yes/no, got: {answer}")
+        print("ERROR: Expected yes/no")
         sys.exit(1)
 
 elif step == "subtype_restore":
@@ -217,7 +262,7 @@ elif step == "subtype_restore":
         save_state()
         emit("subtype_bypass", f"Could you have learned to do this before {event_label}?")
     else:
-        print(f"ERROR: Expected yes/no, got: {answer}")
+        print("ERROR: Expected yes/no")
         sys.exit(1)
 
 elif step == "subtype_bypass":
@@ -235,7 +280,7 @@ elif step == "gh_estimate":
     m_gh = re.search(r"gh=(\d+)", answer)
     m_human = re.search(r"human=(\d+)", answer)
     if not m_gh or not m_human:
-        print(f"ERROR: Expected gh=MINS,human=MINS got: {answer}")
+        print("ERROR: Expected gh=MINS,human=MINS")
         sys.exit(1)
     gh_val = int(m_gh.group(1))
     human_val = int(m_human.group(1))
@@ -280,6 +325,9 @@ elif step == "gh_confidence":
     emit("backlog", "How long was this waiting? (months, or 0 if new)")
 
 elif step == "backlog":
+    if "=" in answer or answer.lstrip().startswith("-"):
+        print("ERROR: Expected backlog months (number >= 0)")
+        sys.exit(1)
     m = re.search(r"\d+(?:\.\d+)?", answer)
     if m:
         raw = m.group(0)
