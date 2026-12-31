@@ -9,11 +9,12 @@ import io
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+
+from refresh_sandbox import make_refresh_repo
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -610,18 +611,13 @@ class ShareAndRefreshScriptTests(unittest.TestCase):
         self.assertFalse(cfg_path.exists())
 
         # Sandboxed repo verifies clean --dry-run (zero writes) and full write mode.
-        sandbox = self.root / "sandbox-repo"
-        (sandbox / "scripts").mkdir(parents=True)
-        (sandbox / "dataset").mkdir()
-        for name in ("refresh-dataset.py", "ghost-hours-share.sh", "ghost_hours_writer.py"):
-            shutil.copy2(SCRIPTS / name, sandbox / "scripts" / name)
-        readme = sandbox / "README.md"
-        readme_before = (
-            "# Demo\n\n"
-            f"{refresh_mod.STATS_START}\nold stats\n{refresh_mod.STATS_END}\n\n"
-            f"{refresh_mod.DATASET_START}\nold line\n{refresh_mod.DATASET_END}\n"
+        sandbox = make_refresh_repo(
+            self.root / "sandbox-repo",
+            (refresh_mod.STATS_START, refresh_mod.STATS_END),
+            (refresh_mod.DATASET_START, refresh_mod.DATASET_END),
         )
-        readme.write_text(readme_before, encoding="utf-8")
+        readme = sandbox / "README.md"
+        readme_before = readme.read_text(encoding="utf-8")
 
         dry = subprocess.run(
             [sys.executable, str(sandbox / "scripts" / "refresh-dataset.py"), "--dry-run"],

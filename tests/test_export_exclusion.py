@@ -17,12 +17,13 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from unittest import mock
+
+from refresh_sandbox import make_refresh_repo
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -218,16 +219,12 @@ class ExportExclusionTests(unittest.TestCase):
 
     def test_refresh_publishes_no_pilot_row_or_figure(self) -> None:
         self.write_log(LOG_ROWS)
-        repo = self.root / "repo"
-        (repo / "scripts").mkdir(parents=True)
-        for name in ("refresh-dataset.py", "ghost-hours-share.sh", "ghost_hours_writer.py"):
-            shutil.copy2(SCRIPTS / name, repo / "scripts" / name)
-        readme = repo / "README.md"
-        readme.write_text(
-            f"{refresh_mod.STATS_START}\n{refresh_mod.STATS_END}\n"
-            f"{refresh_mod.DATASET_START}\n{refresh_mod.DATASET_END}\n",
-            encoding="utf-8",
+        repo = make_refresh_repo(
+            self.root / "repo",
+            (refresh_mod.STATS_START, refresh_mod.STATS_END),
+            (refresh_mod.DATASET_START, refresh_mod.DATASET_END),
         )
+        readme = repo / "README.md"
 
         result = self.run_script(sys.executable, str(repo / "scripts" / "refresh-dataset.py"))
         self.assertEqual(result.returncode, 0, result.stderr)
