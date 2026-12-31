@@ -104,6 +104,14 @@ class BuzzFactsTests(unittest.TestCase):
         self.assertIn('BUZZ STACK FACT SHEET', result.stdout)
         self.assertIn('operator: 1 msgs', result.stdout)
 
+    def test_work_logs_come_from_the_documented_default_folder(self):
+        """Source: December 2026 audit; the old default named one owner's private folder."""
+        log = self.root / '.closing-time/buzz-work-logs/2026-09-04-example.md'
+        log.parent.mkdir(parents=True)
+        log.write_text('Shipped')
+        self.assertEqual(json.loads(self.run_capture('--json').stdout)['work_logs'], [str(log)])
+        self.assertIn('- 2026-09-04-example.md', self.run_capture().stdout)
+
 
 if __name__ == '__main__':
     unittest.main()

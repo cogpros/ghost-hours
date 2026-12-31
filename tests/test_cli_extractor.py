@@ -157,6 +157,52 @@ class ExtractorTests(unittest.TestCase):
                                                    {'type': 'turn_started', 'ts': T1}])
         self.assertNotEqual(self.bound('grok', path, '--json').returncode, 0)
 
+    def test_side_record_without_a_timezone_leaves_timing_alone(self):
+        """Source: December 2026 audit; such a record crashed the whole fact sheet."""
+        path = self.claude()
+        with path.open('a') as f:
+            f.write(json.dumps({'type': 'system', 'sessionId': SID, 'timestamp': '2026-09-04T18:00:00'}) + '\n')
+        for result in (self.bound('claude', path, '--json'), self.run_cli(path)):
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('(2m raw)', result.stdout)
+
+    def test_message_without_a_timezone_is_refused_on_the_unbound_path(self):
+        path = self.claude()
+        with path.open('a') as f:
+            f.write(json.dumps({'type': 'user', 'timestamp': '2026-09-04T18:00:00',
+                                'message': {'content': 'Check it'}}) + '\n')
+        result = self.run_cli(path)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('Conversational timestamp has no timezone', result.stderr)
+
+    def interrupted_grok(self, *after):
+        """The record order Grok Build writes when it is stopped mid-turn, with no turn_ended."""
+        path = self.grok()
+        write_jsonl(path.with_name('events.jsonl'), [
+            {'type': 'turn_started', 'ts': T0},
+            {'type': 'loop_started', 'ts': '2026-09-04T12:00:01Z'},
+            {'type': 'first_token', 'ts': '2026-09-04T12:04:00Z'},
+            *after])
+        return path
+
+    def test_grok_turn_interrupted_before_any_reply_ends_at_its_last_activity(self):
+        """Source: the owner's ask that an interrupted Grok session can still be closed."""
+        result = self.bound('grok', self.interrupted_grok(), '--json')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        row = json.loads(result.stdout)
+        self.assertEqual((row['human_mins'], row['agent_mins']), (0, 4))
+
+    def test_grok_prompt_after_an_interrupted_turn_starts_a_new_one(self):
+        path = self.interrupted_grok({'type': 'turn_started', 'ts': '2026-09-04T12:09:00Z'},
+                                     {'type': 'turn_ended', 'ts': '2026-09-04T12:10:00Z'})
+        with path.open('a') as f:
+            f.write(json.dumps({'type': 'user', 'content': '<user_query>Check it</user_query>'}) + '\n')
+        result = self.bound('grok', path, '--json')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        row = json.loads(result.stdout)
+        self.assertEqual((row['human_mins'], row['agent_mins']), (5, 5))
+        self.assertEqual(row['user_quotes'], ['Ship the adapter', 'Check it'])
+
 
 if __name__ == '__main__':
     unittest.main()

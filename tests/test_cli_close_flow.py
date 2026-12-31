@@ -157,6 +157,36 @@ class CloseFlowTests(unittest.TestCase):
         self.assertNotIn('session_id', exported['entries'][0])
         self.assertEqual(self.gh_log.read_bytes(), before)
 
+    def test_binding_path_may_start_with_a_tilde(self):
+        """Source: December 2026 audit; seal expanded every path but this one."""
+        self.assert_ok(self.prepare())
+        self.assert_ok(self.call('seal', '--binding', '~/' + str(self.binding.relative_to(self.root)),
+                                 '--fact-sheet', self.sheet))
+        self.assertTrue(json.loads(self.binding.read_text())['event_emitted'])
+
+    def mark(self, *args):
+        return subprocess.run(['bash', str(SCRIPT.with_name('mark-closed.sh')), *args],
+                              env=self.env, capture_output=True, text=True)
+
+    def test_marker_refuses_an_id_that_could_leave_its_folder(self):
+        """Source: December 2026 audit; the ID names the marker file."""
+        state = self.root / 'custom-state'
+        for sid in ('../escaped', 'a/b', '.hidden', f'{SID}\nmore', 'é', 'a' * 161):
+            with self.subTest(sid=sid):
+                result = self.mark(sid)
+                self.assertEqual(result.returncode, 1)
+                self.assertNotIn(sid, result.stderr)
+                self.assertFalse(state.exists())
+        state.mkdir()
+        (state / 'current-session-id.txt').write_text('../escaped\n')
+        self.assertEqual(self.mark().returncode, 1)
+        self.assertEqual([p.name for p in state.iterdir()], ['current-session-id.txt'])
+
+    def test_marker_accepts_the_longest_allowed_id(self):
+        sid = 'a' * 160
+        self.assert_ok(self.mark(sid))
+        self.assertEqual(json.loads((self.marker.parent / f'{sid}.json').read_text())['session_id'], sid)
+
 
 if __name__ == '__main__':
     unittest.main()

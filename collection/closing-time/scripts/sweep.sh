@@ -32,6 +32,17 @@ LOG_FILE="$SWEEP_DIR/closing-sweep-${TAG}.log"
 PID_FILE="$SWEEP_DIR/closing-sweep-${TAG}.pid"
 CONFIG="$DIR/../config/sweep-paths.conf"
 
+# Config paths are data: expand a leading ~ and trim the column padding, nothing else.
+repo_path() {
+    local path="$1"
+    path="${path#"${path%%[![:space:]]*}"}"
+    path="${path%"${path##*[![:space:]]}"}"
+    case "$path" in
+        \~ | \~/*) path="$HOME${path#\~}" ;;
+    esac
+    printf '%s\n' "$path"
+}
+
 if [ -z "$MODE" ]; then
     echo "Usage: sweep.sh <start|status|worker|push|cancel> [session_tag]" >&2
     exit 2
@@ -61,7 +72,7 @@ if [ "$MODE" = "worker" ]; then
         [[ "$repo_raw" =~ ^[[:space:]]*# ]] && continue
         [[ -z "${repo_raw// }" ]] && continue
 
-        REPO=$(eval echo "${repo_raw// /}")
+        REPO=$(repo_path "$repo_raw")
         GLOBS=$(echo "$globs_raw" | xargs)
         RUN_GITNEXUS=$(echo "$gitnexus_raw" | xargs)
 
@@ -92,7 +103,9 @@ if [ "$MODE" = "worker" ]; then
                         if [[ "$file" == $glob ]]; then
                             # Check mtime: skip if modified in the last threshold window.
                             if [ -e "$file" ]; then
-                                MTIME=$(stat -f %m "$file" 2>/dev/null || stat -c %Y "$file" 2>/dev/null || echo 0)
+                                # GNU form first: BSD stat rejects -c silently, but GNU stat reads
+                                # -f as "file system" and prints text the arithmetic below chokes on.
+                                MTIME=$(stat -c %Y "$file" 2>/dev/null || stat -f %m "$file" 2>/dev/null || echo 0)
                                 AGE=$((NOW - MTIME))
                                 if [ "$AGE" -lt "$STALENESS_THRESHOLD_SEC" ]; then
                                     SKIPPED_FRESH=$((SKIPPED_FRESH + 1))
@@ -112,17 +125,25 @@ if [ "$MODE" = "worker" ]; then
 
         # ----- secret/sensitivity scan on staged content -----
         # Abort the commit if staged content matches any pattern in
-        # config/sensitivity-patterns.txt. Writes matches to a per-repo scan log.
+        # config/sensitivity-patterns.txt, or if the scanner itself fails: only its
+        # exit 0 means clean. Writes matches to a per-repo scan log.
         if [ $STAGED_ANY -eq 1 ] && ! git diff --cached --quiet; then
             SCAN_LOG="$SWEEP_DIR/closing-sweep-${TAG}-scan-$(basename "$REPO").log"
-            STAGED_FILES=$(git diff --cached --name-only)
-            SCAN_HITS=$(echo "$STAGED_FILES" | bash "$DIR/secret-scan.sh" 2>/dev/null || true)
-            if [ -n "$SCAN_HITS" ]; then
-                HIT_COUNT=$(echo "$SCAN_HITS" | wc -l | tr -d ' ')
-                echo "$SCAN_HITS" > "$SCAN_LOG"
+            # quotePath=false keeps non-ASCII names openable by the scanner; staged
+            # deletions carry no content to scan.
+            STAGED_FILES=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=d)
+            SCAN_HITS=$(printf '%s\n' "$STAGED_FILES" | bash "$DIR/secret-scan.sh")
+            SCAN_STATUS=$?
+            if [ "$SCAN_STATUS" -ne 0 ]; then
                 # Unstage everything we added this pass so we don't commit compromised content
                 echo "$STAGED_FILES" | while IFS= read -r f; do [ -n "$f" ] && git reset HEAD -- "$f" >/dev/null 2>&1; done
-                echo "$REPO | error | secret-scan blocked commit (${HIT_COUNT} matches; see $SCAN_LOG)" | tee -a "$STATUS_FILE"
+                if [ "$SCAN_STATUS" -eq 1 ]; then
+                    printf '%s\n' "$SCAN_HITS" > "$SCAN_LOG"
+                    HIT_COUNT=$(wc -l < "$SCAN_LOG" | tr -d ' ')
+                    echo "$REPO | error | secret-scan blocked commit (${HIT_COUNT} matches; see $SCAN_LOG)" | tee -a "$STATUS_FILE"
+                else
+                    echo "$REPO | error | secret-scan failed (exit ${SCAN_STATUS}); commit blocked (see $LOG_FILE)" | tee -a "$STATUS_FILE"
+                fi
                 STAGED_ANY=0
             fi
         fi
@@ -281,12 +302,10 @@ fi
 # -----------------------------------------------------------------------------
 if [ "$MODE" = "push" ]; then
     [ -f "$CONFIG" ] || { echo "[error] no config at $CONFIG" >&2; exit 1; }
-    RESULT=""
     while IFS='|' read -r repo_raw globs_raw gitnexus_raw <&3; do
         [[ "$repo_raw" =~ ^[[:space:]]*# ]] && continue
         [[ -z "${repo_raw// }" ]] && continue
-        REPO="${repo_raw// /}"
-        REPO="${REPO/#\~/$HOME}"
+        REPO=$(repo_path "$repo_raw")
         [ -d "$REPO/.git" ] || continue
         cd "$REPO" || continue
         UPSTREAM=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || true)

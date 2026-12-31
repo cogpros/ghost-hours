@@ -179,7 +179,7 @@ def cmd_seal(args: argparse.Namespace, binding: dict) -> None:
         )
 
     binding["event_emitted"] = True
-    save_json_atomic(Path(args.binding), binding)
+    save_json_atomic(args.binding, binding)
     print(
         json.dumps(
             {
@@ -205,11 +205,11 @@ def main() -> None:
     prep.add_argument("--transcript", required=True)
 
     seal_cmd = sub.add_parser("seal")
-    seal_cmd.add_argument("--binding", required=True)
+    seal_cmd.add_argument("--binding", type=lambda raw: Path(raw).expanduser(), required=True)
     seal_cmd.add_argument("--fact-sheet", required=True)
 
     args = parser.parse_args()
-    sid = args.session_id if args.command == "prepare" else read_json(Path(args.binding))["session_id"]
+    sid = args.session_id if args.command == "prepare" else read_json(args.binding)["session_id"]
     if not SAFE_SESSION_ID_RE.fullmatch(sid):
         raise ValueError("Unsafe session ID")
 
@@ -220,7 +220,7 @@ def main() -> None:
         if args.command == "prepare":
             cmd_prepare(args)
         else:
-            cmd_seal(args, read_json(Path(args.binding)))
+            cmd_seal(args, read_json(args.binding))
 
 
 if __name__ == "__main__":
