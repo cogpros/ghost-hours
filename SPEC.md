@@ -152,9 +152,9 @@ These anchors are examples for within-user calibration. Early `ANON-001` data sh
 | Field | Type | Description |
 |-------|------|-------------|
 | `subtype` | `"restoration"`, `"bypass"`, `"augmentation"` | Required when `type == "unlock"`; forbidden otherwise. |
-| `gh_confidence` | `"low"`, `"medium"`, `"high"`, `"review"` | Confidence rating; automatically set to `"review"` when `gh_mins / max(human_mins, 1) > 25`. |
+| `gh_confidence` | `"low"`, `"medium"`, `"high"`, `"review"` | Confidence rating; automatically set to `"review"` when `gh_mins / max(human_mins, 1) > 25`, both when a session is logged and when an amendment changes its minutes or confidence. |
 | `tags` | `string[]` | Free-form tags (`condition:` prefix reserved for forward-only regime tags). `exclude-export` and `exclude-window:` on a methodology note [leave sessions out](#export-exclusion-windows), and `regime:R6` marks a session [measured in card time](#regime-r6-card-time-from-2026-12-26). All tags are stripped on export. |
-| `backlog_months` | number >= 0 | Perceived backlog in months. |
+| `backlog_months` | number >= 0 | Perceived backlog in months. `0` means new work; the field is absent when the question was not answered. Rows logged before 2026-12-31 may omit it for new work too. |
 | `backlog_weight` | number >= 0 | Derived `round(sqrt(backlog_months / 12), 4)`. |
 | `fwc` | integer 1-10 | Felt Weight of Completion. |
 | `fwc_source` | `"operator"`, `"agent-blind"`, `"eom-blind"` | Provenance of `fwc`. Exports normalize `"eom-blind"` to `"agent-blind"`. Both agent values appear only on rows dated before 2026-12-26: `log_entry` and `validate_amendment_changes` refuse them on later rows. |
@@ -203,18 +203,19 @@ From 2026-12-26, sessions run through a task-card app (`source: "infinitary"`) a
 
 **R6 minutes cannot be pooled with earlier minutes.** Card time is a small part of paired working time, so the same work gives a much larger `gh_mins / human_mins`. An export strips tags, which would leave the two clocks indistinguishable. `ghost-hours-share.sh` and `refresh-dataset.py` therefore leave out every `speed` and `unlock` row tagged `regime:R6`, with its retrospections, and the preview prints how many. A row logged with the tag stays out even if an amendment later replaces its tags or type. R6 rows stay out until the export schema carries their regime, stratum, and sampling weight, and their ratio is reported separately.
 
-`ghost-hours-stats.sh` reads the local log and still includes R6 rows, so its leverage figures mix both clocks from 2026-12-26 on.
+`ghost-hours-stats.sh` reads the local log. It counts R6 sessions and keeps their FW-C, but leaves their minutes out of every hours total and ratio, and prints how many it left out. A row logged with the tag stays out there too, whatever an amendment does to its tags.
 
 ### Retrospection and Amendment Records
 
-- **Retrospection (`type: "retrospection"`):** required fields `ts`, `type`, `session_id`, `fwr` (1-10), `fwr_source` (`field-report`, `manual`, `migrated`), `source`, `schema_version`; optional `date`, `fwr_note` (`<= 1000` chars). Keyed by `session_id`.
-- **Amendment (`type: "amendment"`):** required fields `ts`, `type`, `session_id`, `changes` (non-empty object), `source`, `schema_version`. Original rows stay immutable. `log-ghost-hours.sh --amend` validates merged changes against `validate_amendment_changes` before appending, and `apply_amendments` applies an amendment only when exactly one `speed`/`unlock` row owns that `session_id` (preserving legacy shared-id pairs intact with a stderr warning).
+- **Retrospection (`type: "retrospection"`):** required fields `ts`, `type`, `session_id`, `fwr` (1-10), `fwr_source` (`field-report`, `manual`, `migrated`), `source`, `schema_version`; optional `date`, `fwr_note` (`<= 1000` chars). Keyed by `session_id`. `log_entry` refuses a second retrospection for the same `session_id`: retro reveals the earlier scores, so only the first is blind.
+- **Amendment (`type: "amendment"`):** required fields `ts`, `type`, `session_id`, `changes` (non-empty object), `source`, `schema_version`. Original rows stay immutable. `log-ghost-hours.sh --amend` validates merged changes against `validate_amendment_changes` before appending, and `apply_amendments` applies an amendment only when exactly one `speed`/`unlock` row owns that `session_id` (preserving legacy shared-id pairs intact with a stderr warning). `--fwc` sets `fwc_source` to `operator` unless `--fwc-source` is given. `log_entry` refuses a change to `fwc` or `fwc_eom` once the session has a retrospection.
 
 ### Concurrency, Limits, Recovery, and Permissions
 
 - **Locking:** `scripts/ghost_hours_writer.py` constructs JSON in Python and appends under an exclusive file lock (`fcntl.flock` on POSIX; best-effort `msvcrt.locking` on Windows). Locking applies across writers using the same lock protocol; entries exceeding `MAX_ENTRY_BYTES` (3500 bytes) emit a stderr warning.
 - **Length limits (inclusive):** `desc <= 280` characters and `note` / `fwr_note <= 1000` characters. Both `ghost_hours_writer.py` and `advance.sh` reject over-limit inputs with an error rather than silently truncating.
-- **Write failure recovery:** if appending fails, `ghost_hours_writer.py` prints the serialized JSON entry to **stderr** so the user can recover it manually, then raises `WriteError`.
+- **Write failure recovery:** if appending fails, `ghost_hours_writer.py` prints the serialized JSON entry to **stderr** so the user can recover it manually, then raises `WriteError`. The printed copy leaves out `fwc_eom` and `x-private*` fields, so a failed write cannot reveal the blind score. After a failed `--from-state`, the state file still holds the full entry for a retry.
+- **Session counter:** `sessions_logged` in `config.json` is advisory. If that file is malformed or cannot be written, the logged row stands, the file is left alone, and a warning on stderr says not to log the session again.
 - **Log reading:** `read_log()` skips malformed JSONL lines with a line-numbered stderr warning.
 - **Permissions:** `ensure_directory()` creates directories at mode `0700` (fixing drifted permissions with a warning), and files (`log.jsonl`, `config.json`, exports) are written at mode `0600`. Full-disk encryption remains the operator's responsibility.
 
@@ -244,7 +245,9 @@ Guided logging flow driven by `scripts/advance.sh` (one question per message):
 ```
 
 - The silent score enters only through a private file: `advance.sh --blind-score-file <path>` at the summary step, or `log-ghost-hours.sh --blind-score-file <path>` for direct logging and `--amend`. Both refuse it as a command-line value and never repeat what they refused, because shell history and process lists would show it before retro.
-- `advance.sh` strips `fwc_eom` and any `x-private*` keys from stdout; `log-ghost-hours.sh --from-state` reads them directly from the mode-`0600` state file.
+- `advance.sh` strips `fwc_eom` and any `x-private*` keys from stdout; `log-ghost-hours.sh --from-state` reads `fwc_eom` directly from the mode-`0600` state file, in a state folder that `--start` keeps at mode `0700` (a custom folder that already exists keeps its own mode).
+- `log-ghost-hours.sh --from-state` requires the flow's `log` step and holds a lock on the state file. It clears that file once the row is written, so a retry cannot log the entry twice or carry its silent score into another session. A refused or failed write keeps the state.
+- `advance.sh` refuses an answer it cannot read instead of guessing: negative numbers, other units (`2 years`, `gh=8h`), ranges of months, an unclear yes/no, or a confidence other than one of low, medium, and high. `not sure` at the backlog step leaves `backlog_months` out.
 - Skip/cancel resets `advance.sh` and writes nothing; invalid input exits non-zero without writing a partial entry.
 
 ### `/ghost-hours retro`
@@ -252,8 +255,8 @@ Guided logging flow driven by `scripts/advance.sh` (one question per message):
 Double-blind retrospective scoring (one question per message):
 
 ```text
-1. Show last 10 sessions outside any exclude-export window with date, session_id prefix, and desc ONLY
-   (hide both fwc and fwc_eom).
+1. Show last 10 operator-scored sessions with no retrospection yet, outside any exclude-export window
+   (sessions_awaiting_retrospection), with date, session_id prefix, and desc ONLY (hide both fwc and fwc_eom).
 2. User picks a session.
 3. Show anchor chart and ask: "Knowing what followed, how heavy was this really? (1-10)" -> fwr
 4. Ask: "Why?" -> fwr_note (verbatim)
@@ -267,8 +270,8 @@ Appends a validated `amendment` record via `scripts/log-ghost-hours.sh --amend <
 
 ### `/ghost-hours report` and `/ghost-hours why`
 
-- `scripts/ghost-hours-stats.sh [--week | --month | --since YYYY-MM-DD]` filters by local `date`, applies amendments, leaves out [export exclusion windows](#export-exclusion-windows), and prints overall Leverage, Speed Leverage, Unlock CR and subtypes, backlog totals, FW-C distribution, top 3 sessions, note count, and source counts.
-- `/ghost-hours why` displays the last 5 resolved sessions with `fwc >= 5` and their verbatim notes.
+- `scripts/ghost-hours-stats.sh [--week | --month | --since YYYY-MM-DD]` filters by local `date`, applies amendments, leaves out [export exclusion windows](#export-exclusion-windows), and prints overall Leverage, Speed Leverage, Unlock CR and subtypes, backlog totals, FW-C distribution, top 3 sessions, note count, and source counts. Sessions tagged `regime:R6` store card time instead of paired time in `human_mins`: they are counted, but their minutes stay out of every hour total and ratio, and a `Left out` line says how many.
+- `/ghost-hours why` displays the last 5 sessions with `fwc >= 5` and their verbatim notes, from the same list as retro (`sessions_awaiting_retrospection`).
 
 ### `/ghost-hours share`
 
@@ -419,6 +422,7 @@ Sessions with verbatim notes: 69
 
 ## Changelog
 
+- **2026-12-31:** The writer logs each guided flow once and protects score provenance. `log-ghost-hours.sh --from-state` requires the `log` step and clears the state after writing. `--amend --fwc` records the operator as the source, a session takes one retrospection, and `fwc` and `fwc_eom` lock after it. Amendments above 25x are marked `review`, `backlog_months: 0` is kept, and a failed write no longer prints the silent score. `advance.sh` refuses unclear answers instead of guessing. `/ghost-hours retro` and `/ghost-hours why` list only operator-scored sessions without a retrospection. `ghost-hours-stats.sh` keeps `regime:R6` card time out of hours and ratios.
 - **2026-12-31:** Public exports hold back two kinds of data. `fwc_eom` ships only on sessions that have a retrospection, and never in the preview's sample entry; exports dated before 2026-12-31 carried it on every row that had one. [Regime R6](#regime-r6-card-time-from-2026-12-26) sessions stay out until the export can label their clock. `session_count` now counts sessions only (earlier exports counted methodology notes too), repeated retrospections keep the first, dates are normalized, and `refresh-dataset.py` checks `schema/export.schema.json`, passes on export warnings, and removes the prior dataset file last.
 - **2026-12-27:** The silent agent score stays off every command line. `advance.sh` and `log-ghost-hours.sh` read it from a private file (`--blind-score-file`) and refuse `--answer "fwc_eom=N"`, `--fwc-eom`, and `--fwc-agent`. A delegated close no longer collects it: `cli-close.py prepare` takes no score, because that close writes no row and nothing read the saved value. The gate on agent-supplied FW-C reads dates with `entry_day()`, and the retired Buzz recorder applies that gate before it saves its binding, so a refused day can still be recorded with the operator's score.
 - **2026-12-27:** Hardened export exclusion date checks and delegated blind-score input. `split_export_excluded()` and `ghost-hours-stats.sh` share a calendar-date reader (`entry_day()`) that compares real dates and stops exports and reports if an `infinitary` session has an unreadable date while an exclusion window is active. `cli-close.py prepare` read the silent blind score via `--blind-score-file` instead of `--blind-score` on argv.

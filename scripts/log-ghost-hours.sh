@@ -215,6 +215,7 @@ if not changes:
     sys.exit(1)
 
 try:
+    changes = w.complete_amendment_changes(target, changes)
     w.validate_amendment_changes(target, changes)
     entry = w.build_amendment_entry(full_sid, changes, source=source or "claude-cli")
     w.log_entry(entry)
@@ -247,7 +248,8 @@ Required (unless provided via --from-state):
   --desc        what was accomplished (max 280 chars)
 
 Optional:
-  --from-state [path]  read session fields (including silent fwc_eom) from advance.sh state JSON
+  --from-state [path]  read session fields (including silent fwc_eom) from advance.sh state JSON.
+                       Works only at the flow's log step and clears the state, so it logs once
   --subtype            restoration | bypass | augmentation (required for unlock)
   --confidence         low | medium | high | review
   --tags               comma-separated tags
@@ -273,6 +275,9 @@ import importlib.util
 import json
 import sys
 
+if sys.platform != "win32":
+    import fcntl
+
 (
     type_,
     human,
@@ -295,15 +300,28 @@ import sys
 
 state_tags = []
 state_blind_score = None
+state_handle = None
 if from_state:
     try:
-        with open(state_file, "r", encoding="utf-8") as handle:
-            state = json.load(handle)
+        # Held open and locked until the state is cleared, so a second run waits and then finds
+        # the flow finished. Opened for writing so a state that cannot be cleared logs nothing.
+        state_handle = open(state_file, "r+", encoding="utf-8")
+        if sys.platform != "win32":
+            fcntl.flock(state_handle.fileno(), fcntl.LOCK_EX)
+        state = json.load(state_handle)
     except OSError as exc:
         print(f"Error: Failed to read state file: {exc.strerror}", file=sys.stderr)
         sys.exit(1)
     except ValueError:
         print("Error: Failed to parse state file.", file=sys.stderr)
+        sys.exit(1)
+
+    if not isinstance(state, dict) or state.get("step") != "log":
+        print(
+            "Error: Nothing logged: the guided flow is not at its log step. Either this entry is "
+            "already logged, or advance.sh still has questions to ask.",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
     if not type_ and state.get("type"):
@@ -375,6 +393,19 @@ except ValueError:
 except w.GhostHoursError as exc:
     print(f"Error: {exc}", file=sys.stderr)
     sys.exit(1)
+
+if state_handle is not None:
+    try:
+        state_handle.seek(0)
+        state_handle.write(json.dumps({"step": "done"}) + "\n")
+        state_handle.truncate()
+        state_handle.close()
+    except OSError as exc:
+        print(
+            f"WARNING: The session is logged, but its state file could not be cleared: {exc.strerror}. "
+            "Run advance.sh --reset before logging again.",
+            file=sys.stderr,
+        )
 
 if type_ in ("speed", "unlock"):
     w.increment_session_count()

@@ -275,7 +275,7 @@ class ExportExclusionTests(unittest.TestCase):
             rows = eval(expression, {"ghost_hours_writer": writer})
         self.assertEqual(
             [r["session_id"] for r in rows if r["type"] in ("speed", "unlock")],
-            ["before-window", "other-tool", "after-window"],
+            ["before-window", "after-window"],  # other-tool already has its look-back
         )
 
 

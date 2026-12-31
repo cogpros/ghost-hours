@@ -2,6 +2,8 @@
 # ghost-hours-stats.sh -- Aggregate Ghost Hours report across time windows.
 #
 # Leaves out Infinitary sessions inside a window a methodology note tags exclude-export.
+# Sessions tagged regime:R6 are counted, but their minutes stay out of every total and ratio:
+# human_mins there is card time, a small part of the paired time other rows store.
 #
 # Usage:
 #   ghost-hours-stats.sh                   # all-time
@@ -49,8 +51,15 @@ spec = importlib.util.spec_from_file_location("ghost_hours_writer", writer_path)
 w = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(w)
 
+CARD_TIME_TAG = "regime:R6"
+logged = w.read_log()
+# Read from the logged rows too, because an amendment can replace a session's whole tag list.
+card_time_ids = {
+    e["session_id"] for e in logged if CARD_TIME_TAG in (e.get("tags") or []) and e.get("session_id")
+}
+
 try:
-    entries, excluded = w.split_export_excluded(w.apply_amendments(w.read_log()))
+    entries, excluded = w.split_export_excluded(w.apply_amendments(logged))
 except w.ValidationError as exc:
     print(f"Error: {exc}", file=sys.stderr)
     sys.exit(1)
@@ -89,15 +98,24 @@ if not sessions:
 speed = [e for e in sessions if e["type"] == "speed"]
 unlock = [e for e in sessions if e["type"] == "unlock"]
 
-speed_hh = sum(e.get("human_mins", 0) for e in speed)
-speed_gh = sum(e.get("gh_mins", 0) for e in speed)
-unlock_hh = sum(e.get("human_mins", 0) for e in unlock)
-unlock_gh = sum(e.get("gh_mins", 0) for e in unlock)
-total_hh = speed_hh + unlock_hh
-total_gh = speed_gh + unlock_gh
-overall_leverage = total_gh / max(total_hh, 1)
-speed_leverage = speed_gh / max(speed_hh, 1)
-unlock_cr = unlock_gh / max(unlock_hh, 1)
+
+
+def is_card_time(entry: dict) -> bool:
+    return CARD_TIME_TAG in (entry.get("tags") or []) or entry.get("session_id") in card_time_ids
+
+
+def paired_figures(rows: list) -> tuple:
+    """Return (hugr minutes, ghost minutes, ratio text) over the rows measured in paired time."""
+    paired = [e for e in rows if not is_card_time(e)]
+    hh = sum(e.get("human_mins", 0) for e in paired)
+    gh = sum(e.get("gh_mins", 0) for e in paired)
+    return hh, gh, f"{gh / max(hh, 1):.1f}x" if paired else "n/a"
+
+
+card_time_count = sum(1 for e in sessions if is_card_time(e))
+speed_hh, speed_gh, speed_leverage = paired_figures(speed)
+unlock_hh, unlock_gh, unlock_cr = paired_figures(unlock)
+total_hh, total_gh, overall_leverage = paired_figures(sessions)
 
 
 def fmt(mins: int) -> str:
@@ -120,18 +138,20 @@ if excluded:
     print(f"  Left out:   {left_out}")
 print(f"  Hugr:       {fmt(total_hh)}")
 print(f"  Ghost:      {fmt(total_gh)}")
-print(f"  Leverage:   {overall_leverage:.1f}x")
+print(f"  Leverage:   {overall_leverage}")
+if card_time_count:
+    print(f"  Left out:   {card_time_count} Regime R6 session(s), measured in card time, from hours and ratios")
 print()
 
 if speed:
     print("  SPEED")
-    print(f"  HH: {fmt(speed_hh)} | GH: {fmt(speed_gh)} | Leverage: {speed_leverage:.1f}x")
+    print(f"  HH: {fmt(speed_hh)} | GH: {fmt(speed_gh)} | Leverage: {speed_leverage}")
     print()
 
 if unlock:
     subtypes = Counter(e.get("subtype", "unclassified") for e in unlock)
     print("  UNLOCK")
-    print(f"  HH: {fmt(unlock_hh)} | GH: {fmt(unlock_gh)} | CR: {unlock_cr:.1f}x")
+    print(f"  HH: {fmt(unlock_hh)} | GH: {fmt(unlock_gh)} | CR: {unlock_cr}")
     print("  Subtypes:")
     for st, count in subtypes.most_common():
         print(f"    {st}: {count}")

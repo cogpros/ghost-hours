@@ -306,7 +306,7 @@ class BlindScoreInputTests(unittest.TestCase):
             ("gh_confidence", "high", ()),
             ("backlog", "2", ("agent=9", "-3")),
             ("desc", "Stopped printing fwc_eom", ()),
-            ("log", "logged", ()),
+            ("log", None, ()),
             ("done", None, ()),
         )
         silent_inputs = (
@@ -344,10 +344,11 @@ class BlindScoreInputTests(unittest.TestCase):
                     self.assertNotIn("agent=9", printed)
                     self.assertEqual(self.state_file.read_bytes(), before)
 
-            if valid_answer is not None:
+            if step_name == "log":
+                self.ok(LOG_SH, "--from-state")
+            elif valid_answer is not None:
                 self.ok(ADVANCE_SH, "--answer", valid_answer)
 
-        self.ok(LOG_SH, "--from-state")
         logged = self.rows()[0]
         self.assertEqual(logged["fwc"], 6)
         self.assertEqual(logged["fwc_eom"], 9)

@@ -174,6 +174,10 @@ def calculate_backlog_weight(backlog_months):
     return round(math.sqrt(float(backlog_months) / 12.0), 4)
 
 
+def needs_review(human_mins: int, gh_mins: int) -> bool:
+    return gh_mins / max(human_mins, 1) > GH_REVIEW_THRESHOLD
+
+
 def _validate_score(value, label: str) -> None:
     if isinstance(value, bool) or not isinstance(value, int) or not (1 <= value <= 10):
         raise ValidationError(f"{label} must be an integer 1-10, got {value!r}")
@@ -323,6 +327,19 @@ def validate_amendment_entry(entry: dict) -> None:
         raise ValidationError("Amendment must contain a non-empty 'changes' dict.")
 
 
+def complete_amendment_changes(target: dict, changes: dict) -> dict:
+    """Return changes plus the fields a new session row would have derived from the same values."""
+    completed = dict(changes)
+    if completed.get("fwc") is not None:
+        completed.setdefault("fwc_source", "operator")
+    # Untouched rows older than the review rule keep their confidence when only their text changes.
+    if {"human_mins", "gh_mins", "gh_confidence"} & completed.keys():
+        merged = {**target, **completed}
+        if needs_review(merged.get("human_mins") or 0, merged.get("gh_mins") or 0):
+            completed["gh_confidence"] = "review"
+    return completed
+
+
 def validate_amendment_changes(target: dict, changes: dict) -> None:
     """Validate proposed amendment changes against the resolved target session row."""
     if not isinstance(changes, dict) or not changes:
@@ -357,8 +374,45 @@ def validate_amendment_changes(target: dict, changes: dict) -> None:
     refuse_agent_score(merged)
 
 
-def _lock_and_append(filepath: Path, json_line: str) -> None:
+def refuse_after_retrospection(entry: dict, logged: list[dict]) -> None:
+    """Refuse a second FW-R, or a changed FW-C or fwc_eom, once a session has its retrospection.
+
+    Retro shows both earlier scores, so anything recorded after it is no longer blind.
+    """
+    entry_type = entry.get("type")
+    changed = entry.get("changes") if entry_type == "amendment" else None
+    changes_score = isinstance(changed, dict) and bool({"fwc", "fwc_eom"} & changed.keys())
+    if entry_type != "retrospection" and not changes_score:
+        return
+    sid = entry.get("session_id")
+    if not any(row.get("type") == "retrospection" and row.get("session_id") == sid for row in logged):
+        return
+    if changes_score:
+        raise ValidationError(
+            "Nothing logged: this session already has a retrospection, which revealed its scores, "
+            "so fwc and fwc_eom can no longer change."
+        )
+    raise ValidationError(
+        "Nothing logged: this session already has a retrospection, and only the first one was blind."
+    )
+
+
+def _strip_private(value):
+    """Drop the silent agent score and x-private* fields, which stay hidden until retro."""
+    if isinstance(value, dict):
+        return {
+            key: _strip_private(item)
+            for key, item in value.items()
+            if key != "fwc_eom" and not key.startswith("x-private")
+        }
+    if isinstance(value, list):
+        return [_strip_private(item) for item in value]
+    return value
+
+
+def _lock_and_append(filepath: Path, entry: dict) -> None:
     """Acquire an exclusive file lock, append one JSONL line, flush, and set 0o600."""
+    json_line = json.dumps(entry, ensure_ascii=False)
     target = Path(filepath)
     line_bytes = (json_line + "\n").encode("utf-8")
     if len(line_bytes) > MAX_ENTRY_BYTES:
@@ -370,6 +424,8 @@ def _lock_and_append(filepath: Path, json_line: str) -> None:
 
     try:
         if sys.platform == "win32":
+            # msvcrt locks are mandatory, so the log cannot be read back while one is held.
+            refuse_after_retrospection(entry, _parse_log(target) if target.exists() else [])
             fd = os.open(str(target), os.O_WRONLY | os.O_APPEND | os.O_CREAT)
             try:
                 msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
@@ -379,20 +435,28 @@ def _lock_and_append(filepath: Path, json_line: str) -> None:
                 os.close(fd)
         else:
             with open(target, "a", encoding="utf-8") as handle:
+                # Before the write: failing after it would report a logged row as lost.
+                target.chmod(0o600)
                 fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
                 try:
+                    # Under the lock, so two retrospections at once cannot both pass.
+                    refuse_after_retrospection(entry, _parse_log(target))
                     handle.write(json_line + "\n")
                     handle.flush()
                 finally:
                     fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
-            target.chmod(0o600)
+    except ValidationError:
+        raise
     except Exception as exc:
         # Print failed entry to stderr so completed user answers can be recovered manually.
         print(
             "\n=== WRITE FAILED === Entry preserved below for manual recovery:",
             file=sys.stderr,
         )
-        print(json_line, file=sys.stderr)
+        recoverable = _strip_private(entry)
+        print(json.dumps(recoverable, ensure_ascii=False), file=sys.stderr)
+        if recoverable != entry:
+            print("(The silent agent score and private fields are left out of this copy.)", file=sys.stderr)
         print(f"=== Error: {exc} ===\n", file=sys.stderr)
         raise WriteError(f"Failed to append to {target}: {exc}") from exc
 
@@ -439,7 +503,7 @@ def build_session_entry(
         entry["gh_confidence"] = gh_confidence
     if tags:
         entry["tags"] = list(tags)
-    if backlog_months:
+    if backlog_months is not None:
         bm = float(backlog_months)
         entry["backlog_months"] = bm
         entry["backlog_weight"] = calculate_backlog_weight(bm)
@@ -454,8 +518,7 @@ def build_session_entry(
     if project:
         entry["project"] = project
 
-    ratio = int(gh_mins) / max(int(human_mins), 1)
-    if ratio > GH_REVIEW_THRESHOLD:
+    if needs_review(int(human_mins), int(gh_mins)):
         entry["gh_confidence"] = "review"
 
     validate_session_entry(entry)
@@ -505,8 +568,7 @@ def log_entry(entry: dict, log_path=None) -> dict:
     target = Path(log_path) if log_path is not None else resolve_log_path()
     ensure_directory(target.parent)
     check_file_permissions(target)
-    json_line = json.dumps(entry, ensure_ascii=False)
-    _lock_and_append(target, json_line)
+    _lock_and_append(target, entry)
     return entry
 
 
@@ -515,7 +577,10 @@ def read_log(log_path=None) -> list[dict]:
     target = Path(log_path) if log_path is not None else resolve_log_path()
     if not target.exists():
         return []
+    return _parse_log(target, warn=True)
 
+
+def _parse_log(target: Path, warn: bool = False) -> list[dict]:
     entries: list[dict] = []
     with open(target, "r", encoding="utf-8") as handle:
         for line_num, raw_line in enumerate(handle, 1):
@@ -525,7 +590,8 @@ def read_log(log_path=None) -> list[dict]:
             try:
                 entries.append(json.loads(stripped))
             except json.JSONDecodeError:
-                print(f"WARNING: Malformed JSON on line {line_num}, skipping.", file=sys.stderr)
+                if warn:
+                    print(f"WARNING: Malformed JSON on line {line_num}, skipping.", file=sys.stderr)
     return entries
 
 
@@ -666,6 +732,19 @@ def split_export_excluded(entries: list[dict]) -> tuple[list[dict], list[dict]]:
     return kept, excluded
 
 
+def sessions_awaiting_retrospection(entries: list[dict]) -> list[dict]:
+    """Return resolved operator-scored sessions with no retrospection, outside exclusion windows."""
+    kept, _ = split_export_excluded(apply_amendments(entries))
+    done = {row.get("session_id") for row in kept if row.get("type") == "retrospection"}
+    return [
+        row for row in kept
+        if row.get("type") in ("speed", "unlock")
+        and row.get("fwc") is not None
+        and row.get("fwc_source") == "operator"
+        and row.get("session_id") not in done
+    ]
+
+
 def load_config(config_path=None, persist: bool = False) -> dict:
     """Load config.json, or build defaults (optionally persisting a new participant_id)."""
     target = Path(config_path) if config_path is not None else _default_config_path()
@@ -701,11 +780,22 @@ def save_config(config: dict, config_path=None) -> None:
         target.chmod(0o600)
 
 
-def increment_session_count(config_path=None) -> int:
-    """Increment advisory sessions_logged counter in config.json."""
-    config = load_config(config_path)
-    config["sessions_logged"] = config.get("sessions_logged", 0) + 1
-    save_config(config, config_path)
+def increment_session_count(config_path=None) -> int | None:
+    """Increment advisory sessions_logged counter in config.json, or warn and return None.
+
+    Runs after the row is in the log: raising here would make a caller retry and log it twice.
+    """
+    try:
+        config = load_config(config_path)
+        config["sessions_logged"] = config.get("sessions_logged", 0) + 1
+        save_config(config, config_path)
+    except (OSError, ValueError, TypeError, AttributeError):
+        print(
+            "WARNING: The session is logged, but config.json could not be read or updated, so "
+            "sessions_logged did not change. Fix config.json; do not log the session again.",
+            file=sys.stderr,
+        )
+        return None
     return config["sessions_logged"]
 
 
