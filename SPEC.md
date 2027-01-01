@@ -407,7 +407,7 @@ Sessions with verbatim notes: 69
 ```
 
 **Historical and naming note.** This fenced report is kept verbatim as originally published. Two clarifications apply:
-1. **Date-range erratum:** Line 2 prints `Period: 2026-02-24 to 2026-03-14` (19 calendar days), which conflicts with `Span: 31 days | Days active: 31 | Sessions: 170`. The shipped export (`dataset/ghost-hours-export-2026-12-06.json`) verifies that those 170 sessions span `2026-02-12` through `2026-03-14` (31 active days).
+1. **Date-range erratum:** Line 2 prints `Period: 2026-02-24 to 2026-03-14` (19 calendar days), which conflicts with `Span: 31 days | Days active: 31 | Sessions: 170`. The shipped export in `dataset/` verifies that those 170 sessions span `2026-02-12` through `2026-03-14` (31 active days).
 2. **Rate label:** The report uses `Conjure Rate (CR)` for overall and speed `GH / HH`. Ghost Hours now reserves `Conjure Rate` for unlock sessions only and calls those figures the **leverage ratio** (`11.7x` overall and `4.9x` for speed).
 
 ### Reading the Snapshot Under Tier-1 Boundaries

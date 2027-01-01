@@ -597,7 +597,7 @@ class ShareAndRefreshScriptTests(unittest.TestCase):
         self.write_synth_log()
         cfg_path = self.home / ".ghost-hours" / "config.json"
 
-        # Against the shipped dataset in dataset/ (1,077 entries), a 2-session log
+        # Against the shipped dataset in dataset/, a 2-session log
         # must fail the shrinking check and leave <log-dir>/share/ absent.
         shrink_fail = subprocess.run(
             [sys.executable, str(REFRESH_PY), "--dry-run"],
