@@ -4,7 +4,8 @@
 # Uses an explicit field allow-list: strips descriptions, notes, projects, all tag
 # values, timestamps, seat labels, session IDs, and any local extension keys.
 # Retrospection scores are folded into their session rows before session_id is dropped.
-# Exports the agent's blind score only on sessions that already have a look-back.
+# Exports a score an agent gave (fwc_eom, or an agent-supplied fwc) only on sessions that
+# already have a look-back.
 # Leaves out Infinitary sessions inside a window a methodology note tags exclude-export,
 # and Regime R6 sessions, whose minutes run on a different clock (SPEC.md, "Regime R6").
 #
@@ -208,6 +209,10 @@ for item in records:
         if retro.get("fwr_source"):
             stripped["fwr_source"] = retro["fwr_source"]
         matched_retro_sids.add(item["session_id"])
+    elif item.get("fwc_source") in w.AGENT_FWC_SOURCES:
+        # Often the same number as the withheld fwc_eom, so it is held back with it.
+        stripped.pop("fwc", None)
+        stripped.pop("fwc_source", None)
     export_entries.append(stripped)
 
 for retro in retros:
@@ -250,17 +255,20 @@ print(f"Size: {size_bytes:,} bytes")
 print()
 print("Fields included: participant_id, date, type, entry_class, subtype, human_mins,")
 print("  gh_mins, gh_confidence, backlog_months, backlog_weight, fwc, fwc_source,")
-print("  fwr, fwr_source, schema_version, and fwc_eom (agent's blind estimate) only on")
-print("  sessions that have a look-back")
+print("  fwr, fwr_source, schema_version, and fwc_eom (agent's blind estimate). An agent's")
+print("  score, fwc_eom or an agent-supplied fwc, ships only on sessions with a look-back")
 print()
 print("Fields EXCLUDED: desc, note, fwr_note, project, tags, ts, seat, session_id")
 print("  (all tag values are excluded)")
 print()
 print("Sample de-identified entry:")
-sample = {k: v for k, v in export_entries[0].items() if k != "fwc_eom"}
+hidden = {"fwc_eom"} & export_entries[0].keys()
+if export_entries[0].get("fwc_source") in w.AGENT_FWC_SOURCES:
+    hidden |= {"fwc", "fwc_source"}
+sample = {k: v for k, v in export_entries[0].items() if k not in hidden}
 print(json.dumps(sample, indent=2, ensure_ascii=False))
-if "fwc_eom" in export_entries[0]:
-    print("(fwc_eom is in this entry and left out of the sample)")
+if hidden:
+    print(f"({', '.join(sorted(hidden))} in this entry, left out of the sample)")
 print()
 
 if auto_yes != "true":

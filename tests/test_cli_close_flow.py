@@ -146,7 +146,10 @@ class CloseFlowTests(unittest.TestCase):
         self.assertEqual(self.gh_log.read_bytes(), before)
 
     def test_export_preserves_local_legacy_and_strips_seat(self):
-        self.gh_log.write_text(json.dumps(OLD_ROW) + '\n')
+        # An agent-supplied score ships only after a look-back.
+        look_back = {'type': 'retrospection', 'schema_version': '1.0', 'ts': '2026-10-04T12:00:00Z',
+                     'session_id': SID, 'fwr': 6, 'fwr_source': 'manual', 'source': 'codex-cli'}
+        self.gh_log.write_text(json.dumps(OLD_ROW) + '\n' + json.dumps(look_back) + '\n')
         before = self.gh_log.read_bytes()
         result = subprocess.run(['bash', str(ROOT / 'scripts/ghost-hours-share.sh'), '--yes'],
                                 env=self.env, text=True, capture_output=True)

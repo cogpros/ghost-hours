@@ -2,11 +2,11 @@
   "dataset": "The Ghost Hours Open Dataset 2026",
   "schema_version": "1.0",
   "participant_id": "ANON-001",
-  "export_date": "2026-12-06",
-  "session_count": 1077,
+  "export_date": "2026-12-31",
+  "session_count": 1055,
   "retrospection_count": 20,
-  "x_suppressed_tags": 797,
-  "x_suppressed_projects": 34,
+  "x_suppressed_tags": 800,
+  "x_suppressed_projects": 35,
   "entries": [
     {
       "date": "2026-02-24",
@@ -3520,7 +3520,6 @@
       "human_mins": 15,
       "gh_mins": 129,
       "fwc": 5,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3533,7 +3532,6 @@
       "gh_mins": 150,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3656,7 +3654,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3671,7 +3668,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3711,7 +3707,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3740,7 +3735,6 @@
       "backlog_weight": 1.0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3755,7 +3749,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3770,7 +3763,6 @@
       "backlog_weight": 0,
       "fwc": 2,
       "subtype": "bypass",
-      "fwc_eom": 2,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3785,7 +3777,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3798,7 +3789,6 @@
       "gh_mins": 300,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3811,7 +3801,6 @@
       "gh_mins": 9000,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 10,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3824,7 +3813,6 @@
       "gh_mins": 7200,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3836,7 +3824,6 @@
       "human_mins": 30,
       "gh_mins": 240,
       "fwc": 5,
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3848,7 +3835,6 @@
       "human_mins": 30,
       "gh_mins": 240,
       "fwc": 5,
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3863,7 +3849,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3878,7 +3863,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3893,7 +3877,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3908,7 +3891,6 @@
       "backlog_weight": 0.0913,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3923,7 +3905,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3938,7 +3919,6 @@
       "backlog_weight": 0.1443,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3953,7 +3933,6 @@
       "backlog_weight": 2.6458,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 10,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3968,7 +3947,6 @@
       "backlog_weight": 2.6458,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3982,7 +3960,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 3,
-      "fwc_eom": 2,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -3997,7 +3974,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "restoration",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4012,7 +3988,6 @@
       "backlog_weight": 0,
       "fwc": 3,
       "subtype": "bypass",
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4027,7 +4002,6 @@
       "backlog_weight": 0.2887,
       "fwc": 6,
       "subtype": "restoration",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4042,7 +4016,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4057,7 +4030,6 @@
       "backlog_weight": 0.1443,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4070,7 +4042,6 @@
       "gh_mins": 2400,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4083,7 +4054,6 @@
       "gh_mins": 960,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4095,7 +4065,6 @@
       "human_mins": 5,
       "gh_mins": 15,
       "fwc": 2,
-      "fwc_eom": 2,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4110,7 +4079,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4122,7 +4090,6 @@
       "human_mins": 45,
       "gh_mins": 90,
       "fwc": 4,
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4137,7 +4104,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4152,7 +4118,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4167,7 +4132,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4182,7 +4146,6 @@
       "backlog_weight": 0.1443,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4197,7 +4160,6 @@
       "backlog_weight": 0.1443,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4212,7 +4174,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4226,7 +4187,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 1,
-      "fwc_eom": 1,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4241,7 +4201,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4256,7 +4215,6 @@
       "backlog_weight": 0,
       "fwc": 2,
       "subtype": "bypass",
-      "fwc_eom": 2,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4271,7 +4229,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4285,7 +4242,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 1,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4300,7 +4256,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4315,7 +4270,6 @@
       "backlog_weight": 0.2887,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4328,7 +4282,6 @@
       "gh_mins": 960,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4341,7 +4294,6 @@
       "gh_mins": 6000,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 10,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4356,7 +4308,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4371,7 +4322,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4386,7 +4336,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4401,7 +4350,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4416,7 +4364,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4430,7 +4377,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 5,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4443,7 +4389,6 @@
       "gh_mins": 60,
       "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4456,7 +4401,6 @@
       "gh_mins": 90,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4471,7 +4415,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "augmentation",
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4486,7 +4429,6 @@
       "backlog_weight": 0.2887,
       "fwc": 1,
       "subtype": "augmentation",
-      "fwc_eom": 2,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4501,7 +4443,6 @@
       "backlog_weight": 0,
       "fwc": 1,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4516,7 +4457,6 @@
       "backlog_weight": 0,
       "fwc": 1,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4529,7 +4469,6 @@
       "gh_mins": 180,
       "fwc": 1,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4542,7 +4481,6 @@
       "gh_mins": 840,
       "fwc": 1,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4554,7 +4492,6 @@
       "human_mins": 5,
       "gh_mins": 10,
       "fwc": 1,
-      "fwc_eom": 2,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4569,7 +4506,6 @@
       "backlog_weight": 0,
       "fwc": 1,
       "subtype": "bypass",
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4581,7 +4517,6 @@
       "human_mins": 45,
       "gh_mins": 90,
       "fwc": 4,
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4594,7 +4529,6 @@
       "gh_mins": 350,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4609,7 +4543,6 @@
       "backlog_weight": 0,
       "fwc": 3,
       "subtype": "augmentation",
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4621,7 +4554,6 @@
       "human_mins": 15,
       "gh_mins": 35,
       "fwc": 1,
-      "fwc_eom": 2,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4636,7 +4568,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4651,7 +4582,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4666,7 +4596,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4681,7 +4610,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4696,7 +4624,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4711,7 +4638,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4726,7 +4652,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4739,7 +4664,6 @@
       "gh_mins": 300,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4752,7 +4676,6 @@
       "gh_mins": 300,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4767,7 +4690,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4782,7 +4704,6 @@
       "backlog_weight": 0.1443,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4797,7 +4718,6 @@
       "backlog_weight": 0.2041,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4810,7 +4730,6 @@
       "gh_mins": 480,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4825,7 +4744,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4840,7 +4758,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4855,7 +4772,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4870,7 +4786,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4885,7 +4800,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4900,7 +4814,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4915,7 +4828,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4930,7 +4842,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4945,7 +4856,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4960,7 +4870,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4975,7 +4884,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -4990,7 +4898,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5005,7 +4912,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5020,7 +4926,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5035,7 +4940,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5050,7 +4954,6 @@
       "backlog_weight": 0.2887,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5063,7 +4966,6 @@
       "gh_mins": 7200,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5078,7 +4980,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5093,7 +4994,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5108,7 +5008,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5122,7 +5021,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 2,
-      "fwc_eom": 2,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5137,7 +5035,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5152,7 +5049,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5167,7 +5063,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5182,7 +5077,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5197,7 +5091,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5212,7 +5105,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5227,7 +5119,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5242,7 +5133,6 @@
       "backlog_weight": 0,
       "fwc": 3,
       "subtype": "bypass",
-      "fwc_eom": 2,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5257,7 +5147,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5272,7 +5161,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5287,7 +5175,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5301,7 +5188,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 4,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5316,7 +5202,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 10,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5331,7 +5216,6 @@
       "backlog_weight": 0.2887,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5345,7 +5229,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 2,
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5360,7 +5243,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5375,7 +5257,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5390,7 +5271,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5405,7 +5285,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5420,7 +5299,6 @@
       "backlog_weight": 0.119,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5434,7 +5312,6 @@
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
       "fwc": 4,
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5449,7 +5326,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5464,7 +5340,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "restoration",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5479,7 +5354,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5491,7 +5365,6 @@
       "human_mins": 10,
       "gh_mins": 60,
       "fwc": 4,
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5506,7 +5379,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5521,7 +5393,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "augmentation",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5533,7 +5404,6 @@
       "human_mins": 35,
       "gh_mins": 130,
       "fwc": 1,
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5548,7 +5418,6 @@
       "backlog_weight": 0,
       "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5563,7 +5432,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5578,7 +5446,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5593,7 +5460,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5608,7 +5474,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "restoration",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5622,7 +5487,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 5,
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5637,7 +5501,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5652,7 +5515,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5667,7 +5529,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5682,7 +5543,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "restoration",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5697,7 +5557,6 @@
       "backlog_weight": 0,
       "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5712,7 +5571,6 @@
       "backlog_weight": 0.2041,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5727,7 +5585,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5741,7 +5598,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 5,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5755,7 +5611,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 5,
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5770,7 +5625,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5785,7 +5639,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5798,7 +5651,6 @@
       "gh_mins": 30,
       "fwc": 1,
       "subtype": "bypass",
-      "fwc_eom": 2,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5813,7 +5665,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5828,7 +5679,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5843,7 +5693,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5858,7 +5707,6 @@
       "backlog_weight": 0.2887,
       "fwc": 5,
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5873,7 +5721,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5888,7 +5735,6 @@
       "backlog_weight": 0.2236,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5903,7 +5749,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5918,7 +5763,6 @@
       "backlog_weight": 0.2887,
       "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5933,7 +5777,6 @@
       "backlog_weight": 0.2887,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5948,7 +5791,6 @@
       "backlog_weight": 0.2363,
       "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5963,7 +5805,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5978,7 +5819,6 @@
       "backlog_weight": 0.2887,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -5993,7 +5833,6 @@
       "backlog_weight": 0.2363,
       "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6008,7 +5847,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6023,7 +5861,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6038,7 +5875,6 @@
       "backlog_weight": 0.2887,
       "fwc": 6,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6053,7 +5889,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6068,7 +5903,6 @@
       "backlog_weight": 0.2415,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6083,7 +5917,6 @@
       "backlog_weight": 0.2415,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6098,7 +5931,6 @@
       "backlog_weight": 0.1443,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6113,7 +5945,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6128,7 +5959,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6143,7 +5973,6 @@
       "backlog_weight": 0,
       "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6158,7 +5987,6 @@
       "backlog_weight": 0,
       "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6173,7 +6001,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6188,7 +6015,6 @@
       "backlog_weight": 0.2887,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6203,7 +6029,6 @@
       "backlog_weight": 0.4082,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6218,7 +6043,6 @@
       "backlog_weight": 0,
       "fwc": 6,
       "subtype": "restoration",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6233,7 +6057,6 @@
       "backlog_weight": 0,
       "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6248,7 +6071,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6263,7 +6085,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6277,7 +6098,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 3,
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6291,7 +6111,6 @@
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
       "fwc": 3,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6306,7 +6125,6 @@
       "backlog_weight": 0.2041,
       "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6321,7 +6139,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6336,7 +6153,6 @@
       "backlog_weight": 0.2041,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6351,7 +6167,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6366,7 +6181,6 @@
       "backlog_weight": 0.2887,
       "fwc": 7,
       "subtype": "restoration",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6381,7 +6195,6 @@
       "backlog_weight": 0.4082,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6396,7 +6209,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6410,7 +6222,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 5,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6425,7 +6236,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6440,7 +6250,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6455,7 +6264,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6470,7 +6278,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6485,7 +6292,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6500,7 +6306,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6515,7 +6320,6 @@
       "backlog_weight": 0.1443,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6530,7 +6334,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6544,7 +6347,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 4,
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6559,7 +6361,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6574,7 +6375,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6589,7 +6389,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6604,7 +6403,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6619,7 +6417,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6634,7 +6431,6 @@
       "backlog_weight": 0.4082,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6649,7 +6445,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6664,7 +6459,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6679,7 +6473,6 @@
       "backlog_weight": 0.25,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6694,7 +6487,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6709,7 +6501,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6724,7 +6515,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6739,7 +6529,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6754,7 +6543,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6769,7 +6557,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6784,7 +6571,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6799,7 +6585,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6814,7 +6599,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6828,7 +6612,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 5,
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6843,7 +6626,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6858,7 +6640,6 @@
       "backlog_weight": 0,
       "fwc": 10,
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6872,7 +6653,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 4,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6887,7 +6667,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6902,7 +6681,6 @@
       "backlog_weight": 0.2041,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6917,7 +6695,6 @@
       "backlog_weight": 0.4082,
       "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6932,7 +6709,6 @@
       "backlog_weight": 0.1443,
       "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6947,7 +6723,6 @@
       "backlog_weight": 0.2887,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6962,7 +6737,6 @@
       "backlog_weight": 0.25,
       "fwc": 5,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6977,7 +6751,6 @@
       "backlog_weight": 0.2887,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -6991,7 +6764,6 @@
       "backlog_months": 0.25,
       "backlog_weight": 0.1443,
       "fwc": 8,
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7006,7 +6778,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "augmentation",
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7021,7 +6792,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7036,7 +6806,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7050,7 +6819,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 5,
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7065,7 +6833,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7080,7 +6847,6 @@
       "backlog_weight": 0.2887,
       "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7095,7 +6861,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7110,7 +6875,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7125,7 +6889,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7140,7 +6903,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7155,7 +6917,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7170,7 +6931,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7184,7 +6944,6 @@
       "backlog_months": 5.0,
       "backlog_weight": 0.6455,
       "fwc": 5,
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7199,7 +6958,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7214,7 +6972,6 @@
       "backlog_weight": 0,
       "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7228,7 +6985,6 @@
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
       "fwc": 5,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7243,7 +6999,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7258,7 +7013,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7273,7 +7027,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7288,7 +7041,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7303,7 +7055,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7318,7 +7069,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7332,7 +7082,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 4,
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7347,7 +7096,6 @@
       "backlog_weight": 0.5,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7362,7 +7110,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "augmentation",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7377,7 +7124,6 @@
       "backlog_weight": 0,
       "fwc": 6,
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7391,7 +7137,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 3,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7406,7 +7151,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7421,7 +7165,6 @@
       "backlog_weight": 1.0,
       "fwc": 6,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7436,7 +7179,6 @@
       "backlog_weight": 0,
       "fwc": 6,
       "subtype": "restoration",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7451,7 +7193,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7465,7 +7206,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 6,
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7479,7 +7219,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 4,
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7494,7 +7233,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7509,7 +7247,6 @@
       "backlog_weight": 0,
       "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7524,7 +7261,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7539,7 +7275,6 @@
       "backlog_weight": 0.4082,
       "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7554,7 +7289,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7569,7 +7303,6 @@
       "backlog_weight": 0.2887,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7584,7 +7317,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7598,7 +7330,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 5,
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7613,7 +7344,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7628,7 +7358,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7643,7 +7372,6 @@
       "backlog_weight": 0.4082,
       "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7658,7 +7386,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7673,7 +7400,6 @@
       "backlog_weight": 0,
       "fwc": 9,
       "subtype": "bypass",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7687,7 +7413,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 8,
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7699,7 +7424,6 @@
       "human_mins": 34,
       "gh_mins": 240,
       "fwc": 6,
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7714,7 +7438,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "restoration",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7726,7 +7449,6 @@
       "human_mins": 39,
       "gh_mins": 360,
       "fwc": 6,
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7741,7 +7463,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7755,7 +7476,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 4,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7769,7 +7489,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 5,
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7784,7 +7503,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7799,7 +7517,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7814,7 +7531,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7829,7 +7545,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7844,7 +7559,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7859,7 +7573,6 @@
       "backlog_weight": 0,
       "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7873,7 +7586,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 4,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7887,7 +7599,6 @@
       "backlog_months": 0.0,
       "backlog_weight": 0,
       "fwc": 2,
-      "fwc_eom": 2,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7902,7 +7613,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7917,7 +7627,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7932,7 +7641,6 @@
       "backlog_weight": 0,
       "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7947,7 +7655,6 @@
       "backlog_weight": 0,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7962,7 +7669,6 @@
       "backlog_weight": 0,
       "fwc": 6,
       "subtype": "restoration",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7977,7 +7683,6 @@
       "backlog_weight": 0.2887,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -7992,7 +7697,6 @@
       "backlog_weight": 0.2887,
       "fwc": 8,
       "subtype": "restoration",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -8007,7 +7711,6 @@
       "backlog_weight": 0.2887,
       "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -8022,7 +7725,6 @@
       "backlog_weight": 0.2887,
       "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
       "fwc_source": "operator",
@@ -8035,12 +7737,9 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8050,12 +7749,9 @@
       "gh_mins": 1500,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 6,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8065,12 +7761,9 @@
       "gh_mins": 4200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 9,
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8080,11 +7773,8 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8094,11 +7784,8 @@
       "gh_mins": 360,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 4,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8108,12 +7795,9 @@
       "gh_mins": 3300,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8123,12 +7807,9 @@
       "gh_mins": 840,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8138,12 +7819,9 @@
       "gh_mins": 2700,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8153,12 +7831,9 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8168,12 +7843,9 @@
       "gh_mins": 3000,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8183,12 +7855,9 @@
       "gh_mins": 720,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8198,12 +7867,9 @@
       "gh_mins": 780,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8213,11 +7879,8 @@
       "gh_mins": 540,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 6,
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8227,12 +7890,9 @@
       "gh_mins": 1800,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8242,11 +7902,8 @@
       "gh_mins": 80,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8256,11 +7913,8 @@
       "gh_mins": 110,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_eom": 3,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8270,12 +7924,9 @@
       "gh_mins": 4800,
       "backlog_months": 0.25,
       "backlog_weight": 0.1443,
-      "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8285,12 +7936,9 @@
       "gh_mins": 4500,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8300,12 +7948,9 @@
       "gh_mins": 5400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8315,11 +7960,8 @@
       "gh_mins": 390,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8329,12 +7971,9 @@
       "gh_mins": 4800,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8344,12 +7983,9 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8359,12 +7995,9 @@
       "gh_mins": 2700,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8374,12 +8007,9 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8389,12 +8019,9 @@
       "gh_mins": 360,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8404,11 +8031,8 @@
       "gh_mins": 300,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 4,
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8418,12 +8042,9 @@
       "gh_mins": 540,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8433,12 +8054,9 @@
       "gh_mins": 1080,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8448,12 +8066,9 @@
       "gh_mins": 960,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8463,12 +8078,9 @@
       "gh_mins": 1440,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8478,12 +8090,9 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
       "subtype": "bypass",
-      "fwc_eom": 4,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8493,12 +8102,9 @@
       "gh_mins": 2700,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8508,12 +8114,9 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8523,12 +8126,9 @@
       "gh_mins": 1920,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8538,12 +8138,9 @@
       "gh_mins": 1080,
       "backlog_months": 20.0,
       "backlog_weight": 1.291,
-      "fwc": 7,
       "subtype": "restoration",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8553,12 +8150,9 @@
       "gh_mins": 720,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 5,
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8568,12 +8162,9 @@
       "gh_mins": 480,
       "backlog_months": 20.0,
       "backlog_weight": 1.291,
-      "fwc": 5,
       "subtype": "bypass",
-      "fwc_eom": 5,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8583,12 +8174,9 @@
       "gh_mins": 480,
       "backlog_months": 0.3,
       "backlog_weight": 0.1581,
-      "fwc": 6,
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8598,12 +8186,9 @@
       "gh_mins": 960,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "bypass",
-      "fwc_eom": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8613,12 +8198,9 @@
       "gh_mins": 3600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8628,12 +8210,9 @@
       "gh_mins": 3600,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 8,
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8645,10 +8224,7 @@
       "gh_mins": 7200,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -8660,10 +8236,7 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -8675,10 +8248,7 @@
       "gh_mins": 2400,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -8929,9 +8499,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-03-23",
-      "participant_id": "ANON-001",
-      "fwr": 10,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -8940,9 +8508,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-04-15",
-      "participant_id": "ANON-001",
-      "fwr": 6,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -8951,9 +8517,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-03-23",
-      "participant_id": "ANON-001",
-      "fwr": 7,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -8962,9 +8526,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-03-23",
-      "participant_id": "ANON-001",
-      "fwr": 7,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -8973,9 +8535,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-03-23",
-      "participant_id": "ANON-001",
-      "fwr": 8,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -8984,9 +8544,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-04-15",
-      "participant_id": "ANON-001",
-      "fwr": 7,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -8995,9 +8553,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-03-23",
-      "participant_id": "ANON-001",
-      "fwr": 9,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9006,9 +8562,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-04-15",
-      "participant_id": "ANON-001",
-      "fwr": 7,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9017,9 +8571,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-03-23",
-      "participant_id": "ANON-001",
-      "fwr": 7,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9028,9 +8580,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-04-15",
-      "participant_id": "ANON-001",
-      "fwr": 5,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9039,9 +8589,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-04-15",
-      "participant_id": "ANON-001",
-      "fwr": 5,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9050,9 +8598,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-04-15",
-      "participant_id": "ANON-001",
-      "fwr": 6,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9061,9 +8607,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-04-15",
-      "participant_id": "ANON-001",
-      "fwr": 5,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9072,9 +8616,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-03-23",
-      "participant_id": "ANON-001",
-      "fwr": 8,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9083,9 +8625,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-03-23",
-      "participant_id": "ANON-001",
-      "fwr": 5,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9094,9 +8634,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-03-23",
-      "participant_id": "ANON-001",
-      "fwr": 8,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9105,9 +8643,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-04-15",
-      "participant_id": "ANON-001",
-      "fwr": 3,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9116,9 +8652,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-03-23",
-      "participant_id": "ANON-001",
-      "fwr": 8,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9127,9 +8661,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-04-15",
-      "participant_id": "ANON-001",
-      "fwr": 5,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9138,9 +8670,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-04-10",
-      "participant_id": "ANON-001",
-      "fwr": 10,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "type": "methodology-note",
@@ -9149,9 +8679,7 @@
       "human_mins": 0,
       "gh_mins": 0,
       "date": "2026-04-10",
-      "participant_id": "ANON-001",
-      "fwr": 10,
-      "fwr_source": "migrated"
+      "participant_id": "ANON-001"
     },
     {
       "schema_version": "1.0",
@@ -9162,10 +8690,7 @@
       "gh_mins": 3600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9177,10 +8702,7 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9192,10 +8714,7 @@
       "gh_mins": 2100,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9207,10 +8726,7 @@
       "gh_mins": 2700,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -9222,10 +8738,7 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9237,9 +8750,6 @@
       "gh_mins": 480,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -9251,10 +8761,7 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -9266,9 +8773,6 @@
       "gh_mins": 200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9280,10 +8784,7 @@
       "gh_mins": 1080,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9295,10 +8796,7 @@
       "gh_mins": 1800,
       "backlog_months": 0.25,
       "backlog_weight": 0.1443,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9310,10 +8808,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9325,10 +8820,7 @@
       "gh_mins": 540,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9340,10 +8832,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9355,10 +8844,7 @@
       "gh_mins": 2160,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9370,10 +8856,7 @@
       "gh_mins": 540,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9385,9 +8868,6 @@
       "gh_mins": 40,
       "backlog_months": 5.0,
       "backlog_weight": 0.6455,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -9399,10 +8879,7 @@
       "gh_mins": 2700,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -9414,9 +8891,6 @@
       "gh_mins": 80,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -9428,10 +8902,7 @@
       "gh_mins": 1800,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9443,10 +8914,7 @@
       "gh_mins": 450,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9458,10 +8926,7 @@
       "gh_mins": 210,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -9473,10 +8938,7 @@
       "gh_mins": 360,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9488,10 +8950,7 @@
       "gh_mins": 3840,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -9503,10 +8962,7 @@
       "gh_mins": 840,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9518,10 +8974,7 @@
       "gh_mins": 1320,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9533,10 +8986,7 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -9548,10 +8998,7 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9563,10 +9010,7 @@
       "gh_mins": 840,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9578,10 +9022,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9593,10 +9034,7 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9608,10 +9046,7 @@
       "gh_mins": 1800,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9623,8 +9058,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -9645,10 +9078,7 @@
       "gh_mins": 6000,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -9660,10 +9090,7 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9678,7 +9105,6 @@
       "fwc": 9,
       "fwc_source": "operator",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -9690,10 +9116,7 @@
       "gh_mins": 1400,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -9705,10 +9128,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -9720,10 +9140,7 @@
       "gh_mins": 1200,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -9735,10 +9152,7 @@
       "gh_mins": 2160,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9750,10 +9164,7 @@
       "gh_mins": 1080,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9765,10 +9176,7 @@
       "gh_mins": 3840,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -9780,10 +9188,7 @@
       "gh_mins": 2100,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9795,9 +9200,6 @@
       "gh_mins": 210,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -9809,10 +9211,7 @@
       "gh_mins": 1800,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9824,10 +9223,7 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -9839,10 +9235,7 @@
       "gh_mins": 540,
       "backlog_months": 0.3,
       "backlog_weight": 0.1581,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9854,10 +9247,7 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -9869,10 +9259,7 @@
       "gh_mins": 2400,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9884,10 +9271,7 @@
       "gh_mins": 1980,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9899,10 +9283,7 @@
       "gh_mins": 960,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9914,10 +9295,7 @@
       "gh_mins": 960,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9929,10 +9307,7 @@
       "gh_mins": 3600,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9944,10 +9319,7 @@
       "gh_mins": 1440,
       "backlog_months": 5.0,
       "backlog_weight": 0.6455,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -9959,10 +9331,7 @@
       "gh_mins": 4800,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -9974,10 +9343,7 @@
       "gh_mins": 7200,
       "backlog_months": 2.5,
       "backlog_weight": 0.4564,
-      "fwc": 9,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "participant_id": "ANON-001"
     },
     {
@@ -9989,10 +9355,7 @@
       "gh_mins": 3000,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10004,10 +9367,7 @@
       "gh_mins": 600,
       "backlog_months": 2.5,
       "backlog_weight": 0.4564,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10019,10 +9379,7 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10034,10 +9391,7 @@
       "gh_mins": 960,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10049,10 +9403,7 @@
       "gh_mins": 2100,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10064,10 +9415,7 @@
       "gh_mins": 1440,
       "backlog_months": 2,
       "backlog_weight": 0.6455,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10079,10 +9427,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.1,
       "backlog_weight": 0.0913,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10094,10 +9439,7 @@
       "gh_mins": 1200,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10109,9 +9451,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -10123,10 +9462,7 @@
       "gh_mins": 600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -10138,10 +9474,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10153,10 +9486,7 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10168,10 +9498,7 @@
       "gh_mins": 2700,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10183,10 +9510,7 @@
       "gh_mins": 4800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10198,10 +9522,7 @@
       "gh_mins": 420,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -10213,10 +9534,7 @@
       "gh_mins": 6000,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10228,10 +9546,7 @@
       "gh_mins": 1440,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10243,10 +9558,7 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10258,10 +9570,7 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10273,10 +9582,7 @@
       "gh_mins": 840,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10288,9 +9594,6 @@
       "gh_mins": 150,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10302,10 +9605,7 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10317,8 +9617,6 @@
       "gh_mins": 20,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -10330,10 +9628,7 @@
       "gh_mins": 240,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10341,14 +9636,11 @@
       "date": "2026-07-09",
       "type": "unlock",
       "entry_class": "human",
-      "human_mins": 48,
-      "gh_mins": 480,
+      "human_mins": 346,
+      "gh_mins": 2040,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10360,10 +9652,7 @@
       "gh_mins": 2400,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10375,10 +9664,7 @@
       "gh_mins": 3600,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "participant_id": "ANON-001"
     },
     {
@@ -10390,10 +9676,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10405,10 +9688,7 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10420,10 +9700,7 @@
       "gh_mins": 720,
       "backlog_months": 0.1,
       "backlog_weight": 0.0913,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -10435,25 +9712,19 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
       "schema_version": "1.0",
-      "date": "2026-07-10",
+      "date": "2026-07-09",
       "type": "unlock",
       "entry_class": "human",
-      "human_mins": 206,
-      "gh_mins": 960,
-      "backlog_months": 0.0,
-      "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
+      "human_mins": 22,
+      "gh_mins": 600,
+      "backlog_months": 0.5,
+      "backlog_weight": 0.2041,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10465,10 +9736,7 @@
       "gh_mins": 1920,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10480,10 +9748,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -10495,10 +9760,7 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10510,10 +9772,7 @@
       "gh_mins": 720,
       "backlog_months": 0.25,
       "backlog_weight": 0.1443,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10525,10 +9784,7 @@
       "gh_mins": 2400,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10540,10 +9796,7 @@
       "gh_mins": 2100,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10555,10 +9808,7 @@
       "gh_mins": 1680,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10579,10 +9829,7 @@
       "gh_mins": 2700,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10594,10 +9841,7 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -10609,10 +9853,7 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10624,10 +9865,7 @@
       "gh_mins": 1800,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10639,10 +9877,7 @@
       "gh_mins": 1560,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10654,10 +9889,7 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10669,10 +9901,7 @@
       "gh_mins": 3600,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10684,10 +9913,7 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10699,10 +9925,7 @@
       "gh_mins": 4800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10714,10 +9937,7 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -10729,10 +9949,7 @@
       "gh_mins": 720,
       "backlog_months": 0.3,
       "backlog_weight": 0.1581,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10744,10 +9961,7 @@
       "gh_mins": 1200,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -10759,10 +9973,7 @@
       "gh_mins": 2700,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10774,10 +9985,7 @@
       "gh_mins": 600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -10789,10 +9997,7 @@
       "gh_mins": 300,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -10804,10 +10009,7 @@
       "gh_mins": 6000,
       "backlog_months": 0.7,
       "backlog_weight": 0.2415,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 9,
       "participant_id": "ANON-001"
     },
     {
@@ -10819,10 +10021,7 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10834,10 +10033,7 @@
       "gh_mins": 6000,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10849,10 +10045,7 @@
       "gh_mins": 480,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10864,10 +10057,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10879,10 +10069,7 @@
       "gh_mins": 600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -10894,9 +10081,6 @@
       "gh_mins": 510,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -10908,10 +10092,7 @@
       "gh_mins": 3000,
       "backlog_months": 0.25,
       "backlog_weight": 0.1443,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10923,9 +10104,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -10937,10 +10115,7 @@
       "gh_mins": 2900,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -10952,24 +10127,18 @@
       "gh_mins": 150,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
       "schema_version": "1.0",
-      "date": "2026-07-27",
+      "date": "2026-07-19",
       "type": "unlock",
       "entry_class": "human",
-      "human_mins": 60,
-      "gh_mins": 420,
-      "backlog_months": 0.3,
-      "backlog_weight": 0.1581,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
+      "human_mins": 284,
+      "gh_mins": 2400,
+      "backlog_months": 1.0,
+      "backlog_weight": 0.2887,
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -10981,9 +10150,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -10995,10 +10161,7 @@
       "gh_mins": 660,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11010,10 +10173,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.7,
       "backlog_weight": 0.2415,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11025,10 +10185,7 @@
       "gh_mins": 1600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11040,25 +10197,19 @@
       "gh_mins": 420,
       "backlog_months": 0.3,
       "backlog_weight": 0.1581,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
       "schema_version": "1.0",
-      "date": "2026-07-28",
+      "date": "2026-07-27",
       "type": "unlock",
       "entry_class": "human",
-      "human_mins": 55,
-      "gh_mins": 360,
-      "backlog_months": 0.0,
-      "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
+      "human_mins": 195,
+      "gh_mins": 2400,
+      "backlog_months": 0.3,
+      "backlog_weight": 0.1581,
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -11070,10 +10221,7 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11085,10 +10233,7 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -11100,24 +10245,18 @@
       "gh_mins": 80,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
       "schema_version": "1.0",
-      "date": "2026-07-31",
+      "date": "2026-07-29",
       "type": "unlock",
       "entry_class": "human",
-      "human_mins": 214,
-      "gh_mins": 840,
-      "backlog_months": 0.0,
-      "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "subtype": "augmentation",
-      "fwc_eom": 4,
+      "human_mins": 80,
+      "gh_mins": 480,
+      "backlog_months": 2.0,
+      "backlog_weight": 0.4082,
+      "subtype": "bypass",
       "participant_id": "ANON-001"
     },
     {
@@ -11129,10 +10268,7 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11144,10 +10280,7 @@
       "gh_mins": 2880,
       "backlog_months": 0.8,
       "backlog_weight": 0.2582,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11159,10 +10292,7 @@
       "gh_mins": 1680,
       "backlog_months": 0.7,
       "backlog_weight": 0.2415,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11174,10 +10304,7 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11189,10 +10316,7 @@
       "gh_mins": 840,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -11204,10 +10328,7 @@
       "gh_mins": 1740,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -11219,10 +10340,7 @@
       "gh_mins": 960,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -11234,10 +10352,7 @@
       "gh_mins": 1440,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -11249,10 +10364,7 @@
       "gh_mins": 3600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -11264,10 +10376,7 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -11279,10 +10388,7 @@
       "gh_mins": 1440,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11294,10 +10400,7 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -11309,10 +10412,7 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -11324,10 +10424,7 @@
       "gh_mins": 780,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -11339,10 +10436,7 @@
       "gh_mins": 300,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -11354,10 +10448,7 @@
       "gh_mins": 600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -11369,10 +10460,7 @@
       "gh_mins": 1080,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11396,10 +10484,7 @@
       "gh_mins": 4800,
       "backlog_months": 0.75,
       "backlog_weight": 0.25,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -11411,10 +10496,7 @@
       "gh_mins": 1440,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11426,9 +10508,6 @@
       "gh_mins": 200,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -11440,10 +10519,7 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11455,10 +10531,7 @@
       "gh_mins": 1080,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -11470,10 +10543,7 @@
       "gh_mins": 435,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11485,10 +10555,7 @@
       "gh_mins": 900,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 2,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 2,
       "participant_id": "ANON-001"
     },
     {
@@ -11500,10 +10567,7 @@
       "gh_mins": 6000,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -11515,10 +10579,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -11530,10 +10591,7 @@
       "gh_mins": 900,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11545,25 +10603,19 @@
       "gh_mins": 1800,
       "backlog_months": 12.0,
       "backlog_weight": 1.0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
       "schema_version": "1.0",
-      "date": "2026-08-09",
+      "date": "2026-08-06",
       "type": "unlock",
       "entry_class": "human",
-      "human_mins": 10,
-      "gh_mins": 180,
-      "backlog_months": 0.0,
-      "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
+      "human_mins": 33,
+      "gh_mins": 3600,
+      "backlog_months": 1.0,
+      "backlog_weight": 0.2887,
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -11575,10 +10627,7 @@
       "gh_mins": 7200,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -11590,10 +10639,7 @@
       "gh_mins": 8400,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -11605,10 +10651,7 @@
       "gh_mins": 14400,
       "backlog_months": 84.0,
       "backlog_weight": 2.6458,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -11620,10 +10663,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11635,10 +10675,7 @@
       "gh_mins": 1440,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -11650,9 +10687,6 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -11664,10 +10698,7 @@
       "gh_mins": 1440,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11679,10 +10710,7 @@
       "gh_mins": 420,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -11694,10 +10722,7 @@
       "gh_mins": 1320,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -11709,10 +10734,7 @@
       "gh_mins": 4200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -11724,10 +10746,7 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -11739,10 +10758,7 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11754,10 +10770,7 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11769,10 +10782,7 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11784,9 +10794,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -11798,10 +10805,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11813,10 +10817,7 @@
       "gh_mins": 800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -11828,10 +10829,19 @@
       "gh_mins": 2100,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
+      "participant_id": "ANON-001"
+    },
+    {
+      "schema_version": "1.0",
+      "date": "2026-08-12",
+      "type": "unlock",
+      "entry_class": "human",
+      "human_mins": 69,
+      "gh_mins": 240,
+      "backlog_months": 0.0,
+      "backlog_weight": 0,
+      "subtype": "bypass",
       "participant_id": "ANON-001"
     },
     {
@@ -11843,25 +10853,7 @@
       "gh_mins": 1800,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
-      "participant_id": "ANON-001"
-    },
-    {
-      "schema_version": "1.0",
-      "date": "2026-08-12",
-      "type": "unlock",
-      "entry_class": "human",
-      "human_mins": 68,
-      "gh_mins": 1800,
-      "backlog_months": 2.0,
-      "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
-      "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11873,10 +10865,7 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11888,10 +10877,7 @@
       "gh_mins": 840,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -11903,10 +10889,7 @@
       "gh_mins": 540,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11918,10 +10901,7 @@
       "gh_mins": 270,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -11933,10 +10913,7 @@
       "gh_mins": 420,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -11948,23 +10925,19 @@
       "gh_mins": 150,
       "backlog_months": 5.4,
       "backlog_weight": 0.6708,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
     {
       "schema_version": "1.0",
-      "date": "2026-08-20",
-      "type": "speed",
+      "date": "2026-08-19",
+      "type": "unlock",
       "entry_class": "human",
-      "human_mins": 26,
-      "gh_mins": 240,
+      "human_mins": 218,
+      "gh_mins": 3600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
+      "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
     {
@@ -11976,9 +10949,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -11993,7 +10963,6 @@
       "fwc": 8,
       "fwc_source": "operator",
       "subtype": "augmentation",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -12005,10 +10974,7 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12020,10 +10986,7 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12031,14 +10994,11 @@
       "date": "2026-08-26",
       "type": "unlock",
       "entry_class": "human",
-      "human_mins": 57,
-      "gh_mins": 6000,
-      "backlog_months": 0.0,
-      "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
+      "human_mins": 221,
+      "gh_mins": 5400,
+      "backlog_months": 1.0,
+      "backlog_weight": 0.2887,
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12050,10 +11010,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -12065,10 +11022,7 @@
       "gh_mins": 6000,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12080,10 +11034,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12095,10 +11046,7 @@
       "gh_mins": 2400,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12110,10 +11058,7 @@
       "gh_mins": 4800,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -12125,10 +11070,7 @@
       "gh_mins": 3600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12140,9 +11082,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12154,10 +11093,7 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12169,10 +11105,7 @@
       "gh_mins": 600,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12184,10 +11117,7 @@
       "gh_mins": 180,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -12199,10 +11129,7 @@
       "gh_mins": 720,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12214,10 +11141,7 @@
       "gh_mins": 1200,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -12229,9 +11153,6 @@
       "gh_mins": 150,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -12243,9 +11164,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12257,10 +11175,7 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12272,10 +11187,7 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -12287,10 +11199,7 @@
       "gh_mins": 1200,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12302,10 +11211,7 @@
       "gh_mins": 960,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12317,10 +11223,7 @@
       "gh_mins": 600,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12332,10 +11235,7 @@
       "gh_mins": 1800,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12347,9 +11247,6 @@
       "gh_mins": 360,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -12361,9 +11258,6 @@
       "gh_mins": 25,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -12375,9 +11269,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -12389,9 +11280,6 @@
       "gh_mins": 20,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -12403,10 +11291,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -12418,9 +11303,6 @@
       "gh_mins": 10,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -12432,9 +11314,6 @@
       "gh_mins": 15,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -12446,10 +11325,7 @@
       "gh_mins": 2400,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12461,10 +11337,7 @@
       "gh_mins": 3600,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12476,10 +11349,7 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -12491,10 +11361,7 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -12506,10 +11373,7 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12521,10 +11385,7 @@
       "gh_mins": 960,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12536,9 +11397,6 @@
       "gh_mins": 420,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12550,10 +11408,7 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12565,10 +11420,7 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -12580,10 +11432,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12595,10 +11444,7 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12610,10 +11456,7 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12625,10 +11468,7 @@
       "gh_mins": 3600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12640,10 +11480,7 @@
       "gh_mins": 600,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12655,10 +11492,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12670,10 +11504,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12685,10 +11516,7 @@
       "gh_mins": 600,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12700,9 +11528,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12714,10 +11539,7 @@
       "gh_mins": 480,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12729,10 +11551,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -12744,10 +11563,7 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12759,10 +11575,7 @@
       "gh_mins": 1440,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12774,10 +11587,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12789,10 +11599,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12804,10 +11611,7 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12819,9 +11623,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -12833,10 +11634,7 @@
       "gh_mins": 600,
       "backlog_months": 5.0,
       "backlog_weight": 0.6455,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12848,10 +11646,7 @@
       "gh_mins": 480,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12863,9 +11658,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -12877,9 +11669,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12891,10 +11680,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12906,9 +11692,6 @@
       "gh_mins": 45,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -12920,9 +11703,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12934,9 +11714,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12948,10 +11725,7 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -12963,9 +11737,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -12977,10 +11748,7 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -12992,10 +11760,7 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13007,10 +11772,7 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13022,10 +11784,7 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -13037,10 +11796,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -13052,10 +11808,7 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -13067,10 +11820,7 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -13082,10 +11832,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13097,9 +11844,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13111,9 +11855,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -13125,10 +11866,7 @@
       "gh_mins": 540,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13140,10 +11878,7 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13155,10 +11890,7 @@
       "gh_mins": 1920,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13170,10 +11902,7 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13185,9 +11914,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13199,10 +11925,7 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13214,10 +11937,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13229,10 +11949,7 @@
       "gh_mins": 3600,
       "backlog_months": 78.0,
       "backlog_weight": 2.5495,
-      "fwc": 9,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -13244,10 +11961,7 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13259,10 +11973,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13274,10 +11985,7 @@
       "gh_mins": 480,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13289,10 +11997,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13304,9 +12009,6 @@
       "gh_mins": 45,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -13318,9 +12020,6 @@
       "gh_mins": 90,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -13332,10 +12031,7 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13347,9 +12043,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -13361,10 +12054,7 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13376,9 +12066,6 @@
       "gh_mins": 90,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -13390,10 +12077,7 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13405,10 +12089,7 @@
       "gh_mins": 300,
       "backlog_months": 0.2,
       "backlog_weight": 0.1291,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13420,9 +12101,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -13434,10 +12112,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13449,10 +12124,7 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -13464,10 +12136,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13479,10 +12148,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13494,10 +12160,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13509,10 +12172,7 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13524,10 +12184,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13539,9 +12196,6 @@
       "gh_mins": 160,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -13553,10 +12207,7 @@
       "gh_mins": 780,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13568,10 +12219,7 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -13583,10 +12231,7 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -13598,9 +12243,6 @@
       "gh_mins": 290,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -13612,9 +12254,6 @@
       "gh_mins": 75,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -13626,10 +12265,7 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -13641,10 +12277,7 @@
       "gh_mins": 1800,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13656,9 +12289,6 @@
       "gh_mins": 400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -13670,9 +12300,6 @@
       "gh_mins": 90,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -13684,10 +12311,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13699,10 +12323,7 @@
       "gh_mins": 2400,
       "backlog_months": 6.0,
       "backlog_weight": 0.7071,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13714,9 +12335,6 @@
       "gh_mins": 480,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13728,9 +12346,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -13742,10 +12357,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13757,10 +12369,7 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13772,10 +12381,7 @@
       "gh_mins": 150,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13787,9 +12393,6 @@
       "gh_mins": 20,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -13801,9 +12404,6 @@
       "gh_mins": 90,
       "backlog_months": 2.5,
       "backlog_weight": 0.4564,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -13815,10 +12415,7 @@
       "gh_mins": 1320,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13830,10 +12427,7 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13845,10 +12439,7 @@
       "gh_mins": 960,
       "backlog_months": 0.7,
       "backlog_weight": 0.2415,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13860,9 +12451,6 @@
       "gh_mins": 75,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -13874,10 +12462,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -13889,10 +12474,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -13904,10 +12486,7 @@
       "gh_mins": 960,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 8,
       "participant_id": "ANON-001"
     },
     {
@@ -13919,9 +12498,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -13933,10 +12509,7 @@
       "gh_mins": 90,
       "backlog_months": 0.07,
       "backlog_weight": 0.0764,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -13948,9 +12521,6 @@
       "gh_mins": 210,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -13962,9 +12532,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -13976,9 +12543,6 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -13990,9 +12554,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14004,9 +12565,6 @@
       "gh_mins": 240,
       "backlog_months": 0.75,
       "backlog_weight": 0.25,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14018,10 +12576,7 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -14033,9 +12588,6 @@
       "gh_mins": 420,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14047,10 +12599,7 @@
       "gh_mins": 510,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14062,10 +12611,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14077,9 +12623,6 @@
       "gh_mins": 140,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -14091,9 +12634,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14105,10 +12645,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14120,9 +12657,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14134,9 +12668,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14148,10 +12679,7 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14163,9 +12691,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14177,9 +12702,6 @@
       "gh_mins": 90,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -14191,9 +12713,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14205,10 +12724,7 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14220,10 +12736,7 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14235,9 +12748,6 @@
       "gh_mins": 20,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -14249,9 +12759,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -14261,9 +12768,6 @@
       "entry_class": "artifact",
       "human_mins": 106,
       "gh_mins": 106,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -14275,9 +12779,6 @@
       "gh_mins": 90,
       "backlog_months": 0.25,
       "backlog_weight": 0.1443,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -14287,9 +12788,6 @@
       "entry_class": "human",
       "human_mins": 16,
       "gh_mins": 90,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14301,9 +12799,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14315,10 +12810,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14330,10 +12822,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14345,9 +12834,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14359,9 +12845,6 @@
       "gh_mins": 45,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -14373,10 +12856,7 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14388,9 +12868,6 @@
       "gh_mins": 180,
       "subtype": "augmentation",
       "gh_confidence": "medium",
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14402,10 +12879,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14417,9 +12891,6 @@
       "gh_mins": 100,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -14431,10 +12902,7 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14446,9 +12914,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14460,9 +12925,6 @@
       "gh_mins": 30,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -14474,9 +12936,6 @@
       "gh_mins": 45,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -14488,10 +12947,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14503,10 +12959,7 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14518,10 +12971,7 @@
       "gh_mins": 1500,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14533,9 +12983,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14547,9 +12994,6 @@
       "gh_mins": 330,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14561,9 +13005,6 @@
       "gh_mins": 150,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14575,10 +13016,7 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14590,10 +13028,7 @@
       "gh_mins": 180,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 4,
       "participant_id": "ANON-001"
     },
     {
@@ -14605,10 +13040,7 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14620,10 +13052,7 @@
       "gh_mins": 900,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14635,10 +13064,7 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14650,10 +13076,7 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14665,10 +13088,7 @@
       "gh_mins": 1800,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14680,10 +13100,7 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14695,10 +13112,7 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14710,9 +13124,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 5,
       "participant_id": "ANON-001"
     },
     {
@@ -14724,10 +13135,7 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14739,10 +13147,7 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 7,
       "participant_id": "ANON-001"
     },
     {
@@ -14754,9 +13159,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14768,9 +13170,6 @@
       "gh_mins": 40,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 3,
       "participant_id": "ANON-001"
     },
     {
@@ -14782,10 +13181,7 @@
       "gh_mins": 1500,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
-      "fwc_eom": 6,
       "participant_id": "ANON-001"
     },
     {
@@ -14797,9 +13193,37 @@
       "gh_mins": 900,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
-      "fwc_eom": 6,
+      "participant_id": "ANON-001"
+    },
+    {
+      "schema_version": "1.0",
+      "date": "2026-12-06",
+      "type": "speed",
+      "entry_class": "human",
+      "human_mins": 32,
+      "gh_mins": 300,
+      "backlog_months": 0.0,
+      "backlog_weight": 0,
+      "participant_id": "ANON-001"
+    },
+    {
+      "schema_version": "1.0",
+      "date": "2026-12-18",
+      "type": "unlock",
+      "entry_class": "human",
+      "human_mins": 1,
+      "gh_mins": 45,
+      "subtype": "bypass",
+      "gh_confidence": "review",
+      "participant_id": "ANON-001"
+    },
+    {
+      "schema_version": "1.0",
+      "date": "2026-12-26",
+      "type": "methodology-note",
+      "entry_class": "human",
+      "human_mins": 0,
+      "gh_mins": 0,
       "participant_id": "ANON-001"
     }
   ]
