@@ -202,7 +202,7 @@ Illustrative local entry:
 The de-identified export ships in this repo at [`dataset/ghost-hours-export-2026-12-31.json`](dataset/ghost-hours-export-2026-12-31.json): 1080 records (1055 sessions + 25 methodology notes) from ANON-001, as of 2026-12-31.
 <!-- dataset-line:end -->
 
-Fields included per entry: `participant_id`, `date`, `type`, `entry_class`, `subtype`, `human_mins`, `gh_mins`, `gh_confidence`, `backlog_months`, `backlog_weight`, `fwc`, `fwc_source`, `fwc_eom`, `fwr`, `fwr_source`, `schema_version`. The agent's blind score (`fwc_eom`) is exported only for sessions that have a retrospection; exports dated before 2026-12-31 carried it on every row that had one.
+Fields included per entry: `participant_id`, `date`, `type`, `entry_class`, `subtype`, `human_mins`, `gh_mins`, `gh_confidence`, `backlog_months`, `backlog_weight`, `fwc`, `fwc_source`, `fwc_eom`, `fwr`, `fwr_source`, `schema_version`. A score an agent gave is exported only for sessions that have a retrospection: the blind score (`fwc_eom`), and `fwc` with its `fwc_source` when that source is `agent-blind`. Exports dated before 2026-12-31 carried both on every row that had them.
 
 Fields excluded: descriptions, notes, `fwr_note`, project names, all tag values, `seat`, timestamps, `session_id`, and any local extension keys. Every tag value, including `condition:example`, is stripped from emitted export JSON.
 

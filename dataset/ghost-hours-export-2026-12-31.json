@@ -7737,11 +7737,9 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7751,11 +7749,9 @@
       "gh_mins": 1500,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 6,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7765,11 +7761,9 @@
       "gh_mins": 4200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 9,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7779,10 +7773,8 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7792,10 +7784,8 @@
       "gh_mins": 360,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 4,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7805,11 +7795,9 @@
       "gh_mins": 3300,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7819,11 +7807,9 @@
       "gh_mins": 840,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 8,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7833,11 +7819,9 @@
       "gh_mins": 2700,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7847,11 +7831,9 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7861,11 +7843,9 @@
       "gh_mins": 3000,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7875,11 +7855,9 @@
       "gh_mins": 720,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7889,11 +7867,9 @@
       "gh_mins": 780,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7903,10 +7879,8 @@
       "gh_mins": 540,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 6,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7916,11 +7890,9 @@
       "gh_mins": 1800,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7930,10 +7902,8 @@
       "gh_mins": 80,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7943,10 +7913,8 @@
       "gh_mins": 110,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7956,11 +7924,9 @@
       "gh_mins": 4800,
       "backlog_months": 0.25,
       "backlog_weight": 0.1443,
-      "fwc": 8,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7970,11 +7936,9 @@
       "gh_mins": 4500,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7984,11 +7948,9 @@
       "gh_mins": 5400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -7998,10 +7960,8 @@
       "gh_mins": 390,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8011,11 +7971,9 @@
       "gh_mins": 4800,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8025,11 +7983,9 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8039,11 +7995,9 @@
       "gh_mins": 2700,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8053,11 +8007,9 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8067,11 +8019,9 @@
       "gh_mins": 360,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8081,10 +8031,8 @@
       "gh_mins": 300,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 4,
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8094,11 +8042,9 @@
       "gh_mins": 540,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 4,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8108,11 +8054,9 @@
       "gh_mins": 1080,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8122,11 +8066,9 @@
       "gh_mins": 960,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8136,11 +8078,9 @@
       "gh_mins": 1440,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8150,11 +8090,9 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8164,11 +8102,9 @@
       "gh_mins": 2700,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 8,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8178,11 +8114,9 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8192,11 +8126,9 @@
       "gh_mins": 1920,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8206,11 +8138,9 @@
       "gh_mins": 1080,
       "backlog_months": 20.0,
       "backlog_weight": 1.291,
-      "fwc": 7,
       "subtype": "restoration",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8220,11 +8150,9 @@
       "gh_mins": 720,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 5,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8234,11 +8162,9 @@
       "gh_mins": 480,
       "backlog_months": 20.0,
       "backlog_weight": 1.291,
-      "fwc": 5,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8248,11 +8174,9 @@
       "gh_mins": 480,
       "backlog_months": 0.3,
       "backlog_weight": 0.1581,
-      "fwc": 6,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8262,11 +8186,9 @@
       "gh_mins": 960,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
       "subtype": "bypass",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8276,11 +8198,9 @@
       "gh_mins": 3600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8290,11 +8210,9 @@
       "gh_mins": 3600,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 8,
       "subtype": "augmentation",
       "schema_version": "1.0",
       "entry_class": "human",
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8306,8 +8224,6 @@
       "gh_mins": 7200,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -8320,8 +8236,6 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -8334,8 +8248,6 @@
       "gh_mins": 2400,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -8778,8 +8690,6 @@
       "gh_mins": 3600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -8792,8 +8702,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -8806,8 +8714,6 @@
       "gh_mins": 2100,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -8820,8 +8726,6 @@
       "gh_mins": 2700,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -8834,8 +8738,6 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -8848,8 +8750,6 @@
       "gh_mins": 480,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8861,8 +8761,6 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -8875,8 +8773,6 @@
       "gh_mins": 200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8888,8 +8784,6 @@
       "gh_mins": 1080,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -8902,8 +8796,6 @@
       "gh_mins": 1800,
       "backlog_months": 0.25,
       "backlog_weight": 0.1443,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -8916,8 +8808,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -8930,8 +8820,6 @@
       "gh_mins": 540,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -8944,8 +8832,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -8958,8 +8844,6 @@
       "gh_mins": 2160,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -8972,8 +8856,6 @@
       "gh_mins": 540,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -8986,8 +8868,6 @@
       "gh_mins": 40,
       "backlog_months": 5.0,
       "backlog_weight": 0.6455,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -8999,8 +8879,6 @@
       "gh_mins": 2700,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9013,8 +8891,6 @@
       "gh_mins": 80,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -9026,8 +8902,6 @@
       "gh_mins": 1800,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9040,8 +8914,6 @@
       "gh_mins": 450,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -9054,8 +8926,6 @@
       "gh_mins": 210,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9068,8 +8938,6 @@
       "gh_mins": 360,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9082,8 +8950,6 @@
       "gh_mins": 3840,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9096,8 +8962,6 @@
       "gh_mins": 840,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9110,8 +8974,6 @@
       "gh_mins": 1320,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9124,8 +8986,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9138,8 +8998,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9152,8 +9010,6 @@
       "gh_mins": 840,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9166,8 +9022,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -9180,8 +9034,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9194,8 +9046,6 @@
       "gh_mins": 1800,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9208,8 +9058,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -9230,8 +9078,6 @@
       "gh_mins": 6000,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9244,8 +9090,6 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9272,8 +9116,6 @@
       "gh_mins": 1400,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9286,8 +9128,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9300,8 +9140,6 @@
       "gh_mins": 1200,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9314,8 +9152,6 @@
       "gh_mins": 2160,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9328,8 +9164,6 @@
       "gh_mins": 1080,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9342,8 +9176,6 @@
       "gh_mins": 3840,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9356,8 +9188,6 @@
       "gh_mins": 2100,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9370,8 +9200,6 @@
       "gh_mins": 210,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -9383,8 +9211,6 @@
       "gh_mins": 1800,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9397,8 +9223,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9411,8 +9235,6 @@
       "gh_mins": 540,
       "backlog_months": 0.3,
       "backlog_weight": 0.1581,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9425,8 +9247,6 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9439,8 +9259,6 @@
       "gh_mins": 2400,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9453,8 +9271,6 @@
       "gh_mins": 1980,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9467,8 +9283,6 @@
       "gh_mins": 960,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9481,8 +9295,6 @@
       "gh_mins": 960,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9495,8 +9307,6 @@
       "gh_mins": 3600,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9509,8 +9319,6 @@
       "gh_mins": 1440,
       "backlog_months": 5.0,
       "backlog_weight": 0.6455,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9523,8 +9331,6 @@
       "gh_mins": 4800,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9537,8 +9343,6 @@
       "gh_mins": 7200,
       "backlog_months": 2.5,
       "backlog_weight": 0.4564,
-      "fwc": 9,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9551,8 +9355,6 @@
       "gh_mins": 3000,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9565,8 +9367,6 @@
       "gh_mins": 600,
       "backlog_months": 2.5,
       "backlog_weight": 0.4564,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9579,8 +9379,6 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9593,8 +9391,6 @@
       "gh_mins": 960,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9607,8 +9403,6 @@
       "gh_mins": 2100,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9621,8 +9415,6 @@
       "gh_mins": 1440,
       "backlog_months": 2,
       "backlog_weight": 0.6455,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9635,8 +9427,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.1,
       "backlog_weight": 0.0913,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9649,8 +9439,6 @@
       "gh_mins": 1200,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9663,8 +9451,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -9676,8 +9462,6 @@
       "gh_mins": 600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9690,8 +9474,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9704,8 +9486,6 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9718,8 +9498,6 @@
       "gh_mins": 2700,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9732,8 +9510,6 @@
       "gh_mins": 4800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9746,8 +9522,6 @@
       "gh_mins": 420,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9760,8 +9534,6 @@
       "gh_mins": 6000,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9774,8 +9546,6 @@
       "gh_mins": 1440,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9788,8 +9558,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9802,8 +9570,6 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9816,8 +9582,6 @@
       "gh_mins": 840,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9830,8 +9594,6 @@
       "gh_mins": 150,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -9843,8 +9605,6 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9857,8 +9617,6 @@
       "gh_mins": 20,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -9870,8 +9628,6 @@
       "gh_mins": 240,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9884,8 +9640,6 @@
       "gh_mins": 2040,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9898,8 +9652,6 @@
       "gh_mins": 2400,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9912,8 +9664,6 @@
       "gh_mins": 3600,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9926,8 +9676,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9940,8 +9688,6 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9954,8 +9700,6 @@
       "gh_mins": 720,
       "backlog_months": 0.1,
       "backlog_weight": 0.0913,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9968,8 +9712,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -9982,8 +9724,6 @@
       "gh_mins": 600,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -9996,8 +9736,6 @@
       "gh_mins": 1920,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10010,8 +9748,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10024,8 +9760,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10038,8 +9772,6 @@
       "gh_mins": 720,
       "backlog_months": 0.25,
       "backlog_weight": 0.1443,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10052,8 +9784,6 @@
       "gh_mins": 2400,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10066,8 +9796,6 @@
       "gh_mins": 2100,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10080,8 +9808,6 @@
       "gh_mins": 1680,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10103,8 +9829,6 @@
       "gh_mins": 2700,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10117,8 +9841,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10131,8 +9853,6 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10145,8 +9865,6 @@
       "gh_mins": 1800,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10159,8 +9877,6 @@
       "gh_mins": 1560,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10173,8 +9889,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10187,8 +9901,6 @@
       "gh_mins": 3600,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10201,8 +9913,6 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10215,8 +9925,6 @@
       "gh_mins": 4800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10229,8 +9937,6 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10243,8 +9949,6 @@
       "gh_mins": 720,
       "backlog_months": 0.3,
       "backlog_weight": 0.1581,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -10257,8 +9961,6 @@
       "gh_mins": 1200,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10271,8 +9973,6 @@
       "gh_mins": 2700,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10285,8 +9985,6 @@
       "gh_mins": 600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10299,8 +9997,6 @@
       "gh_mins": 300,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10313,8 +10009,6 @@
       "gh_mins": 6000,
       "backlog_months": 0.7,
       "backlog_weight": 0.2415,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10327,8 +10021,6 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10341,8 +10033,6 @@
       "gh_mins": 6000,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10355,8 +10045,6 @@
       "gh_mins": 480,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10369,8 +10057,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10383,8 +10069,6 @@
       "gh_mins": 600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10397,8 +10081,6 @@
       "gh_mins": 510,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -10410,8 +10092,6 @@
       "gh_mins": 3000,
       "backlog_months": 0.25,
       "backlog_weight": 0.1443,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10424,8 +10104,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -10437,8 +10115,6 @@
       "gh_mins": 2900,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10451,8 +10127,6 @@
       "gh_mins": 150,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -10464,8 +10138,6 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10478,8 +10150,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -10491,8 +10161,6 @@
       "gh_mins": 660,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -10505,8 +10173,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.7,
       "backlog_weight": 0.2415,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10519,8 +10185,6 @@
       "gh_mins": 1600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10533,8 +10197,6 @@
       "gh_mins": 420,
       "backlog_months": 0.3,
       "backlog_weight": 0.1581,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10547,8 +10209,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.3,
       "backlog_weight": 0.1581,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10561,8 +10221,6 @@
       "gh_mins": 2400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10575,8 +10233,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10589,8 +10245,6 @@
       "gh_mins": 80,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -10602,8 +10256,6 @@
       "gh_mins": 480,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10616,8 +10268,6 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10630,8 +10280,6 @@
       "gh_mins": 2880,
       "backlog_months": 0.8,
       "backlog_weight": 0.2582,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10644,8 +10292,6 @@
       "gh_mins": 1680,
       "backlog_months": 0.7,
       "backlog_weight": 0.2415,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10658,8 +10304,6 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10672,8 +10316,6 @@
       "gh_mins": 840,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10686,8 +10328,6 @@
       "gh_mins": 1740,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10700,8 +10340,6 @@
       "gh_mins": 960,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10714,8 +10352,6 @@
       "gh_mins": 1440,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10728,8 +10364,6 @@
       "gh_mins": 3600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10742,8 +10376,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -10756,8 +10388,6 @@
       "gh_mins": 1440,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10770,8 +10400,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10784,8 +10412,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -10798,8 +10424,6 @@
       "gh_mins": 780,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -10812,8 +10436,6 @@
       "gh_mins": 300,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10826,8 +10448,6 @@
       "gh_mins": 600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10840,8 +10460,6 @@
       "gh_mins": 1080,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10866,8 +10484,6 @@
       "gh_mins": 4800,
       "backlog_months": 0.75,
       "backlog_weight": 0.25,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10880,8 +10496,6 @@
       "gh_mins": 1440,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10894,8 +10508,6 @@
       "gh_mins": 200,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -10907,8 +10519,6 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10921,8 +10531,6 @@
       "gh_mins": 1080,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10935,8 +10543,6 @@
       "gh_mins": 435,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -10949,8 +10555,6 @@
       "gh_mins": 900,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 2,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -10963,8 +10567,6 @@
       "gh_mins": 6000,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10977,8 +10579,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -10991,8 +10591,6 @@
       "gh_mins": 900,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11005,8 +10603,6 @@
       "gh_mins": 1800,
       "backlog_months": 12.0,
       "backlog_weight": 1.0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11019,8 +10615,6 @@
       "gh_mins": 3600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11033,8 +10627,6 @@
       "gh_mins": 7200,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11047,8 +10639,6 @@
       "gh_mins": 8400,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11061,8 +10651,6 @@
       "gh_mins": 14400,
       "backlog_months": 84.0,
       "backlog_weight": 2.6458,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11075,8 +10663,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11089,8 +10675,6 @@
       "gh_mins": 1440,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11103,8 +10687,6 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11116,8 +10698,6 @@
       "gh_mins": 1440,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11130,8 +10710,6 @@
       "gh_mins": 420,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11144,8 +10722,6 @@
       "gh_mins": 1320,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11158,8 +10734,6 @@
       "gh_mins": 4200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11172,8 +10746,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11186,8 +10758,6 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11200,8 +10770,6 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11214,8 +10782,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11228,8 +10794,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11241,8 +10805,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11255,8 +10817,6 @@
       "gh_mins": 800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -11269,8 +10829,6 @@
       "gh_mins": 2100,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11283,8 +10841,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11297,8 +10853,6 @@
       "gh_mins": 1800,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11311,8 +10865,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11325,8 +10877,6 @@
       "gh_mins": 840,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11339,8 +10889,6 @@
       "gh_mins": 540,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -11353,8 +10901,6 @@
       "gh_mins": 270,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11367,8 +10913,6 @@
       "gh_mins": 420,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11381,8 +10925,6 @@
       "gh_mins": 150,
       "backlog_months": 5.4,
       "backlog_weight": 0.6708,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11395,8 +10937,6 @@
       "gh_mins": 3600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11409,8 +10949,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11436,8 +10974,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11450,8 +10986,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11464,8 +10998,6 @@
       "gh_mins": 5400,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11478,8 +11010,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11492,8 +11022,6 @@
       "gh_mins": 6000,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11506,8 +11034,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11520,8 +11046,6 @@
       "gh_mins": 2400,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11534,8 +11058,6 @@
       "gh_mins": 4800,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11548,8 +11070,6 @@
       "gh_mins": 3600,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11562,8 +11082,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11575,8 +11093,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -11589,8 +11105,6 @@
       "gh_mins": 600,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11603,8 +11117,6 @@
       "gh_mins": 180,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11617,8 +11129,6 @@
       "gh_mins": 720,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11631,8 +11141,6 @@
       "gh_mins": 1200,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11645,8 +11153,6 @@
       "gh_mins": 150,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11658,8 +11164,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11671,8 +11175,6 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11685,8 +11187,6 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11699,8 +11199,6 @@
       "gh_mins": 1200,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11713,8 +11211,6 @@
       "gh_mins": 960,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11727,8 +11223,6 @@
       "gh_mins": 600,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -11741,8 +11235,6 @@
       "gh_mins": 1800,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11755,8 +11247,6 @@
       "gh_mins": 360,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11768,8 +11258,6 @@
       "gh_mins": 25,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11781,8 +11269,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11794,8 +11280,6 @@
       "gh_mins": 20,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11807,8 +11291,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11821,8 +11303,6 @@
       "gh_mins": 10,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11834,8 +11314,6 @@
       "gh_mins": 15,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11847,8 +11325,6 @@
       "gh_mins": 2400,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11861,8 +11337,6 @@
       "gh_mins": 3600,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11875,8 +11349,6 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11889,8 +11361,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11903,8 +11373,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11917,8 +11385,6 @@
       "gh_mins": 960,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11931,8 +11397,6 @@
       "gh_mins": 420,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -11944,8 +11408,6 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -11958,8 +11420,6 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11972,8 +11432,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -11986,8 +11444,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12000,8 +11456,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12014,8 +11468,6 @@
       "gh_mins": 3600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12028,8 +11480,6 @@
       "gh_mins": 600,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12042,8 +11492,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12056,8 +11504,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12070,8 +11516,6 @@
       "gh_mins": 600,
       "backlog_months": 1.5,
       "backlog_weight": 0.3536,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12084,8 +11528,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12097,8 +11539,6 @@
       "gh_mins": 480,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12111,8 +11551,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12125,8 +11563,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12139,8 +11575,6 @@
       "gh_mins": 1440,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12153,8 +11587,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12167,8 +11599,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12181,8 +11611,6 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12195,8 +11623,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12208,8 +11634,6 @@
       "gh_mins": 600,
       "backlog_months": 5.0,
       "backlog_weight": 0.6455,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12222,8 +11646,6 @@
       "gh_mins": 480,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12236,8 +11658,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12249,8 +11669,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12262,8 +11680,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12276,8 +11692,6 @@
       "gh_mins": 45,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12289,8 +11703,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12302,8 +11714,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12315,8 +11725,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12329,8 +11737,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12342,8 +11748,6 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12356,8 +11760,6 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12370,8 +11772,6 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12384,8 +11784,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12398,8 +11796,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12412,8 +11808,6 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12426,8 +11820,6 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12440,8 +11832,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12454,8 +11844,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12467,8 +11855,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12480,8 +11866,6 @@
       "gh_mins": 540,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12494,8 +11878,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12508,8 +11890,6 @@
       "gh_mins": 1920,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12522,8 +11902,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12536,8 +11914,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12549,8 +11925,6 @@
       "gh_mins": 1080,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12563,8 +11937,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12577,8 +11949,6 @@
       "gh_mins": 3600,
       "backlog_months": 78.0,
       "backlog_weight": 2.5495,
-      "fwc": 9,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12591,8 +11961,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12605,8 +11973,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12619,8 +11985,6 @@
       "gh_mins": 480,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12633,8 +11997,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12647,8 +12009,6 @@
       "gh_mins": 45,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12660,8 +12020,6 @@
       "gh_mins": 90,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12673,8 +12031,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12687,8 +12043,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12700,8 +12054,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12714,8 +12066,6 @@
       "gh_mins": 90,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12727,8 +12077,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12741,8 +12089,6 @@
       "gh_mins": 300,
       "backlog_months": 0.2,
       "backlog_weight": 0.1291,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12755,8 +12101,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12768,8 +12112,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12782,8 +12124,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12796,8 +12136,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12810,8 +12148,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12824,8 +12160,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12838,8 +12172,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12852,8 +12184,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12866,8 +12196,6 @@
       "gh_mins": 160,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12879,8 +12207,6 @@
       "gh_mins": 780,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12893,8 +12219,6 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12907,8 +12231,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12921,8 +12243,6 @@
       "gh_mins": 290,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12934,8 +12254,6 @@
       "gh_mins": 75,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12947,8 +12265,6 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -12961,8 +12277,6 @@
       "gh_mins": 1800,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -12975,8 +12289,6 @@
       "gh_mins": 400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -12988,8 +12300,6 @@
       "gh_mins": 90,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13001,8 +12311,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13015,8 +12323,6 @@
       "gh_mins": 2400,
       "backlog_months": 6.0,
       "backlog_weight": 0.7071,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13029,8 +12335,6 @@
       "gh_mins": 480,
       "backlog_months": 0.5,
       "backlog_weight": 0.2041,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13042,8 +12346,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13055,8 +12357,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13069,8 +12369,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -13083,8 +12381,6 @@
       "gh_mins": 150,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "restoration",
       "participant_id": "ANON-001"
     },
@@ -13097,8 +12393,6 @@
       "gh_mins": 20,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13110,8 +12404,6 @@
       "gh_mins": 90,
       "backlog_months": 2.5,
       "backlog_weight": 0.4564,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13123,8 +12415,6 @@
       "gh_mins": 1320,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13137,8 +12427,6 @@
       "gh_mins": 600,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13151,8 +12439,6 @@
       "gh_mins": 960,
       "backlog_months": 0.7,
       "backlog_weight": 0.2415,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13165,8 +12451,6 @@
       "gh_mins": 75,
       "backlog_months": 3.0,
       "backlog_weight": 0.5,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13178,8 +12462,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13192,8 +12474,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13206,8 +12486,6 @@
       "gh_mins": 960,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13220,8 +12498,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13233,8 +12509,6 @@
       "gh_mins": 90,
       "backlog_months": 0.07,
       "backlog_weight": 0.0764,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13247,8 +12521,6 @@
       "gh_mins": 210,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13260,8 +12532,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13273,8 +12543,6 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13286,8 +12554,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13299,8 +12565,6 @@
       "gh_mins": 240,
       "backlog_months": 0.75,
       "backlog_weight": 0.25,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13312,8 +12576,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13326,8 +12588,6 @@
       "gh_mins": 420,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13339,8 +12599,6 @@
       "gh_mins": 510,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13353,8 +12611,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13367,8 +12623,6 @@
       "gh_mins": 140,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13380,8 +12634,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13393,8 +12645,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13407,8 +12657,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13420,8 +12668,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13433,8 +12679,6 @@
       "gh_mins": 180,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13447,8 +12691,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13460,8 +12702,6 @@
       "gh_mins": 90,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13473,8 +12713,6 @@
       "gh_mins": 120,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13486,8 +12724,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13500,8 +12736,6 @@
       "gh_mins": 1800,
       "backlog_months": 1.0,
       "backlog_weight": 0.2887,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13514,8 +12748,6 @@
       "gh_mins": 20,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13527,8 +12759,6 @@
       "gh_mins": 60,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13538,8 +12768,6 @@
       "entry_class": "artifact",
       "human_mins": 106,
       "gh_mins": 106,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13551,8 +12779,6 @@
       "gh_mins": 90,
       "backlog_months": 0.25,
       "backlog_weight": 0.1443,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13562,8 +12788,6 @@
       "entry_class": "human",
       "human_mins": 16,
       "gh_mins": 90,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13575,8 +12799,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13588,8 +12810,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13602,8 +12822,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13616,8 +12834,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13629,8 +12845,6 @@
       "gh_mins": 45,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13642,8 +12856,6 @@
       "gh_mins": 360,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13656,8 +12868,6 @@
       "gh_mins": 180,
       "subtype": "augmentation",
       "gh_confidence": "medium",
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13669,8 +12879,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13683,8 +12891,6 @@
       "gh_mins": 100,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13696,8 +12902,6 @@
       "gh_mins": 1440,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13710,8 +12914,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13723,8 +12925,6 @@
       "gh_mins": 30,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13736,8 +12936,6 @@
       "gh_mins": 45,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13749,8 +12947,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13763,8 +12959,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13777,8 +12971,6 @@
       "gh_mins": 1500,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13791,8 +12983,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13804,8 +12994,6 @@
       "gh_mins": 330,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13817,8 +13005,6 @@
       "gh_mins": 150,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13830,8 +13016,6 @@
       "gh_mins": 2400,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13844,8 +13028,6 @@
       "gh_mins": 180,
       "backlog_months": 4.0,
       "backlog_weight": 0.5774,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13858,8 +13040,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 8,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13872,8 +13052,6 @@
       "gh_mins": 900,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13886,8 +13064,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "bypass",
       "participant_id": "ANON-001"
     },
@@ -13900,8 +13076,6 @@
       "gh_mins": 960,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13914,8 +13088,6 @@
       "gh_mins": 1800,
       "backlog_months": 2.0,
       "backlog_weight": 0.4082,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13928,8 +13100,6 @@
       "gh_mins": 720,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13942,8 +13112,6 @@
       "gh_mins": 240,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13956,8 +13124,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -13969,8 +13135,6 @@
       "gh_mins": 1800,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13983,8 +13147,6 @@
       "gh_mins": 1200,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 7,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -13997,8 +13159,6 @@
       "gh_mins": 480,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -14010,8 +13170,6 @@
       "gh_mins": 40,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 3,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -14023,8 +13181,6 @@
       "gh_mins": 1500,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "subtype": "augmentation",
       "participant_id": "ANON-001"
     },
@@ -14037,8 +13193,6 @@
       "gh_mins": 900,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 6,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -14050,8 +13204,6 @@
       "gh_mins": 300,
       "backlog_months": 0.0,
       "backlog_weight": 0,
-      "fwc": 5,
-      "fwc_source": "agent-blind",
       "participant_id": "ANON-001"
     },
     {
@@ -14062,8 +13214,6 @@
       "human_mins": 1,
       "gh_mins": 45,
       "subtype": "bypass",
-      "fwc": 4,
-      "fwc_source": "agent-blind",
       "gh_confidence": "review",
       "participant_id": "ANON-001"
     },

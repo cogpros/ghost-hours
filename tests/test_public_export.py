@@ -1,8 +1,8 @@
 """What a refreshed public dataset may hold, and what its counts and figures mean.
 
 Intent and source, one per test:
-- the agent's blind score is exported only after a look-back, and stays out of the sample
-  (owner's ruling, 2026-12-31);
+- a score an agent gave, blind or as the completion score, is exported only after a
+  look-back, and stays out of the sample (owner's ruling, 2026-12-31);
 - Regime R6 sessions stay out until the export can label their clock (owner's ruling,
   2026-12-31);
 - the rest are the counting, date, schema, warning and write-order bugs an audit of the
@@ -153,6 +153,27 @@ class PublicExportTests(unittest.TestCase):
         sample = result.stdout.split("Sample de-identified entry:", 1)[1]
         self.assertIn('"fwr": 7', sample)
         self.assertNotIn('"fwc_eom"', sample)
+
+    def test_an_agent_supplied_completion_score_ships_only_with_a_look_back(self) -> None:
+        export, result = self.exported(
+            {**MARCH_23, "fwc_source": "agent-blind"},
+            {**MARCH_25, "fwc_source": "agent-blind"},
+            {**APRIL_14, "fwc_source": "eom-blind"},
+            session("operator", "2026-04-30", 45, 90, 4, 5),
+            look_back("march-23", 7),
+        )
+        self.assertEqual(
+            [(e["date"], e.get("fwc"), e.get("fwc_source")) for e in export["entries"]],
+            [
+                ("2026-03-23", 5, "agent-blind"),
+                ("2026-03-25", None, None),
+                ("2026-04-14", None, None),
+                ("2026-04-30", 4, "operator"),
+            ],
+        )
+        sample = result.stdout.split("Sample de-identified entry:", 1)[1]
+        self.assertIn('"fwr": 7', sample)
+        self.assertNotIn('"fwc', sample)
 
     def test_an_unusable_look_back_unlocks_no_agent_score(self) -> None:
         export, result = self.exported(MARCH_23, look_back("march-23", None), MARCH_25, look_back("march-25", 11))

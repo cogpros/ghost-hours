@@ -239,7 +239,7 @@ Never reveal `fwc_eom` before `/ghost-hours retro` Step 5, and hide original `fw
 bash "[skill_dir]/scripts/ghost-hours-share.sh"
 ```
 
-The script prints counts, included/excluded fields, and a sample de-identified entry, allows printing the full JSON payload (`p`) before saving, persists `participant_id` if config is uninitialized, folds retrospections into their session rows so no `session_id` leaves the machine, and writes a local JSON file with zero network calls. Sessions inside an `exclude-export` window and sessions tagged `regime:R6` are left out and counted in the preview. The agent's `fwc_eom` is exported only for sessions with a retrospection and never appears in the sample entry. Relay any `WARNING` line.
+The script prints counts, included/excluded fields, and a sample de-identified entry, allows printing the full JSON payload (`p`) before saving, persists `participant_id` if config is uninitialized, folds retrospections into their session rows so no `session_id` leaves the machine, and writes a local JSON file with zero network calls. Sessions inside an `exclude-export` window and sessions tagged `regime:R6` are left out and counted in the preview. An agent's score (`fwc_eom`, or an agent-supplied `fwc`) is exported only for sessions with a retrospection and never appears in the sample entry. Relay any `WARNING` line.
 
 ## Important Rules
 
