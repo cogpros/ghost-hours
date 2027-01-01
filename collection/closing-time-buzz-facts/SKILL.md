@@ -28,7 +28,8 @@ this skill or print them. Set `BUZZ_RELAY_URL` to your community and
 existing CLI authentication; it does not select another identity on failure.
 
 State defaults to `${CLOSING_TIME_STATE:-$HOME/.closing-time/state}/closing-time-buzz`.
-`BUZZ_WORK_LOGS_DIR` optionally supplies the work-log directory. The bundled
+`BUZZ_WORK_LOGS_DIR` optionally supplies the work-log directory (default
+`~/.closing-time/buzz-work-logs`). The bundled
 Ghost Hours writer respects `GHOST_HOURS_LOG` and its normal configuration.
 Keep the repository intact so the shared writer and scoring references resolve.
 

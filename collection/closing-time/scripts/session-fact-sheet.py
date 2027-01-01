@@ -54,6 +54,10 @@ AGY_TOOL_NAMES = {
     "search_web": "Web",
 }
 
+# Grok records written while the agent works inside a turn. Startup records are left out:
+# a resumed CLI writes those before the next turn begins.
+GROK_TURN_ACTIVITY = {"first_token", "loop_started", "phase_changed", "tool_completed"}
+
 HOST_INJECTED_USER_PREFIXES = (
     "# AGENTS.md instructions for ",
     "<environment_context>",
@@ -65,6 +69,17 @@ def parse_ts(raw: str) -> datetime:
         raise ValueError("empty timestamp")
     normalized = raw[:-1] + "+00:00" if raw.endswith("Z") else raw
     return datetime.fromisoformat(normalized)
+
+
+def aware_ts(raw: object) -> bool:
+    try:
+        return parse_ts(raw).tzinfo is not None
+    except ValueError:
+        return False
+
+
+def is_conversational(event: dict) -> bool:
+    return event.get("type") in {"user", "assistant"} and isinstance(event.get("message"), dict)
 
 
 def to_local(dt: datetime) -> datetime:
@@ -313,6 +328,14 @@ def read_records(path: Path) -> list[dict]:
     return records
 
 
+def interrupted_turn_end(ts: str) -> dict:
+    """Close a turn that has no turn_ended, as Ctrl-C or a killed CLI can leave it.
+
+    Ending it at its last recorded work keeps agent time out of the operator's wait.
+    """
+    return {"type": "assistant", "timestamp": ts, "message": {"content": []}}
+
+
 def grok_events(path: Path, records: list[dict]) -> list[dict]:
     queries: list[str] = []
     for record in records:
@@ -334,8 +357,11 @@ def grok_events(path: Path, records: list[dict]) -> list[dict]:
     query_index = 0
     active = False
     previous = None
+    last_activity = None
     for event in native_events:
         kind = event.get("type")
+        if active and kind in GROK_TURN_ACTIVITY and aware_ts(event.get("ts")):
+            last_activity = event["ts"]
         if kind not in {"turn_started", "turn_ended", "tool_started", "tool_ended"}:
             continue
         ts = event.get("ts")
@@ -344,12 +370,12 @@ def grok_events(path: Path, records: list[dict]) -> list[dict]:
         parsed = parse_ts(ts)
         if parsed.tzinfo is None or (previous is not None and parsed < previous):
             raise ValueError("Grok timestamps must be ordered and timezone aware")
-        previous = parsed
 
         if kind == "turn_started":
-            if active:
-                raise ValueError("Overlapping Grok turns; timing join unavailable")
+            if active and last_activity and previous < parse_ts(last_activity) <= parsed:
+                out.append(interrupted_turn_end(last_activity))
             active = True
+            last_activity = None
             out.append({"type": "user", "timestamp": ts, "message": {"content": queries[query_index]}})
             query_index += 1
         else:
@@ -361,6 +387,9 @@ def grok_events(path: Path, records: list[dict]) -> list[dict]:
             out.append({"type": "assistant", "timestamp": ts, "message": {"content": content}})
             if kind == "turn_ended":
                 active = False
+        previous = parsed
+    if active and last_activity and previous < parse_ts(last_activity):
+        out.append(interrupted_turn_end(last_activity))
     return out
 
 
@@ -484,7 +513,7 @@ def bind_transcript(args: argparse.Namespace) -> tuple[Path, str, list[dict]]:
 
     events = [normalize_event(e) for e in records]
     for event in events:
-        if event.get("type") not in {"user", "assistant"} or not isinstance(event.get("message"), dict):
+        if not is_conversational(event):
             continue
         try:
             parsed = parse_ts(event["timestamp"])
@@ -541,6 +570,13 @@ def main() -> int:
                 pass
     if not timestamps:
         sys.exit("No timestamped events.")
+
+    # A time without a zone has no place among zoned ones. Side records drop out of the
+    # timing; a message cannot, because its minutes would silently disappear.
+    if any(ts.tzinfo is not None for ts, _ in timestamps):
+        if any(ts.tzinfo is None and is_conversational(event) for ts, event in timestamps):
+            sys.exit("Conversational timestamp has no timezone; mechanical timing unavailable")
+        timestamps = [(ts, event) for ts, event in timestamps if ts.tzinfo is not None]
 
     timestamps.sort(key=lambda pair: pair[0])
     first_ts = timestamps[0][0]

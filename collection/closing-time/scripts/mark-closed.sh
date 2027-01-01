@@ -22,6 +22,13 @@ if [[ -z "$SESSION_ID" ]]; then
   exit 1
 fi
 
+# The ID names the marker file. Same rule as SAFE_SESSION_ID_RE in cli-close.py; the C
+# locale keeps A-Z to ASCII.
+if ! (LC_ALL=C; [[ "$SESSION_ID" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,159}$ ]]); then
+  echo "ERROR: unsafe session ID; refused without repeating it. No marker written." >&2
+  exit 1
+fi
+
 mkdir -p "$PER_SESSION_DIR"
 
 TS="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"

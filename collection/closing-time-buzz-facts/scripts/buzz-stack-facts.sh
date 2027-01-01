@@ -32,6 +32,8 @@ TARGET = os.environ["TARGET_DATE"]
 STATE = os.environ["STATE_DIR"]
 OPERATOR = os.environ.get("BUZZ_OPERATOR_NAME", "operator")
 OPERATOR_PUBKEY = os.environ.get("BUZZ_OPERATOR_PUBKEY", "")
+WORK_LOG_DIR = os.path.expanduser(
+    os.environ.get("BUZZ_WORK_LOGS_DIR", "~/.closing-time/buzz-work-logs"))
 GAP_CAP = 30 * 60          # cap any single human/agent gap at 30 min
 QUIET_HOURS = 6            # thread with no msg in 6h of day-end = went-quiet
 
@@ -196,7 +198,6 @@ for cid, d in chan_data.items():
         })
 
 if os.environ.get("OUTPUT_JSON") == "1":
-    work_log_dir = os.path.expanduser(os.environ.get("BUZZ_WORK_LOGS_DIR", "~/.buzz/WORK_LOGS"))
     print(json.dumps({
         "date": TARGET, "window_start": day_start, "window_end": day_end,
         "window_note": window_note, "relay": os.environ["BUZZ_RELAY_URL"],
@@ -208,7 +209,7 @@ if os.environ.get("OUTPUT_JSON") == "1":
         "roster": {name: {"msgs": r["msgs"], "last": r["last"], "channels": sorted(r["chans"])}
                    for name, r in roster.items()},
         "canvases": {d["name"]: d["canvas"] for d in chan_data.values()},
-        "work_logs": sorted(glob.glob(os.path.join(work_log_dir, f"*{TARGET}*"))),
+        "work_logs": sorted(glob.glob(os.path.join(WORK_LOG_DIR, f"*{TARGET}*"))),
         "closed_thread_count": len(closed_roots),
     }))
     sys.exit(0)
@@ -251,8 +252,7 @@ for cid, d in chan_data.items():
     else:
         print(f"- {d['name']}: MISSING")
 print()
-work_log_dir = os.path.expanduser(os.environ.get("BUZZ_WORK_LOGS_DIR", "~/.buzz/WORK_LOGS"))
-logs = sorted(glob.glob(os.path.join(work_log_dir, f"*{TARGET}*")))
+logs = sorted(glob.glob(os.path.join(WORK_LOG_DIR, f"*{TARGET}*")))
 print(f"## WORK_LOGS ({TARGET})")
 for p in logs:
     print(f"- {os.path.basename(p)}")
