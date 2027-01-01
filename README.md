@@ -202,11 +202,11 @@ Illustrative local entry:
 The de-identified export ships in this repo at [`dataset/ghost-hours-export-2026-12-06.json`](dataset/ghost-hours-export-2026-12-06.json): 1077 records (1053 sessions + 24 methodology notes) from ANON-001, as of 2026-12-06.
 <!-- dataset-line:end -->
 
-Fields included per entry: `participant_id`, `date`, `type`, `entry_class`, `subtype`, `human_mins`, `gh_mins`, `gh_confidence`, `backlog_months`, `backlog_weight`, `fwc`, `fwc_source`, `fwc_eom`, `fwr`, `fwr_source`, `schema_version`.
+Fields included per entry: `participant_id`, `date`, `type`, `entry_class`, `subtype`, `human_mins`, `gh_mins`, `gh_confidence`, `backlog_months`, `backlog_weight`, `fwc`, `fwc_source`, `fwc_eom`, `fwr`, `fwr_source`, `schema_version`. The agent's blind score (`fwc_eom`) is exported only for sessions that have a retrospection; exports dated before 2026-12-31 carried it on every row that had one.
 
 Fields excluded: descriptions, notes, `fwr_note`, project names, all tag values, `seat`, timestamps, `session_id`, and any local extension keys. Every tag value, including `condition:example`, is stripped from emitted export JSON.
 
-Sessions left out: pilot rows inside a window that a methodology note tags `exclude-export` appear in neither the export nor the figures above. See [Export Exclusion Windows](SPEC.md#export-exclusion-windows).
+Sessions left out: pilot rows inside a window that a methodology note tags `exclude-export` appear in neither the export nor the figures above. See [Export Exclusion Windows](SPEC.md#export-exclusion-windows). Sessions tagged `regime:R6` (from 2026-12-26) are also left out, because their minutes measure card time instead of paired working time. See [Regime R6](SPEC.md#regime-r6-card-time-from-2026-12-26).
 
 Apache-2.0, same as the rest of the repository.
 

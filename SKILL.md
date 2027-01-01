@@ -143,7 +143,7 @@ The user can confirm or adjust. Entries above 25x are auto-tagged `gh_confidence
 Then ask: `"How confident is that estimate? (low / medium / high)"`
 
 **Step 6: Backlog**
-Ask: `"How long was this waiting? (months, or 0 if new)"` (whole numbers or decimals such as `1.5` are accepted).
+Ask: `"How long was this waiting? (months, or 0 if new)"` (whole numbers or decimals such as `1.5` are accepted). `0` or `new` is stored as `0`. `not sure` leaves `backlog_months` out. `advance.sh` refuses other units, such as `2 years`, and ranges: ask the user for one number of months.
 
 **Step 7: Description and Log**
 Feed your concise summary (`<= 280` chars) to `advance.sh --answer "<desc>"`, then run `log-ghost-hours.sh --from-state` so `fwc_eom` and state tags pass directly from disk without printing `fwc_eom`:
@@ -155,7 +155,7 @@ bash "[skill_dir]/scripts/log-ghost-hours.sh" \
   [--tags "tag1,tag2"] [--project name]
 ```
 
-Then finish the state machine with `bash "[skill_dir]/scripts/advance.sh" --answer "logged"`.
+This also finishes the state machine. `--from-state` works only at the `log` step and clears the state once the row is written, so each flow logs one row. If it says the flow is not at its log step, the entry is already logged or a question is still open: check the log, and never re-enter the entry with flags. If the row was refused, the state is kept: fix the cause and run it again.
 
 For direct non-interactive logging without `advance.sh`:
 
@@ -192,12 +192,12 @@ A row dated 2026-12-26 or later takes only the operator's own FW-C: `agent-blind
 bash "[skill_dir]/scripts/ghost-hours-stats.sh" [--week | --month | --since YYYY-MM-DD]
 ```
 
-Display the aggregate output (including overall Leverage, Speed Leverage, and Unlock CR). When it prints a `Left out` line, relay it: those sessions sit inside an `exclude-export` window and are in none of the figures.
+Display the aggregate output (including overall Leverage, Speed Leverage, and Unlock CR). When it prints a `Left out` line, relay it. Sessions inside an `exclude-export` window are in none of the figures. Regime R6 sessions (tagged `regime:R6`) are counted, but their minutes are card time and stay out of the hours and ratios.
 
 ## /ghost-hours why
 
-Read the active log via `ghost_hours_writer.apply_amendments(ghost_hours_writer.read_log())`.
-Display the last 5 `speed`/`unlock` entries where `fwc >= 5` with: date, description, FW-C score, verbatim note (if present), and type/subtype. If none exist, say `"No high-weight sessions logged yet."`
+Read `ghost_hours_writer.sessions_awaiting_retrospection(ghost_hours_writer.read_log())`: operator-scored sessions with no retrospection yet, outside any `exclude-export` window.
+Display the last 5 of them where `fwc >= 5` with: date, description, FW-C score, verbatim note (if present), and type/subtype. If none exist, say `"No high-weight sessions logged yet."`
 
 ## /ghost-hours retro
 
@@ -205,7 +205,7 @@ Retrospective felt-weight collection. Follow the same one-question-per-message p
 
 ### Flow
 
-1. Read session entries via `ghost_hours_writer.split_export_excluded(ghost_hours_writer.apply_amendments(ghost_hours_writer.read_log()))[0]`, which leaves out sessions inside an `exclude-export` window. Show the last 10 `speed`/`unlock` sessions with: **date, `session_id` (first 8 chars), and `desc` ONLY**. **Hide both `fwc` and `fwc_eom`** so neither prior score anchors FW-R.
+1. Read session entries via `ghost_hours_writer.sessions_awaiting_retrospection(ghost_hours_writer.read_log())`, which leaves out sessions that already have a retrospection, have no operator FW-C, or sit inside an `exclude-export` window. Show the last 10 with: **date, `session_id` (first 8 chars), and `desc` ONLY**. **Hide both `fwc` and `fwc_eom`** so neither prior score anchors FW-R.
 2. User picks a session.
 3. Show the FW-C anchor chart. Ask verbatim:
    `"Knowing what followed, how heavy was this really? (1-10)"`
@@ -218,7 +218,7 @@ Retrospective felt-weight collection. Follow the same one-question-per-message p
    - Calibration delta (`FW-C - FW-R`): `[X - Y]`
    - Alignment delta (`FW-C - Agent FW-C`): `[X - Z]`
 6. Discuss what shifted and why.
-7. Append the retrospection record via `ghost_hours_writer.build_retrospection_entry(...)` and `ghost_hours_writer.log_entry(...)` keyed by `session_id`.
+7. Append the retrospection record via `ghost_hours_writer.build_retrospection_entry(...)` and `ghost_hours_writer.log_entry(...)` keyed by `session_id`. Each session takes one retrospection: `log_entry` refuses a second, because the reveal ends the blind.
 
 ### Blind Protocol
 
@@ -229,6 +229,7 @@ Never reveal `fwc_eom` before `/ghost-hours retro` Step 5, and hide original `fw
 1. Show the last 10 resolved session entries (`date`, `session_id` first 8 chars, `desc`, `type`).
 2. User picks one and names fields to update.
 3. Run `bash "[skill_dir]/scripts/log-ghost-hours.sh" --amend <session-id-prefix> <field flags>`.
+   `--fwc` records the score as the operator's (`fwc_source: "operator"`) unless `--fwc-source` says otherwise. A session above 25x is marked `gh_confidence: "review"` when its minutes or confidence change. Once a session has a retrospection, `fwc` and `fwc_eom` can no longer change.
    The script validates the resulting row against `ghost_hours_writer.validate_amendment_changes` before appending an immutable `amendment` record; the original row stays untouched.
 4. Say: `"Amendment logged. Original preserved. Reports will show the corrected values."`
 
@@ -238,7 +239,7 @@ Never reveal `fwc_eom` before `/ghost-hours retro` Step 5, and hide original `fw
 bash "[skill_dir]/scripts/ghost-hours-share.sh"
 ```
 
-The script prints counts, included/excluded fields, and a sample de-identified entry, allows printing the full JSON payload (`p`) before saving, persists `participant_id` if config is uninitialized, folds retrospections into their session rows so no `session_id` leaves the machine, and writes a local JSON file with zero network calls. Sessions inside an `exclude-export` window are left out and counted in the preview.
+The script prints counts, included/excluded fields, and a sample de-identified entry, allows printing the full JSON payload (`p`) before saving, persists `participant_id` if config is uninitialized, folds retrospections into their session rows so no `session_id` leaves the machine, and writes a local JSON file with zero network calls. Sessions inside an `exclude-export` window and sessions tagged `regime:R6` are left out and counted in the preview. The agent's `fwc_eom` is exported only for sessions with a retrospection and never appears in the sample entry. Relay any `WARNING` line.
 
 ## Important Rules
 
@@ -265,7 +266,7 @@ Step 4 (event_label = "TBI"):
   "Could you have learned to do this before TBI?" -> User: Yes -> subtype = "bypass", tag = "tbi-recovery"
 Step 5: Agent estimates 6-10 hours -> User: 6 hours (gh=360, human=45, 8.0x) -> Confidence: high
 Step 6: "How long was this waiting? (months, or 0 if new)" -> User: 2
-Step 7: advance.sh --answer "<desc>", then log-ghost-hours.sh --from-state --source claude-cli, then advance.sh --answer "logged".
+Step 7: advance.sh --answer "<desc>", then log-ghost-hours.sh --from-state --source claude-cli, which logs the row and finishes the flow.
 ```
 
 Scorecard verification: see `references/output-scorecard.md`.

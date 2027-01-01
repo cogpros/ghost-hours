@@ -24,6 +24,30 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 RUNTIMES = ("agy", "claude", "codex", "grok")
 SAFE_SESSION_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,159}")
+UNRECOGNIZED_ARG_ERROR = "Error: Unrecognized argument; refused without repeating it."
+
+
+class _NoEchoArgumentParser(argparse.ArgumentParser):
+    """Refuse unrecognized or invalid CLI tokens without echoing them.
+
+    A silent score mistyped as an option or choice must not print before retro.
+    Disabling allow_abbrev also prevents prefix-match errors from echoing the token.
+    """
+
+    def __init__(self, *args, **kwargs) -> None:
+        kwargs.setdefault("allow_abbrev", False)
+        super().__init__(*args, **kwargs)
+
+    def error(self, message: str) -> None:
+        if (
+            message.startswith("unrecognized arguments:")
+            or "invalid choice:" in message
+            or "ignored explicit argument" in message
+            or message.startswith("ambiguous option:")
+        ):
+            self.exit(2, f"{UNRECOGNIZED_ARG_ERROR}\n")
+        self.print_usage(sys.stderr)
+        self.exit(2, f"{self.prog}: error: {message}\n")
 
 
 def read_json(path: Path) -> dict:
@@ -155,7 +179,7 @@ def cmd_seal(args: argparse.Namespace, binding: dict) -> None:
         )
 
     binding["event_emitted"] = True
-    save_json_atomic(Path(args.binding), binding)
+    save_json_atomic(args.binding, binding)
     print(
         json.dumps(
             {
@@ -171,7 +195,7 @@ def cmd_seal(args: argparse.Namespace, binding: dict) -> None:
 
 def main() -> None:
     os.umask(0o077)
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = _NoEchoArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
     prep = sub.add_parser("prepare")
@@ -181,11 +205,11 @@ def main() -> None:
     prep.add_argument("--transcript", required=True)
 
     seal_cmd = sub.add_parser("seal")
-    seal_cmd.add_argument("--binding", required=True)
+    seal_cmd.add_argument("--binding", type=lambda raw: Path(raw).expanduser(), required=True)
     seal_cmd.add_argument("--fact-sheet", required=True)
 
     args = parser.parse_args()
-    sid = args.session_id if args.command == "prepare" else read_json(Path(args.binding))["session_id"]
+    sid = args.session_id if args.command == "prepare" else read_json(args.binding)["session_id"]
     if not SAFE_SESSION_ID_RE.fullmatch(sid):
         raise ValueError("Unsafe session ID")
 
@@ -196,7 +220,7 @@ def main() -> None:
         if args.command == "prepare":
             cmd_prepare(args)
         else:
-            cmd_seal(args, read_json(Path(args.binding)))
+            cmd_seal(args, read_json(args.binding))
 
 
 if __name__ == "__main__":

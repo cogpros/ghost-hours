@@ -4,7 +4,9 @@
 # Uses an explicit field allow-list: strips descriptions, notes, projects, all tag
 # values, timestamps, seat labels, session IDs, and any local extension keys.
 # Retrospection scores are folded into their session rows before session_id is dropped.
-# Leaves out Infinitary sessions inside a window a methodology note tags exclude-export.
+# Exports the agent's blind score only on sessions that already have a look-back.
+# Leaves out Infinitary sessions inside a window a methodology note tags exclude-export,
+# and Regime R6 sessions, whose minutes run on a different clock (SPEC.md, "Regime R6").
 #
 # Usage:
 #   ghost-hours-share.sh                           # interactive preview (y / p / n)
@@ -60,17 +62,81 @@ spec.loader.exec_module(w)
 persist_config = no_save_config != "true"
 config = w.load_config(persist=persist_config)
 raw_entries = w.read_log()
+
+R6_TAG = "regime:R6"
+
+
+def split_r6(raw, resolved):
+    """Split resolved entries into (kept entries, R6 sessions), dropping R6 look-backs."""
+    # apply_amendments keeps one row per non-amendment entry, in order. The logged row is
+    # checked too, because an amendment can replace the tag list or the type.
+    logged = [e for e in raw if e.get("type") != "amendment"]
+    kept, held = [], []
+    for before, after in zip(logged, resolved):
+        tagged = R6_TAG in (before.get("tags") or []) or R6_TAG in (after.get("tags") or [])
+        is_r6 = tagged and before.get("type") in ("speed", "unlock")
+        (held if is_r6 else kept).append(after)
+    held_ids = {e["session_id"] for e in held if e.get("session_id")}
+    kept = [
+        e for e in kept
+        if e.get("type") != "retrospection" or e.get("session_id") not in held_ids
+    ]
+    return kept, held
+
+
+def export_day(entry):
+    day = w.entry_day(entry)
+    if day is None:
+        print(
+            f"Error: {entry.get('type')} row {entry.get('session_id')} has an unreadable date; "
+            "nothing exported.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    return day.isoformat()
+
+
+def usable_retrospections(rows):
+    """Keep each session's first look-back: a later one was scored after the reveal."""
+    usable, seen = [], set()
+    for row in rows:
+        sid = row.get("session_id")
+        fwr = row.get("fwr")
+        if isinstance(fwr, bool) or not isinstance(fwr, int) or not 1 <= fwr <= 10:
+            print(f"WARNING: Skipping retrospection of '{sid}': fwr is not 1-10.", file=sys.stderr)
+            continue
+        if sid and sid in seen:
+            print(
+                f"WARNING: Skipping a later retrospection of '{sid}'; the first one stands.",
+                file=sys.stderr,
+            )
+            continue
+        seen.add(sid)
+        usable.append(row)
+    return usable
+
+
 try:
-    entries, excluded = w.split_export_excluded(w.apply_amendments(raw_entries))
+    entries, r6_held = split_r6(raw_entries, w.apply_amendments(raw_entries))
+    entries, excluded = w.split_export_excluded(entries)
 except w.ValidationError as exc:
     print(f"Error: {exc}", file=sys.stderr)
     sys.exit(1)
 
-sessions = [e for e in entries if e.get("type") in ("speed", "unlock", "methodology-note")]
-retros = [e for e in entries if e.get("type") == "retrospection"]
+left_out = []
+if excluded:
+    left_out.append(f"Left out: {len(excluded)} Infinitary session(s) inside an exclude-export window")
+if r6_held:
+    left_out.append(f"Left out: {len(r6_held)} Regime R6 session(s), measured in card time")
 
-if not sessions:
+records = [e for e in entries if e.get("type") in ("speed", "unlock", "methodology-note")]
+session_count = sum(1 for e in records if e["type"] != "methodology-note")
+retros = usable_retrospections(e for e in entries if e.get("type") == "retrospection")
+
+if not records:
     print("No sessions to export.")
+    for line in left_out:
+        print(line)
     sys.exit(0)
 
 # Strict allow-list is the privacy boundary: only de-identified schema fields survive.
@@ -86,7 +152,6 @@ KEEP_FIELDS = {
     "backlog_weight",
     "fwc",
     "fwc_source",
-    "fwc_eom",
     "schema_version",
 }
 RETRO_KEEP = {"date", "type", "fwr", "fwr_source", "schema_version"}
@@ -95,7 +160,7 @@ participant_id = config.get("participant_id", "unknown")
 
 # Fold retrospection scores only when exactly one speed/unlock row owns that session_id.
 session_id_counts = {}
-for item in sessions:
+for item in records:
     if item.get("type") in ("speed", "unlock") and item.get("session_id"):
         sid = item["session_id"]
         session_id_counts[sid] = session_id_counts.get(sid, 0) + 1
@@ -123,7 +188,7 @@ x_suppressed_projects = 0
 export_entries = []
 matched_retro_sids = set()
 
-for item in sessions:
+for item in records:
     if item.get("tags"):
         x_suppressed_tags += 1
     if item.get("project"):
@@ -132,10 +197,14 @@ for item in sessions:
     if stripped.get("fwc_source") == "eom-blind":
         stripped["fwc_source"] = "agent-blind"
     stripped["participant_id"] = participant_id
+    stripped["date"] = export_day(item)
 
     retro = retro_by_session.get(item.get("session_id")) if item.get("type") in ("speed", "unlock") else None
     if retro is not None:
         stripped["fwr"] = retro["fwr"]
+        # The agent's score stays blind until a look-back has revealed it.
+        if item.get("fwc_eom") is not None:
+            stripped["fwc_eom"] = item["fwc_eom"]
         if retro.get("fwr_source"):
             stripped["fwr_source"] = retro["fwr_source"]
         matched_retro_sids.add(item["session_id"])
@@ -145,7 +214,7 @@ for retro in retros:
     if retro.get("session_id") in matched_retro_sids:
         continue
     stripped = {k: v for k, v in retro.items() if k in RETRO_KEEP}
-    stripped.setdefault("date", str(retro.get("ts", ""))[:10])
+    stripped["date"] = export_day(retro)
     stripped["participant_id"] = participant_id
     export_entries.append(stripped)
 
@@ -154,7 +223,7 @@ export_payload = {
     "schema_version": w.SCHEMA_VERSION,
     "participant_id": participant_id,
     "export_date": datetime.now().strftime("%Y-%m-%d"),
-    "session_count": len(sessions),
+    "session_count": session_count,
     "retrospection_count": len(retros),
     "x_suppressed_tags": x_suppressed_tags,
     "x_suppressed_projects": x_suppressed_projects,
@@ -164,26 +233,34 @@ export_payload = {
 export_json = json.dumps(export_payload, indent=2, ensure_ascii=False)
 size_bytes = len(export_json.encode("utf-8"))
 if size_bytes > 1_000_000:
-    print(f"WARNING: Export is {size_bytes} bytes (>1MB limit). Consider exporting a date range.")
+    print(
+        f"WARNING: Export is {size_bytes} bytes (>1MB limit). Consider exporting a date range.",
+        file=sys.stderr,
+    )
 
 print()
 print("=== GHOST HOURS SHARE EXPORT PREVIEW ===")
 print(f"Participant: {participant_id[:8]}...")
-print(f"Records: {len(sessions)} (sessions + methodology notes)")
+print(f"Sessions: {session_count}")
+print(f"Methodology notes: {len(records) - session_count}")
 print(f"Retrospections: {len(retros)}")
-if excluded:
-    print(f"Left out: {len(excluded)} Infinitary session(s) inside an exclude-export window")
+for line in left_out:
+    print(line)
 print(f"Size: {size_bytes:,} bytes")
 print()
 print("Fields included: participant_id, date, type, entry_class, subtype, human_mins,")
 print("  gh_mins, gh_confidence, backlog_months, backlog_weight, fwc, fwc_source,")
-print("  fwc_eom (agent's blind estimate), fwr, fwr_source, schema_version")
+print("  fwr, fwr_source, schema_version, and fwc_eom (agent's blind estimate) only on")
+print("  sessions that have a look-back")
 print()
 print("Fields EXCLUDED: desc, note, fwr_note, project, tags, ts, seat, session_id")
 print("  (all tag values are excluded)")
 print()
 print("Sample de-identified entry:")
-print(json.dumps(export_entries[0], indent=2, ensure_ascii=False))
+sample = {k: v for k, v in export_entries[0].items() if k != "fwc_eom"}
+print(json.dumps(sample, indent=2, ensure_ascii=False))
+if "fwc_eom" in export_entries[0]:
+    print("(fwc_eom is in this entry and left out of the sample)")
 print()
 
 if auto_yes != "true":

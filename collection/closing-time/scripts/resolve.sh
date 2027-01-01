@@ -60,7 +60,8 @@ cmd_resolve() {
     exit 1
   fi
 
-  local id="res-$(date +%s)"
+  local id
+  id="res-$(date +%s)"
   local ts
   ts="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
   local date_local
@@ -117,15 +118,15 @@ cmd_list() {
     return 0
   fi
 
-  python3 -c "
+  python3 - "$RESOLVED_FILE" "$days" <<'PY'
 import json, sys
 from datetime import datetime, timedelta
 
-days = int('$days')
+resolved_file, days = sys.argv[1], int(sys.argv[2])
 cutoff = (datetime.now() - timedelta(days=days)).strftime('%Y-%m-%d')
 count = 0
 
-with open('$RESOLVED_FILE') as f:
+with open(resolved_file) as f:
     for line in f:
         line = line.strip()
         if not line:
@@ -138,15 +139,15 @@ with open('$RESOLVED_FILE') as f:
                 item = e.get('item', '?')
                 reason = e.get('reason', '')
                 date = e.get('date', '')
-                print(f'[{t}] \"{item}\" -- {reason} ({date})')
+                print(f'[{t}] "{item}" -- {reason} ({date})')
         except json.JSONDecodeError:
             continue
 
 if count == 0:
     print(f'No resolved items in the last {days} days.')
 else:
-    print(f'\\n{count} items resolved in the last {days} days.')
-"
+    print(f'\n{count} items resolved in the last {days} days.')
+PY
   return 0
 }
 
@@ -164,13 +165,13 @@ cmd_check() {
     return 0
   fi
 
-  python3 -c "
+  python3 - "$RESOLVED_FILE" "$query" <<'PY'
 import json, sys
 
-query = '''$query'''.lower()
+resolved_file, query = sys.argv[1], sys.argv[2].lower()
 found = 0
 
-with open('$RESOLVED_FILE') as f:
+with open(resolved_file) as f:
     for line in f:
         line = line.strip()
         if not line:
@@ -183,13 +184,14 @@ with open('$RESOLVED_FILE') as f:
                 t = e.get('type', '?')
                 reason = e.get('reason', '')
                 date = e.get('date', '')
-                print(f'[{t}] \"{e.get(\"item\", \"?\")}\" -- {reason} ({date})')
+                original = e.get('item', '?')
+                print(f'[{t}] "{original}" -- {reason} ({date})')
         except json.JSONDecodeError:
             continue
 
 if found == 0:
     print('Not found in resolved items.')
-"
+PY
   return 0
 }
 

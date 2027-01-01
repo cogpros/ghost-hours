@@ -2,7 +2,7 @@
 """Regenerate the shipped dataset and README snapshot blocks from one validated export.
 
 Stages the de-identified export in a temporary directory and validates it completely
-before writing anything to dataset/ or README.md. Exits non-zero without touching
+(schema/export.schema.json included) before writing anything to dataset/ or README.md. Exits non-zero without touching
 share/, dataset/, or README.md on any validation failure or under --dry-run.
 
 Usage:
@@ -17,7 +17,9 @@ from __future__ import annotations
 
 from datetime import date
 import json
+import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -26,6 +28,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 README = REPO_ROOT / "README.md"
 DATASET_DIR = REPO_ROOT / "dataset"
+EXPORT_SCHEMA = REPO_ROOT / "schema" / "export.schema.json"
 
 FORBIDDEN_FIELDS = {
     "desc",
@@ -66,32 +69,81 @@ def run_staged_export(staging_file: Path) -> dict:
         capture_output=True,
         text=True,
     )
+    # Skipped log lines and look-backs are reported there even when the export succeeds.
+    sys.stderr.write(result.stderr)
     if result.returncode != 0:
-        detail = (result.stderr or result.stdout).strip()[:400]
-        fail(f"share export failed: {detail}")
+        fail(f"share export failed with exit code {result.returncode}")
     if not staging_file.is_file():
         fail("share export did not produce staged export file")
     return json.loads(staging_file.read_text(encoding="utf-8"))
 
 
+JSON_TYPES = {
+    "object": lambda v: isinstance(v, dict),
+    "array": lambda v: isinstance(v, list),
+    "string": lambda v: isinstance(v, str),
+    # bool is an int subclass in Python and a separate type in JSON Schema.
+    "integer": lambda v: isinstance(v, int) and not isinstance(v, bool),
+    "number": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
+}
+SCHEMA_KEYWORDS = {
+    "$schema", "title", "description", "type", "const", "enum", "pattern", "minimum",
+    "maximum", "required", "properties", "additionalProperties", "items",
+}
+
+
+def schema_faults(value, schema: dict, where: str = "export") -> list[str]:
+    """Check a value against the JSON Schema keywords export.schema.json uses.
+
+    The toolkit takes no third-party packages, so this covers that subset only and refuses
+    any other keyword: a rule added to the schema later cannot be skipped silently. Faults
+    name the place and the rule, never the value.
+    """
+    unknown = sorted(set(schema) - SCHEMA_KEYWORDS)
+    if unknown or schema.get("additionalProperties", False) is not False:
+        fail(f"{EXPORT_SCHEMA.name} uses a rule this script cannot check at {where}: {unknown}")
+
+    if "type" in schema and not JSON_TYPES[schema["type"]](value):
+        return [f"{where} is not of type {schema['type']}"]
+    faults = []
+    if "const" in schema and value != schema["const"]:
+        faults.append(f"{where} is not {schema['const']!r}")
+    if "enum" in schema and value not in schema["enum"]:
+        faults.append(f"{where} is not one of {schema['enum']}")
+    # Python's $ also matches before a trailing newline; JSON Schema's does not.
+    if "pattern" in schema and not re.search(re.sub(r"\$$", r"\\Z", schema["pattern"]), value, re.ASCII):
+        faults.append(f"{where} does not match {schema['pattern']}")
+    if "minimum" in schema and value < schema["minimum"]:
+        faults.append(f"{where} is below {schema['minimum']}")
+    if "maximum" in schema and value > schema["maximum"]:
+        faults.append(f"{where} is above {schema['maximum']}")
+    faults += [f"{where} is missing {key}" for key in schema.get("required", []) if key not in value]
+    properties = schema.get("properties", {})
+    if "additionalProperties" in schema:
+        faults += [f"{where} has unknown field {key}" for key in sorted(set(value) - set(properties))]
+    for key, rule in properties.items():
+        if key in value:
+            faults += schema_faults(value[key], rule, f"{where}.{key}")
+    if "items" in schema:
+        for idx, item in enumerate(value):
+            faults += schema_faults(item, schema["items"], f"{where}[{idx}]")
+    return faults
+
+
 def validate(export: dict) -> None:
-    required_top = (
-        "dataset",
-        "schema_version",
-        "participant_id",
-        "export_date",
-        "session_count",
-        "entries",
-    )
-    for key in required_top:
-        if key not in export:
-            fail(f"export missing top-level key: {key}")
-    if not export["entries"]:
-        fail("export has zero entries")
-    for idx, entry in enumerate(export["entries"]):
+    for idx, entry in enumerate(export.get("entries", [])):
         leaked = FORBIDDEN_FIELDS & set(entry.keys())
         if leaked:
             fail(f"entry {idx} leaks forbidden field(s): {sorted(leaked)}")
+
+    if not EXPORT_SCHEMA.is_file():
+        fail(f"cannot check the export: {EXPORT_SCHEMA} is missing")
+    faults = schema_faults(export, json.loads(EXPORT_SCHEMA.read_text(encoding="utf-8")))
+    if faults:
+        shown = "\n  ".join(faults[:20])
+        fail(f"export breaks {EXPORT_SCHEMA.name} in {len(faults)} place(s):\n  {shown}")
+    if not export["entries"]:
+        fail("export has zero entries")
 
     prior = sorted(DATASET_DIR.glob("ghost-hours-export-*.json"))
     if prior:
@@ -108,9 +160,9 @@ def render_stats_block(export: dict) -> tuple[int, str]:
     entries = export["entries"]
     sessions = [e for e in entries if e.get("type") in ("speed", "unlock")]
     humans = [e for e in sessions if e.get("entry_class") == "human"]
-    dates = sorted(e["date"] for e in entries if e.get("date"))
-    if not dates:
-        fail("export entries contain no valid dates")
+    if not sessions:
+        fail("export has no speed or unlock sessions")
+    dates = sorted(e["date"] for e in sessions)
 
     first_day = date.fromisoformat(dates[0])
     last_day = date.fromisoformat(dates[-1])
@@ -149,10 +201,14 @@ def render_dataset_line(export: dict, filename: str) -> str:
     entries = export["entries"]
     sessions = sum(1 for e in entries if e.get("type") in ("speed", "unlock"))
     notes = sum(1 for e in entries if e.get("type") == "methodology-note")
+    retros = sum(1 for e in entries if e.get("type") == "retrospection")
+    parts = f"{sessions} sessions + {notes} methodology notes"
+    if retros:
+        parts += f" + {retros} standalone retrospections"
     return (
         f"The de-identified export ships in this repo at "
         f"[`dataset/{filename}`](dataset/{filename}): {len(entries)} records "
-        f"({sessions} sessions + {notes} methodology notes) from "
+        f"({parts}) from "
         f"{export['participant_id']}, as of {export['export_date']}."
     )
 
@@ -192,14 +248,19 @@ def main() -> None:
     updated_readme = splice(readme_text, STATS_START, STATS_END, stats_block)
     updated_readme = splice(updated_readme, DATASET_START, DATASET_END, dataset_line)
 
+    # Prior exports go last, so a failed write at any step leaves the file README links to.
     DATASET_DIR.mkdir(exist_ok=True)
-    for old_file in DATASET_DIR.glob("ghost-hours-export-*.json"):
-        old_file.unlink()
-    (DATASET_DIR / filename).write_text(
-        json.dumps(export, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
+    new_file = DATASET_DIR / filename
+    partial = DATASET_DIR / f".{filename}.partial"
+    try:
+        partial.write_text(json.dumps(export, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(partial, new_file)
+    finally:
+        partial.unlink(missing_ok=True)
     README.write_text(updated_readme, encoding="utf-8")
+    for old_file in DATASET_DIR.glob("ghost-hours-export-*.json"):
+        if old_file != new_file:
+            old_file.unlink()
     print(
         f"Refreshed: dataset/{filename} ({len(export['entries'])} records), "
         f"README stats + dataset line ({span_days} days)."

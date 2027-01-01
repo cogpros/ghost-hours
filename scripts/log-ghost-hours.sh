@@ -38,9 +38,12 @@ PROJECT=""
 AMEND=""
 FROM_STATE=""
 STATE_FILE=""
+UNRECOGNIZED_ARG_ERROR="Error: Unrecognized argument; refused without repeating it."
 
 require_val() {
-  if [[ $# -lt 2 ]]; then
+  # Reject a missing value or a following --flag so an omitted value cannot swallow
+  # a mistyped score flag like --blind-score-file=9 into another field or error echo.
+  if [[ $# -lt 2 || "$2" == --* ]]; then
     echo "Error: $1 requires a value." >&2
     exit 1
   fi
@@ -68,6 +71,11 @@ while [[ $# -gt 0 ]]; do
       BLIND_SCORE_FILE="$2"
       shift 2
       ;;
+    --blind-score-file=*)
+      # Kept separate from the generic refusal so callers get guidance to use the file form.
+      echo "Error: --blind-score-file does not accept '=' syntax. Write the silent score to a private file and pass --blind-score-file <path>." >&2
+      exit 1
+      ;;
     --fwc-eom|--fwc-agent|--fwc-eom=*|--fwc-agent=*)
       echo "Error: ${1%%=*} is not accepted. Write the silent score to a private file and pass --blind-score-file <path>." >&2
       exit 1
@@ -75,7 +83,15 @@ while [[ $# -gt 0 ]]; do
     --fwc-source)          require_val "$@"; FWC_SOURCE="$2"; shift 2 ;;
     --note)                require_val "$@"; NOTE="$2"; shift 2 ;;
     --project)             require_val "$@"; PROJECT="$2"; shift 2 ;;
-    --amend)               require_val "$@"; AMEND="$2"; shift 2 ;;
+    --amend)
+      require_val "$@"
+      if [[ -z "$2" || "$2" == -* ]]; then
+        echo "Error: --amend requires a session id." >&2
+        exit 1
+      fi
+      AMEND="$2"
+      shift 2
+      ;;
     --from-state)
       FROM_STATE="1"
       if [[ $# -ge 2 && "${2:-}" != --* ]]; then
@@ -87,7 +103,7 @@ while [[ $# -gt 0 ]]; do
       fi
       ;;
     *)
-      echo "Unknown arg: $1" >&2
+      echo "$UNRECOGNIZED_ARG_ERROR" >&2
       exit 1
       ;;
   esac
@@ -130,13 +146,13 @@ matches = [
     and str(e.get("session_id", "")).startswith(session_prefix)
 ]
 if not matches:
-    print(f"Error: No session found matching prefix '{session_prefix}'", file=sys.stderr)
+    print("Error: No session found matching the given session id prefix.", file=sys.stderr)
     sys.exit(1)
 
 unique_sids = list(dict.fromkeys(e["session_id"] for e in matches))
 if len(unique_sids) > 1:
     print(
-        f"Error: Prefix '{session_prefix}' matches multiple sessions ({len(unique_sids)}). "
+        f"Error: The given session id prefix matches multiple sessions ({len(unique_sids)}). "
         "Provide a longer session_id prefix.",
         file=sys.stderr,
     )
@@ -182,8 +198,11 @@ try:
         changes["fwc_eom"] = w.read_blind_score(blind_score_file)
     if fwc_source:
         changes["fwc_source"] = fwc_source
-except ValueError as exc:
-    print(f"Error: Invalid numeric amendment value: {exc}", file=sys.stderr)
+except ValueError:
+    print(
+        "Error: Invalid numeric value for --fwc, --hugr, --gh, or --backlog.",
+        file=sys.stderr,
+    )
     sys.exit(1)
 except w.GhostHoursError as exc:
     print(f"Error: {exc}", file=sys.stderr)
@@ -196,6 +215,7 @@ if not changes:
     sys.exit(1)
 
 try:
+    changes = w.complete_amendment_changes(target, changes)
     w.validate_amendment_changes(target, changes)
     entry = w.build_amendment_entry(full_sid, changes, source=source or "claude-cli")
     w.log_entry(entry)
@@ -228,7 +248,8 @@ Required (unless provided via --from-state):
   --desc        what was accomplished (max 280 chars)
 
 Optional:
-  --from-state [path]  read session fields (including silent fwc_eom) from advance.sh state JSON
+  --from-state [path]  read session fields (including silent fwc_eom) from advance.sh state JSON.
+                       Works only at the flow's log step and clears the state, so it logs once
   --subtype            restoration | bypass | augmentation (required for unlock)
   --confidence         low | medium | high | review
   --tags               comma-separated tags
@@ -254,6 +275,9 @@ import importlib.util
 import json
 import sys
 
+if sys.platform != "win32":
+    import fcntl
+
 (
     type_,
     human,
@@ -276,12 +300,28 @@ import sys
 
 state_tags = []
 state_blind_score = None
+state_handle = None
 if from_state:
     try:
-        with open(state_file, "r", encoding="utf-8") as handle:
-            state = json.load(handle)
-    except Exception as exc:
-        print(f"Error: Failed to read state file '{state_file}': {exc}", file=sys.stderr)
+        # Held open and locked until the state is cleared, so a second run waits and then finds
+        # the flow finished. Opened for writing so a state that cannot be cleared logs nothing.
+        state_handle = open(state_file, "r+", encoding="utf-8")
+        if sys.platform != "win32":
+            fcntl.flock(state_handle.fileno(), fcntl.LOCK_EX)
+        state = json.load(state_handle)
+    except OSError as exc:
+        print(f"Error: Failed to read state file: {exc.strerror}", file=sys.stderr)
+        sys.exit(1)
+    except ValueError:
+        print("Error: Failed to parse state file.", file=sys.stderr)
+        sys.exit(1)
+
+    if not isinstance(state, dict) or state.get("step") != "log":
+        print(
+            "Error: Nothing logged: the guided flow is not at its log step. Either this entry is "
+            "already logged, or advance.sh still has questions to ask.",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
     if not type_ and state.get("type"):
@@ -344,9 +384,28 @@ try:
         fwc_source=fwc_source or None,
     )
     result = w.log_entry(entry)
-except (ValueError, w.GhostHoursError) as exc:
+except ValueError:
+    print(
+        "Error: Invalid numeric value for --fwc, --hugr, --gh, or --backlog.",
+        file=sys.stderr,
+    )
+    sys.exit(1)
+except w.GhostHoursError as exc:
     print(f"Error: {exc}", file=sys.stderr)
     sys.exit(1)
+
+if state_handle is not None:
+    try:
+        state_handle.seek(0)
+        state_handle.write(json.dumps({"step": "done"}) + "\n")
+        state_handle.truncate()
+        state_handle.close()
+    except OSError as exc:
+        print(
+            f"WARNING: The session is logged, but its state file could not be cleared: {exc.strerror}. "
+            "Run advance.sh --reset before logging again.",
+            file=sys.stderr,
+        )
 
 if type_ in ("speed", "unlock"):
     w.increment_session_count()
